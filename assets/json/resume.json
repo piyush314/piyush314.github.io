@@ -5,7 +5,7 @@
     "image": "",
     "email": "saopk@ornl.gov",
     "phone": "",
-    "url": "https://piyush314.github.io",
+    "url": "https://piyushsao.org",
     "summary": "I develop parallel algorithms for graph search, sparse linear algebra and machine learning on large CPU and GPU systems.",
     "location": {
       "address": "",
@@ -601,8 +601,8 @@
   "references": [],
   "projects": [],
   "meta": {
-    "canonical": "https://piyush314.github.io/assets/json/resume.json",
+    "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-26T16:46:01Z"
+    "lastModified": "2026-12-26T16:46:59Z"
   }
 }
