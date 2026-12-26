@@ -2,33 +2,34 @@
 layout: about
 title: about
 permalink: /
-subtitle: Staff Scientist at <a href='https://www.ornl.gov/'>ORNL</a>
+subtitle: Staff Scientist at <a href="https://www.ornl.gov/staff-profile/piyush-k-sao">Oak Ridge National Laboratory</a>
 
 profile:
   align: right
   image: avatar.jpeg
   alt: Portrait of Piyush K. Sao
-  image_circular: false # crops the image to make it circular
+  image_circular: false
   more_info: >
     <p>1 Bethel Valley Rd</p>
     <p>Oak Ridge, TN 37830</p>
 
-news: true # includes a list of news items
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+news: true
+selected_papers: true
+social: true
 ---
 
-Hello! I'm Piyush Sao, a staff scientist at [Oak Ridge National Laboratory (ORNL)](https://www.ornl.gov/) in the [Computer Science and Mathematics Division](https://www.ornl.gov/division/csmd). My research focuses on improving scientific computing and machine learning algorithms by leveraging high-performance computing platforms like the [Frontier Supercomputer at ORNL](https://www.olcf.ornl.gov/frontier/).
+I design algorithms for supercomputers. I study how to solve large systems of equations, search graphs and train machine learning models with less computation and less data movement.
 
-<!-- % Moved education details to the end to focus on current work first -->
+<div class="frontier-highlight" markdown="1">
+## [Frontier takes first place in Graph500]({{ '/projects/graph500/' | relative_url }})
 
-I develop efficient numerical algorithms, including linear solvers and graph algorithms for traversal, shortest path, and clustering. Some of my algorithms have been implemented in widely-used libraries such as [SuperLU_DIST](https://portal.nersc.gov/project/sparse/superlu/) and [ArborX](https://github.com/arborx/ArborX). My work addresses fundamental questions that push the boundaries of modern computing:
+With Hao Lu and Mike Matheson, I co-led the team that developed Frontier’s graph search algorithm. It reached **757.6 trillion edge traversals per second** across 9,856 nodes in the November 2026 breadth-first search benchmark.
 
-1. How can we create algorithms that efficiently scale on the world's most powerful supercomputers?
-2. What is the minimum amount of resources required to accurately and reliably solve complex problems?
+[How the algorithm works]({{ '/projects/graph500/' | relative_url }}) · [Official results](https://graph500.org/?page_id=1477)
+</div>
 
-By tackling these challenges, I strive to develop communication-avoiding algorithms, improve fault tolerance, and optimize scientific applications for parallel and distributed computing environments.
+At ORNL’s [Computer Science and Mathematics Division](https://www.ornl.gov/division/csmd), I work on sparse linear solvers, graph traversal, shortest paths and clustering. My algorithms are part of [SuperLU_DIST]({{ '/projects/2_superlu/' | relative_url }}) and [ArborX]({{ '/projects/3_arborx/' | relative_url }}).
 
-<!-- % Moved education to the end and condensed -->
+I studied at [IIT Madras](https://www.iitm.ac.in/) and earned my PhD at [Georgia Tech](https://cse.gatech.edu/), where I worked with [Richard Vuduc](https://vuduc.org/) in the [HPC Garage](https://hpcgarage.org/).
 
-I completed my undergraduate studies at [IIT Madras](https://www.iitm.ac.in/) in India and earned my PhD from [Georgia Tech](https://cse.gatech.edu/). At Georgia Tech, I was part of [HPC Garage](https://hpcgarage.org/), a research group led by [Prof. Richard Vuduc](https://vuduc.org/).
+[Publications]({{ '/publications/' | relative_url }}) · [CV and résumé]({{ '/cv/' | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.scholar_userid }}) · [Email](mailto:{{ site.email | encode_email }})

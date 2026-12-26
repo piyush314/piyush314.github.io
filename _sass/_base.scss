@@ -20,7 +20,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: #88d18a;
+  color: var(--research-heading, #236d48);
   font-family: futura, "Open Sans", sans-serif;
 }
 
@@ -193,6 +193,90 @@ ul.task-list input[type="checkbox"] {
     .row {
       display: flex;
       align-items: center;
+    }
+  }
+}
+
+// About and research
+
+.about-page .post-header {
+  margin-bottom: 1.2rem;
+}
+
+.frontier-highlight {
+  border-left: 3px solid var(--global-theme-color);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin-bottom: 0.45rem;
+  }
+}
+
+.graph500-comparison {
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--global-divider-color);
+  font-variant-numeric: tabular-nums;
+
+  figcaption {
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  strong {
+    float: right;
+  }
+
+  .graph500-bar {
+    height: 0.8rem;
+    background-color: var(--global-theme-color);
+    margin-top: 0.35rem;
+
+    &:not(:last-child) {
+      margin-bottom: 1rem;
+    }
+
+    &:last-child {
+      background-color: var(--global-text-color);
+      opacity: 0.58;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .about-page {
+    position: relative;
+
+    .post-header {
+      min-height: 88px;
+      padding-right: 100px;
+
+      h1 {
+        font-size: clamp(1.35rem, 6vw, 1.85rem);
+      }
+    }
+
+    .profile.float-right,
+    .profile.float-left {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 88px;
+      margin: 0;
+
+      img {
+        height: 88px;
+        object-fit: cover;
+        object-position: center 35%;
+      }
+
+      .more-info {
+        display: none;
+      }
     }
   }
 }
@@ -561,6 +645,33 @@ footer.sticky-bottom {
   }
 }
 
+@media (max-width: 575.98px) {
+  .header-bar {
+    padding: 0 0 1.25rem;
+
+    h1 {
+      font-size: 2.4rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+    }
+  }
+
+  .tag-category-list {
+    padding: 0.6rem 0;
+
+    ul li {
+      padding: 0.2rem 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    ul p {
+      display: none;
+    }
+  }
+}
+
 .post-title {
   mjx-container[jax="CHTML"][display="true"] {
     display: unset;
@@ -703,10 +814,18 @@ footer.sticky-bottom {
   .grid-item {
     width: 250px;
     margin-bottom: 10px;
+
+    @media (max-width: 575.98px) {
+      width: 100%;
+    }
+  }
+
+  .card .card-text {
+    color: var(--global-text-color);
   }
 
   h2.category {
-    color: var(--global-divider-color);
+    color: var(--global-text-color);
     border-bottom: 1px solid var(--global-divider-color);
     padding-top: 0.5rem;
     margin-top: 2rem;

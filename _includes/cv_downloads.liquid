@@ -1,0 +1,18 @@
+<header class="post-header">
+  <h1 class="post-title">{{ page.title }}</h1>
+  {% if page.description %}
+    <p>{{ page.description }}</p>
+  {% endif %}
+  <div class="cv-downloads">
+    {% if page.cv_pdf %}
+      {% assign cv_path = page.cv_pdf %}
+      {% unless cv_path contains '://' %}
+        {% assign cv_path = cv_path | prepend: '/assets/pdf/' | relative_url %}
+      {% endunless %}
+      <a href="{{ cv_path }}" download>Download CV (PDF)</a>
+    {% endif %}
+    {% if page.resume_pdf %}
+      <a href="{{ page.resume_pdf | prepend: '/assets/pdf/' | relative_url }}" download>Download résumé (PDF)</a>
+    {% endif %}
+  </div>
+</header>

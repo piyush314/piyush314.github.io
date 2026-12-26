@@ -5,7 +5,8 @@ title: cv
 nav: true
 nav_order: 5
 cv_pdf: cv.pdf
-description: Curriculum vitae in HTML, with a downloadable PDF version.
+resume_pdf: resume.pdf
+description: Research, experience and publications of Piyush K. Sao.
 toc:
   sidebar: left
 ---

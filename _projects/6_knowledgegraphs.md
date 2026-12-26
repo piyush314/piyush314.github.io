@@ -80,6 +80,6 @@ The algorithms developed here have been patented and transitioned to production 
 
 ## Key Publications
 
-- P. Sao, R. Kannan, P. Gera, R. Vuduc. _A Supernodal All-Pairs Shortest Path Algorithm._ PPoPP 2020. **SIAM PP22 Best Paper Prize** {% cite sao2020supernodal %}.
+- P. Sao, R. Kannan, P. Gera, R. Vuduc. _A Supernodal All-Pairs Shortest Path Algorithm._ PPoPP 2020. {% cite sao2020supernodal %}.
 - R. Kannan, P. Sao, H. Lu, et al. _Scalable Knowledge Graph Analytics at 136 Petaflop/s._ SC 2020. **Gordon Bell Finalist** {% cite kannan2020scalable %}.
 - R. Kannan, P. Sao, H. Lu, et al. _Exaflops Biomedical Knowledge Graph Analytics._ SC 2022. **Gordon Bell Finalist** {% cite kannan2022exaflops %}.

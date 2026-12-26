@@ -8,7 +8,7 @@ middle_name: K.
 last_name: Sao
 email: saopk@ornl.gov
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal webpage for Dr. Piyush Sao, Staff scientist, Computer science and mathematics division, ORNL.
+  Piyush K. Sao, staff scientist at Oak Ridge National Laboratory. Research on exascale graph search, sparse linear algebra and machine learning.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
@@ -61,7 +61,7 @@ max_width: 800px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: https://piyush314.github.io/assets/img/avatar.jpeg
+og_image: /assets/img/avatar.jpeg
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -124,7 +124,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Parallel Prisms # blog_name will be displayed in your blog page
-blog_description: A Blog on Sparse Algorithms, AI, and Supercomputing Synergy
+blog_description: The mathematics behind algorithms, AI and supercomputing
 permalink: /blog/:year/:title/
 
 # Pagination
@@ -206,6 +206,11 @@ kramdown:
 include: ["_pages"]
 exclude:
   - bin/
+  - scripts/
+  - copy_papers.sh
+  - llmtasks.txt
+  - folderstructure.txt
+  - tmp.txt
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile

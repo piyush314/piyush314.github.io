@@ -3,6 +3,7 @@
 require 'bibtex'
 require 'date'
 require 'json'
+require 'yaml'
 
 ROOT = File.expand_path('..', __dir__)
 BIBLIOGRAPHY_PATH = File.join(ROOT, '_bibliography', 'papers.bib')
@@ -74,7 +75,10 @@ publications.reverse!
 resume = JSON.parse(File.read(RESUME_PATH))
 resume['publications'] = publications
 resume['references'] = []
-resume['meta']['canonical'] = 'https://piyush314.github.io/assets/json/resume.json'
+config = YAML.safe_load_file(File.join(ROOT, '_config.yml'), aliases: true)
+site_url = config.fetch('url').delete_suffix('/') + config['baseurl'].to_s.delete_suffix('/')
+resume['basics']['url'] = site_url
+resume['meta']['canonical'] = "#{site_url}/assets/json/resume.json"
 resume['meta']['lastModified'] = Time.now.utc.strftime('%Y-%m-%dT%H:%M:%SZ')
 
 File.write(RESUME_PATH, JSON.pretty_generate(resume) + "\n")

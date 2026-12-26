@@ -72,7 +72,7 @@ For a planar graph with _n_ vertices, the 3D algorithm achieves:
 
 ## Key Publications
 
-- P. Sao, X.S. Li, R. Vuduc. _A communication-avoiding 3D algorithm for sparse LU factorization on heterogeneous systems._ JPDC, 2019 {% cite sao2019jpdc %}.
+- P. Sao, X.S. Li, R. Vuduc. _A communication-avoiding 3D algorithm for sparse LU factorization on heterogeneous systems._ JPDC, 2019 {% cite sao2019jpdc %}. [2022 SIAM Activity Group on Supercomputing Best Paper Prize](https://www.siam.org/publications/siam-news/articles/pp22-prize-spotlight/).
 - P. Sao, X.S. Li, R. Vuduc. _A communication-avoiding 3D LU factorization algorithm for sparse matrices._ IPDPS 2018 {% cite sao2018ipdps %}.
 - X.S. Li, P. Lin, Y. Liu, P. Sao. _Newly released capabilities in the distributed-memory SuperLU sparse direct solver._ ACM TOMS, 2023 {% cite li2022newly %}.
 
