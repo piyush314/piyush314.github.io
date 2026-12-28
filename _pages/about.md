@@ -21,11 +21,11 @@ social: true
 I design algorithms for supercomputers. I study how to solve large systems of equations, search graphs and train machine learning models with less computation and less data movement.
 
 <div class="frontier-highlight" markdown="1">
-## [Frontier takes first place in Graph500]({{ '/projects/graph500/' | relative_url }})
+## Frontier takes first place in Graph500
 
 With Hao Lu and Mike Matheson, I co-led the team that developed Frontier’s graph search algorithm. It reached **757.6 trillion edge traversals per second** across 9,856 nodes in the November 2026 breadth-first search benchmark.
 
-[How the algorithm works]({{ '/projects/graph500/' | relative_url }}) · [Official results](https://graph500.org/?page_id=1477)
+{% include frontier_links.liquid %} · [Official results]({{ site.data.frontier.results }})
 </div>
 
 At ORNL’s [Computer Science and Mathematics Division](https://www.ornl.gov/division/csmd), I work on sparse linear solvers, graph traversal, shortest paths and clustering. My algorithms are part of [SuperLU_DIST]({{ '/projects/2_superlu/' | relative_url }}) and [ArborX]({{ '/projects/3_arborx/' | relative_url }}).

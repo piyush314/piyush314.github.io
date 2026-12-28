@@ -130,38 +130,40 @@
     },
     {
       "title": "ORNL Special Performance Award",
-      "date": "2022-01-01",
+      "date": "2022",
       "awarder": "",
       "summary": "For outstanding research contributions in the Computer Science and Mathematics Division"
     },
     {
       "title": "SC22 Gordon Bell Finalist",
-      "date": "2022-01-01",
+      "date": "2022",
       "awarder": "",
-      "summary": "Exaflops biomedical knowledge graph analytics"
+      "summary": "Exaflops biomedical knowledge graph analytics",
+      "url": "https://www.olcf.ornl.gov/sc22/"
     },
     {
       "title": "SIAM Activity Group on Supercomputing Best Paper Prize",
-      "date": "2022-01-01",
+      "date": "2022",
       "awarder": "",
       "summary": "With Xiaoye S. Li and Richard Vuduc for our 3D algorithm for sparse LU factorization on heterogeneous systems.",
       "url": "https://www.siam.org/publications/siam-news/articles/pp22-prize-spotlight/"
     },
     {
       "title": "R&D 100 Award Finalist",
-      "date": "2021-01-01",
+      "date": "2021",
       "awarder": "",
       "summary": ""
     },
     {
       "title": "SC20 Gordon Bell Finalist",
-      "date": "2020-01-01",
+      "date": "2020",
       "awarder": "",
-      "summary": "Scalable Knowledge Graph Analytics at 136 PetaFlop/s"
+      "summary": "Scalable Knowledge Graph Analytics at 136 PetaFlop/s",
+      "url": "https://www.olcf.ornl.gov/2020/11/10/four-teams-using-ornls-summit-supercomputer-named-finalists-in-2020-gordon-bell-prize/"
     },
     {
       "title": "ORNL Outstanding Postdoctoral Research Associate",
-      "date": "2019-01-01",
+      "date": "2019",
       "awarder": "",
       "summary": "For outstanding research contributions in the Computer Science and Mathematics Division"
     },
@@ -315,7 +317,7 @@
       "name": "Exaflops biomedical knowledge graph analytics",
       "publisher": "2022 SC22: International Conference for High Performance Computing, Networking, Storage and Analysis (SC)",
       "releaseDate": "2022-01-01",
-      "authors": "Kannan, Ramakrishnan; Sao, Piyush; Lu, Hao; Kurzak, Jakub; Schenk, Gundolf; Shi, Yongmei; Lim, Seung-Hwan; Israni, Sharat; Thakkar, Vijay; Cong, Guojing; others",
+      "authors": "Kannan, Ramakrishnan; Sao, Piyush; Lu, Hao; Kurzak, Jakub; Schenk, Gundolf; Shi, Yongmei; Lim, Seung-Hwan; Israni, Sharat; Thakkar, Vijay; Cong, Guojing; Patton, Robert M.; Baranzini, Sergio E.; Vuduc, Richard W.; Potok, Thomas E.",
       "pages": "61–71",
       "url": "https://ieeexplore.ieee.org/iel7/10046045/10045783/10046083.pdf"
     },
@@ -484,17 +486,23 @@
     {
       "name": "C",
       "level": "Proficient",
-      "keywords": []
+      "keywords": [
+        "Programming Languages"
+      ]
     },
     {
       "name": "Python",
       "level": "Proficient",
-      "keywords": []
+      "keywords": [
+        "Programming Languages"
+      ]
     },
     {
       "name": "C++",
       "level": "",
-      "keywords": []
+      "keywords": [
+        "Programming Languages"
+      ]
     },
     {
       "name": "MPI",
@@ -518,11 +526,10 @@
       ]
     },
     {
-      "name": "Matlab",
+      "name": "MATLAB",
       "level": "",
       "keywords": [
-        "Scientific Packages",
-        "Visualization"
+        "Scientific Computing"
       ]
     },
     {
@@ -554,14 +561,14 @@
       ]
     },
     {
-      "name": "d3.js",
+      "name": "D3.js",
       "level": "",
       "keywords": [
         "Visualization"
       ]
     },
     {
-      "name": "GraphViz",
+      "name": "Graphviz",
       "level": "",
       "keywords": [
         "Visualization"
@@ -603,6 +610,6 @@
   "meta": {
     "canonical": "https://piyush314.github.io/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-26T16:46:01Z"
+    "lastModified": "2026-12-28T14:17:01Z"
   }
 }

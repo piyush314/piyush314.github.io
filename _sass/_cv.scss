@@ -110,7 +110,8 @@ div.list-group {
 }
 
 td.list-group-category {
-  color: var(--global-theme-color);
+  color: var(--global-text-color);
+  font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
@@ -233,4 +234,21 @@ ul.timeline li::before {
 .cv .table-cv-map td.text {
   overflow-wrap: anywhere;
   white-space: normal;
+}
+
+.cv h4.title {
+  font-size: 1rem;
+  color: var(--global-text-color);
+}
+
+.cv .cv-detail {
+  margin-bottom: 0.4rem;
+  color: var(--global-text-color);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.cv .cv-detail a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }

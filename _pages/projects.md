@@ -30,6 +30,17 @@ horizontal: false
   </div>
   {% else %}
   <div class="grid">
+    {% if category == 'research' %}
+      <div class="grid-item">
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="card-title">Graph500 on Frontier</h2>
+            <p class="card-text">Frontier ranked first in the November 2026 breadth-first search benchmark.</p>
+            <p class="frontier-coverage mb-0">{% include frontier_links.liquid stacked=true %}</p>
+          </div>
+        </div>
+      </div>
+    {% endif %}
     {% for project in sorted_projects %}
       {% include projects.liquid %}
     {% endfor %}

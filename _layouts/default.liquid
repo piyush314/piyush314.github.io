@@ -21,7 +21,7 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="{% if page.reading_layout %}research-shell{% else %}container mt-5{% endif %}" role="main">
+    <main class="{% if page.reading_layout %}research-shell{% else %}container mt-5{% endif %}">
       {% if page.reading_layout %}
         {{ content }}
       {% elsif page.toc and page.toc.sidebar %}
@@ -47,7 +47,7 @@
       {% else %}
         {{ content }}
       {% endif %}
-    </div>
+    </main>
 
     <!-- Footer -->
     {% include footer.liquid %}

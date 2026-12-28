@@ -40,18 +40,18 @@
           </table>
         </div>
         <div class="col-12 col-md-9 mt-2 mt-md-0">
-          <h6 class="title font-weight-bold ml-1 ml-md-4">
+          <h4 class="title font-weight-bold ml-1 ml-md-4">
             {% if content.url and content.url != '' %}
               <a href="{{ content.url }}">{{ content.studyType }}</a>
             {% else %}
               {{ content.studyType }}
             {% endif %}
-          </h6>
+          </h4>
           {% if content.institution and content.institution != '' %}
-            <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.institution }}</h6>
+            <p class="cv-detail ml-1 ml-md-4">{{ content.institution }}</p>
           {% endif %}
           {% if content.area and content.area != '' %}
-            <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ content.area }}</h6>
+            <p class="cv-detail font-italic ml-1 ml-md-4">{{ content.area }}</p>
           {% endif %}
           {% if content.score and content.score != '' %}
             <p class="ml-1 ml-md-4 mb-1">{{ content.score }}</p>

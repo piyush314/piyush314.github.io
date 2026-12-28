@@ -20,10 +20,10 @@ body.research-page {
 /* Solarized Light also covers the site's default, implicit light mode. */
 html:not([data-theme="dark"]) body.research-page {
   --global-bg-color: #fdf6e3;
-  --global-text-color: #657b83;
+  --global-text-color: #394f57;
   --global-text-color-light: #586e75;
-  --global-theme-color: #268bd2;
-  --global-hover-color: #2aa198;
+  --global-theme-color: #12618a;
+  --global-hover-color: #105e57;
   --global-hover-text-color: #fdf6e3;
   --global-divider-color: #eee8d5;
   --global-code-bg-color: #eee8d5;
@@ -32,7 +32,7 @@ html:not([data-theme="dark"]) body.research-page {
   --global-footer-text-color: #657b83;
   --global-footer-link-color: #268bd2;
   --research-surface: #eee8d5;
-  --research-muted: #657b83;
+  --research-muted: #52676e;
   --research-accent-border: #93a1a1;
   --research-heading: #073642;
   --research-guide-dot: #93a1a1;

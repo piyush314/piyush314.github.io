@@ -52,7 +52,7 @@
         </p>
         {% if page.tags.size > 0 %}
           <ul class="research-topics" aria-label="Article topics">
-            {% for tag in page.tags %}
+            {% for tag in page.tags limit: 5 %}
               <li>
                 <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}/">{{ tag | replace: '-', ' ' }}</a>
               </li>
