@@ -33,18 +33,18 @@
           </table>
         </div>
         <div class="col-12 col-md-9 mt-2 mt-md-0">
-          <h6 class="title font-weight-bold ml-1 ml-md-4">
+          <h4 class="title font-weight-bold ml-1 ml-md-4">
             {% if content.url and content.url != '' %}
               <a href="{{ content.url }}">{{ content.position }}</a>
             {% else %}
               {{ content.position }}
             {% endif %}
-          </h6>
+          </h4>
           {% if content.name and content.name != '' %}
-            <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.name }}</h6>
+            <p class="cv-detail ml-1 ml-md-4">{{ content.name }}</p>
           {% endif %}
           {% if content.summary and content.summary != '' %}
-            <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ content.summary }}</h6>
+            <p class="cv-detail font-italic ml-1 ml-md-4">{{ content.summary }}</p>
           {% endif %}
           <ul class="items">
             {% for item in content.highlights %}

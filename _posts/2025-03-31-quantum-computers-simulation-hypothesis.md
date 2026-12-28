@@ -13,7 +13,7 @@ What if reality is an illusion? The Simulation Hypothesis—the idea we live in 
 
 ## A Quantum Leap Beyond Imagination
 
-In December 2024, Google announced that its "Willow" quantum chip completed a complex computation in under five minutes—a task estimated to take a classical supercomputer like Frontier 10 septillion years. This isn’t just a speed boost; it’s an unimaginable leap beyond classical computing, as detailed in Nature’s coverage[_Nature_’s coverage](https://www.nature.com/articles/d41586-024-04028-3).
+In December 2024, Google announced that its "Willow" quantum chip completed a complex computation in under five minutes—a task estimated to take a classical supercomputer like Frontier 10 septillion years. This isn’t just a speed boost; it’s an unimaginable leap beyond classical computing, as detailed in [the report in Nature](https://www.nature.com/articles/d41586-024-04028-3).
 
 How does Willow achieve this? Quantum computers use superposition and entanglement to solve problems that would overwhelm even the most powerful classical machines. Where does this power come from? Physicist David Deutsch suggests it might involve the multiverse—computations spanning parallel realities. But what if there’s another explanation, one tied to the Simulation Hypothesis? Could quantum computers be reaching _outside_ our universe, borrowing power from the system simulating us?
 
@@ -27,7 +27,7 @@ So, here’s the wild idea: What if quantum computers aren’t just working _ins
 
 ## From "What If" to "How Do We Know?"
 
-The Simulation Hypothesis takes an intriguing turn when applied to quantum computing. If reality runs on a hypercomputer with finite but vast resources, pushing quantum systems to their limits could trigger "simulation lag"—reality glitches like an overloaded video game. This testable angle aligns with [_Phys.org_’s analysis of simulation stress-testing](https://phys.org/news/2022-11-simulation.html).
+The Simulation Hypothesis takes an intriguing turn when applied to quantum computing. If reality runs on a hypercomputer with finite but vast resources, pushing quantum systems to their limits could trigger "simulation lag"—reality glitches like an overloaded video game. This testable angle aligns with [the analysis of simulation stress-testing in Phys.org](https://phys.org/news/2022-11-simulation.html).
 
 This isn’t just speculative thinking: if quantum computers interface with an external computational layer, evidence could emerge under extreme computational loads. Specifically:
 
@@ -39,8 +39,6 @@ This isn’t just speculative thinking: if quantum computers interface with an e
    - _Time Hiccups:_ Tiny delays or inconsistencies in physical processes, like lag in a game.
 
 If we see these glitches, it could suggest our reality’s a simulation. If we don’t, it might mean quantum power stays within our universe’s rules—or the hypercomputer’s just too good to falter.
-
-{% include figure.liquid path="/assets/img/breakingreality.jpeg" alt="Concept of reality breaking or glitching" title="Breaking Reality?" max-width="50%" %}
 
 ## Other Theories in the Quantum Realm
 

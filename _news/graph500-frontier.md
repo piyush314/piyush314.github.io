@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-[Frontier ranked first in Graph500 BFS](https://graph500.org/?page_id=1477) with 757,616 GTEPS. [Our approach]({{ '/projects/graph500/' | relative_url }}) · [ORNL coverage](https://www.olcf.ornl.gov/2026/12/08/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/)
+[Frontier ranked first in Graph500 BFS]({{ site.data.frontier.results }}) with 757,616 GTEPS. {% include frontier_links.liquid %}
