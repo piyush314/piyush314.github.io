@@ -80,7 +80,7 @@
 {% if page.reading_layout %}
   <link rel="stylesheet" href="{{ '/assets/css/research-post.css' | relative_url | bust_file_cache }}">
 {% endif %}
-<link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url | escape }}">
 
 <!-- Dark Mode -->
 {% if site.enable_darkmode %}

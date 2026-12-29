@@ -2,6 +2,7 @@
 layout: page
 permalink: /privacy/
 title: Analytics and privacy
+description: Learn how Piyush Sao’s website uses optional Google Analytics cookies, what data Google receives and how to change your preferences.
 nav: false
 ---
 

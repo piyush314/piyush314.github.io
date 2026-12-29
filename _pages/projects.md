@@ -1,6 +1,7 @@
 ---
 layout: page
 title: projects
+seo_title: High-Performance Computing Research Projects
 permalink: /projects/
 description: Research projects in high-performance computing, numerical algorithms, graph analytics, and scientific software.
 nav: true

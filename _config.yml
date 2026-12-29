@@ -3,6 +3,7 @@
 # -----------------------------------------------------------------------------
 
 title: Piyush K. Sao
+seo_title: "Piyush K. Sao — Staff Scientist at ORNL | HPC, Graphs & ML"
 first_name: Piyush
 middle_name: K.
 last_name: Sao
@@ -85,7 +86,7 @@ osf_id: # your OSF ID
 research_gate_profile: # your profile on ResearchGate
 scopus_id: # your profile on Scopus
 blogger_url: # your blogger URL
-work_url: # work page URL
+work_url: https://www.ornl.gov/staff-profile/piyush-k-sao # work page URL
 keybase_username: # your keybase user name
 wikidata_id: # your wikidata id
 wikipedia_id: # your wikipedia id (Case sensitive)
@@ -177,7 +178,7 @@ collections:
 announcements:
   enabled: true
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  limit: 6 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
   enabled: true
@@ -344,7 +345,28 @@ enable_publication_badges:
 
 # Filter out certain bibtex entry keywords used internally from the bib output
 filtered_bibtex_keywords:
-  [abbr, abstract, altmetric, arxiv, bibtex_show, blog, code, html, pdf, poster, preview, selected, slides, sortdate, supp, video, website]
+  [
+    abbr,
+    abstract,
+    altmetric,
+    arxiv,
+    bibtex_show,
+    blog,
+    code,
+    html,
+    html_label,
+    pdf,
+    pdf_label,
+    poster,
+    preview,
+    selected,
+    slides,
+    sortdate,
+    supp,
+    video,
+    website,
+    website_label,
+  ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
 max_author_limit: 3 # leave blank to always show all authors

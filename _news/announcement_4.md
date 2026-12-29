@@ -1,21 +1,31 @@
 ---
 layout: post
 title: "New preprint: Ghosts of Softmax"
+seo_title: Ghosts of Softmax — Step Sizes in Cross-Entropy Training
 date: 2026-03-13 15:42:12-0400
+last_modified_at: 2026-12-29
+description: Ghosts of Softmax shows how complex zeros of the softmax denominator can flag a training step that risks a loss spike or a drop in accuracy.
+og_image: /assets/img/cross-entropy/complex-zeros-softmax.png
 inline: false
 related_posts: false
+summary: Complex zeros of the softmax denominator help predict when a training step is too large.
+resources:
+  arXiv: https://arxiv.org/abs/2603.13552
+  Code: https://github.com/piyush314/ghosts-of-softmax
 ---
 
-New preprint available: [**Ghosts of Softmax: Complex Singularities That Limit Safe Step Sizes in Cross-Entropy**](https://arxiv.org/abs/2603.13552).
+**Ghosts of Softmax: Complex Singularities That Limit Safe Step Sizes in Cross-Entropy**
 
-Cross-entropy training can fail suddenly — loss spikes have been reported in large-scale runs of PaLM, LLaMA, and other models. Practitioners mitigate these with gradient clipping, warmup schedules, and manual restarts. But these treat symptoms, not causes.
+[Paper (arXiv)]({{ page.resources.arXiv }}) · [PDF](https://arxiv.org/pdf/2603.13552) · [Code]({{ page.resources.Code }}) · [AlphaSignal coverage]({{ site.data.coverage.ghosts_of_softmax }})
 
-We identify a geometric mechanism that existing analyses miss. The softmax partition function has complex zeros — "ghosts" — that cap the Taylor convergence radius of the loss along any update direction. Inside this radius, local models track the true loss and descent guarantees hold. Beyond it, they can diverge, and a single step can collapse accuracy.
+How can a single training step cause a sharp drop in accuracy? A common way to assess a proposed update is to approximate the cross-entropy loss near the current model. The question is how far we can trust that approximation.
 
-#### Key results
+The softmax denominator is always positive for real steps. Extend the step size into the complex plane, though, and the denominator can vanish. These zeros are the “ghosts” in the title. The nearest one limits how far the Taylor series for the loss can converge when the logits vary linearly along the update.
 
-- **Closed-form bound**: For binary cross-entropy the exact safe radius is $$\rho^* = \sqrt{\delta^2 + \pi^2} / \Delta_a$$. For multiclass, we derive the tractable lower bound $$\rho_a = \pi / \Delta_a$$, computable with one Jacobian-vector product.
-- **Sharp phase transition**: Across six architectures, no model fails for normalized step $$r = \tau/\rho_a < 1$$, yet collapse appears once $$r \ge 1$$.
-- **Practical controller**: A simple rule $$\eta = r\,\rho_a / \|v\|$$ from local geometry alone reaches 85.3% on ResNet-18/CIFAR-10 without a hand-designed LR schedule (best fixed rate: 82.6%), and survives learning-rate spikes up to 10,000x where gradient clipping collapses.
+## Key results
 
-This constraint operates through Taylor convergence rather than Hessian curvature, offering an optimizer-agnostic bound that makes the safe step size visible.
+- **Step size bound.** With linearized logits, the exact convergence radius for binary cross-entropy is $$\rho^* = \sqrt{\delta^2 + \pi^2} / \Delta_a$$. For multiclass problems, one Jacobian-vector product gives the lower bound $$\rho_a = \pi / \Delta_a$$.
+- **Tests across six architectures.** No model failed for a normalized step $$r = \tau/\rho_a < 1$$ in these tests. Some models collapsed when $$r \ge 1$$.
+- **Learning rate control.** The rule $$\eta = r\,\rho_a / \|v\|$$ reached 85.3% accuracy on CIFAR-10 with ResNet-18, compared with 82.6% for the best fixed rate. It also survived learning rate spikes of up to 10,000 times the baseline in tests where gradient clipping failed.
+
+For a visual explanation, see [how complex zeros limit the Taylor series]({% post_url 2026-09-16-cross-entropy-is-a-polynomial-in-a-trench-coat %}#8-the-ghosts-of-the-same-sum) in my essay on cross-entropy.

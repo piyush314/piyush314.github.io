@@ -189,6 +189,7 @@
     </div>
 
     <!-- Links/Buttons -->
+    {% assign clean_entry_title = entry.title | strip_html | strip | escape %}
     <div class="links">
       {% if entry.award %}
         <a class="award btn btn-sm z-depth-0" role="button">
@@ -196,16 +197,18 @@
         </a>
       {% endif %}
       {% if entry.abstract %}
-        <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
+        <a class="abstract btn btn-sm z-depth-0" role="button" aria-label="Abstract: {{ clean_entry_title }}">Abs</a>
       {% endif %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
+        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: {{ clean_entry_title }}">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button" aria-label="arXiv: {{ clean_entry_title }}"
+          >arXiv</a
+        >
       {% endif %}
       {% if entry.bibtex_show %}
-        <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
+        <a class="bibtex btn btn-sm z-depth-0" role="button" aria-label="BibTeX: {{ clean_entry_title }}">Bib</a>
       {% endif %}
       {% if entry.html %}
         {% assign html_url = entry.html %}
@@ -216,50 +219,80 @@
           {% endunless %}
           {% assign html_url = html_url | relative_url %}
         {% endunless %}
-        <a href="{{ html_url }}" class="btn btn-sm z-depth-0" role="button">{{ entry.html_label | default: 'HTML' }}</a>
+        {% assign resolved_html_label = entry.html_label | default: 'HTML' %}
+        <a href="{{ html_url }}" class="btn btn-sm z-depth-0" role="button" aria-label="{{ resolved_html_label | escape }}: {{ clean_entry_title }}">
+          {{- resolved_html_label -}}
+        </a>
       {% endif %}
       {% if entry.pdf %}
         {% assign pdf_url = entry.pdf %}
         {% unless pdf_url contains '://' %}
           {% assign pdf_url = pdf_url | prepend: '/assets/pdf/' | relative_url %}
         {% endunless %}
-        <a href="{{ pdf_url }}" class="btn btn-sm z-depth-0" role="button">{{ entry.pdf_label | default: 'PDF' }}</a>
+        {% assign resolved_pdf_label = entry.pdf_label | default: 'PDF' %}
+        <a href="{{ pdf_url }}" class="btn btn-sm z-depth-0" role="button" aria-label="{{ resolved_pdf_label | escape }}: {{ clean_entry_title }}">
+          {{- resolved_pdf_label -}}
+        </a>
       {% endif %}
       {% if entry.supp %}
         {% if entry.supp contains '://' %}
-          <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button">Supp</a>
+          <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button" aria-label="Supplement: {{ clean_entry_title }}">Supp</a>
         {% else %}
-          <a href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Supp</a>
+          <a
+            href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}"
+            class="btn btn-sm z-depth-0"
+            role="button"
+            aria-label="Supplement: {{ clean_entry_title }}"
+            >Supp</a
+          >
         {% endif %}
       {% endif %}
       {% if entry.video and site.enable_video_embedding %}
-        <a class="abstract btn btn-sm z-depth-0" role="button">Video</a>
+        <a class="abstract btn btn-sm z-depth-0" role="button" aria-label="Video: {{ clean_entry_title }}">Video</a>
       {% elsif entry.video %}
-        <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button">Video</a>
+        <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button" aria-label="Video: {{ clean_entry_title }}">Video</a>
       {% endif %}
       {% if entry.blog %}
-        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
+        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button" aria-label="Blog post: {{ clean_entry_title }}">Blog</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button" aria-label="Code: {{ clean_entry_title }}">Code</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
-          <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button">Poster</a>
+          <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button" aria-label="Poster: {{ clean_entry_title }}">Poster</a>
         {% else %}
-          <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Poster</a>
+          <a
+            href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}"
+            class="btn btn-sm z-depth-0"
+            role="button"
+            aria-label="Poster: {{ clean_entry_title }}"
+            >Poster</a
+          >
         {% endif %}
       {% endif %}
       {% if entry.slides %}
         {% if entry.slides contains '://' %}
-          <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
+          <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button" aria-label="Slides: {{ clean_entry_title }}">Slides</a>
         {% else %}
-          <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
+          <a
+            href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}"
+            class="btn btn-sm z-depth-0"
+            role="button"
+            aria-label="Slides: {{ clean_entry_title }}"
+            >Slides</a
+          >
         {% endif %}
       {% endif %}
       {% if entry.website %}
-        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">
-          {% if entry.website_label %}{{ entry.website_label }}{% else %}Website{% endif %}
+        {% assign resolved_website_label = entry.website_label | default: 'Website' %}
+        <a
+          href="{{ entry.website }}"
+          class="btn btn-sm z-depth-0"
+          role="button"
+          aria-label="{{ resolved_website_label | escape }}: {{ clean_entry_title }}"
+        >
+          {{ resolved_website_label }}
         </a>
       {% endif %}
     </div>
@@ -367,7 +400,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

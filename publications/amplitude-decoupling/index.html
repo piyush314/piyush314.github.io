@@ -1,21 +1,105 @@
 ---
 layout: none
 permalink: /publications/amplitude-decoupling/
+last_modified_at: 2026-12-29
+title: Amplitude Decoupling in Gaussian Process Training
+description: Explore the NeurIPS 2026 study by Piyush Sao and coauthors. Profiling amplitude reduced likelihood evaluations in six of eight full-size Gaussian process runs.
+citation_pdf: /assets/pdf/publications/sao2026-neurips-amplitude.pdf
+paper:
+  title: "Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization"
+  authors:
+    - Piyush Sao
+    - Keita Teranishi
+    - Sudip K. Seal
+    - Pedro Valero-Lara
+    - Narasinga Rao Miniskar
+  conference: The Fortieth Annual Conference on Neural Information Processing Systems (NeurIPS)
+  published: "2026-12-09"
+  abstract:
+    - >-
+      Gaussian process (GP) hyperparameters are commonly fit by maximizing the marginal likelihood, and the function variance $\sigma_f^2$ can be profiled out in closed form.
+      We characterize exactly what profiling removes. For covariance matrices $K=e^a M(x)$ with $a=\log\sigma_f^2$, the negative log-likelihood decomposes as
+      $F(a,x)=f(x)+\Psi_n(r)$ with $\Psi_n(r)=\frac{n}{2}(e^{-r}+r-1)$, where $f$ is the profiled objective and $r=a-a^*(x)$ is the amplitude mismatch between the current and the optimal log function variance.
+    - >-
+      At simple zeros of an eigenvalue of the analytically continued kernel matrix, the convex penalty $\Psi_n$ carries the polar singularity of $F$, where $f$ has only a logarithmic branch point.
+      On the profile manifold, wherever the joint Hessian is positive definite, removing $\Psi_n$ cannot increase the condition number relative to it.
+      The identity splits every Armijo margin exactly into a profiled-shape part and an amplitude-mismatch part, which grades each rejected line-search trial using quantities an evaluation already computes, and it extends to log-normal, gamma, and inverse-gamma priors on $\sigma_f^2$.
+    - >-
+      Over 20 paired starts on synthetic problems and on subsets of three regression benchmarks, profiling reduced L-BFGS objective evaluations in seven of eight settings (Holm-adjusted Wilcoxon $p \le 3 \times 10^{-3}$).
+      In full-size exact GPs on ERA5-Land and the Bike, Elevators, and Kin40k benchmarks ($n$ from 14,940 to 36,000), it reduced evaluations in six of eight runs, by 12.5% to 55.6%, and increased them on Bike, by up to 18.8%.
+      None of the unprofiled rejections was amplitude-only, whereas six of seven were when four of the runs were repeated with the coordinates and step rules of the profiled runs.
 ---
 
+{% assign companion_url = page.url | replace: 'index.html', '' | absolute_url %} {% assign paper_url = companion_url | append: 'paper.pdf' %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Explore the NeurIPS 2026 paper by Piyush Sao and coauthors. Adjust the model amplitude and compare Gaussian process training runs."
-    />
-    <meta name="author" content="Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara, Narasinga Rao Miniskar" />
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta name="author" content="{{ page.paper.authors | join: ', ' | escape }}" />
+    <meta name="citation_title" content="{{ page.paper.title | escape }}" />
+    {% for author in page.paper.authors %}
+    <meta name="citation_author" content="{{ author | escape }}" />
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.paper.published | replace: '-', '/' }}" />
+    <meta name="citation_conference_title" content="{{ page.paper.conference | escape }}" />
+    <meta name="citation_pdf_url" content="{{ paper_url | escape }}" />
+    {% if site.enable_google_verification %}
+    <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}" />
+    {% endif %}
+    <link rel="canonical" href="{{ companion_url | escape }}" />
     <link rel="icon" href="/favicon.ico" />
+    <meta property="og:site_name" content="{{ site.title | escape }}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{{ page.title | escape }} | {{ site.title | escape }}" />
+    <meta property="og:description" content="{{ page.description | escape }}" />
+    <meta property="og:url" content="{{ companion_url | escape }}" />
+    <meta property="og:image" content="{{ site.og_image | absolute_url | escape }}" />
+    <meta property="og:locale" content="{{ site.lang | escape }}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{ page.title | escape }}" />
+    <meta name="twitter:description" content="{{ page.description | escape }}" />
+    <meta name="twitter:image" content="{{ site.og_image | absolute_url | escape }}" />
+    {% if site.x_username %}
+    <meta name="twitter:site" content="@{{ site.x_username | escape }}" />
+    <meta name="twitter:creator" content="@{{ site.x_username | escape }}" />
+    {% endif %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": {{ page.title | jsonify }},
+        "headline": {{ page.paper.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "url": {{ companion_url | jsonify }},
+        "isPartOf": { "@id": {{ '/#website' | absolute_url | jsonify }} },
+        "mainEntity": {
+          "@type": "ScholarlyArticle",
+          "@id": {{ companion_url | append: '#paper' | jsonify }},
+          "headline": {{ page.paper.title | jsonify }},
+          "abstract": {{ page.paper.abstract | join: ' ' | jsonify }},
+          "datePublished": {{ page.paper.published | jsonify }},
+          "author": [
+            {% for author in page.paper.authors %}
+              { "@type": "Person", "name": {{ author | jsonify }}{% if forloop.first %}, "@id": {{ '/#person' | absolute_url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ],
+          "isPartOf": {
+            "@type": "CreativeWork",
+            "name": "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+          },
+          "sameAs": ["https://neurips.cc/virtual/2026/poster/148358", "https://openreview.net/forum?id=yTtdoIL1Yk"],
+          "encoding": {
+            "@type": "MediaObject",
+            "encodingFormat": "application/pdf",
+            "contentUrl": {{ paper_url | jsonify }}
+          }
+        }
+      }
+    </script>
     {% include scripts/google-analytics.liquid %}
-    <title>Amplitude Decoupling in Gaussian Process Training</title>
+    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap"
       rel="stylesheet"
@@ -173,6 +257,15 @@ permalink: /publications/amplitude-decoupling/
         line-height: 1.05;
         margin: 0 0 var(--space-md);
         max-width: 22ch;
+      }
+      h1 .paper-subtitle {
+        display: block;
+        font-size: var(--subhead-size);
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        max-width: 48ch;
+        margin-top: var(--space-md);
       }
       .deck {
         font-family: var(--font-body);
@@ -921,31 +1014,31 @@ permalink: /publications/amplitude-decoupling/
         <nav class="paper-links" aria-label="Paper and related resources">
           <a class="back-link" href="/publications/">← Piyush K. Sao / Publications</a>
           <div>
-            <a href="/assets/pdf/publications/sao2026-neurips-amplitude.pdf">Paper (PDF)</a>
+            <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Paper (PDF)</a>
             <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Poster (PDF)</a>
             <a href="https://neurips.cc/virtual/2026/poster/148358">NeurIPS</a>
             <a href="https://openreview.net/forum?id=yTtdoIL1Yk">OpenReview</a>
           </div>
         </nav>
         <div class="kicker">NeurIPS 2026 · Gaussian processes</div>
-        <h1>What Profiling Removes from Gaussian Process Training</h1>
+        <h1>
+          {{ page.title | escape }}:
+          <span class="paper-subtitle">{{ page.paper.title | remove_first: page.title | remove_first: ': ' | escape }}</span>
+        </h1>
         <p class="deck">
           A rejected step in Gaussian process training can cost as much as an accepted one. What changes when we solve for the amplitude exactly at
           each trial? Explore the penalty, follow a line search and compare the results across datasets.
         </p>
         <div class="byline">
-          <span>Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara &amp; Narasinga Rao Miniskar</span>
+          <span>{{ page.paper.authors | array_to_sentence_string | escape }}</span>
           <span>Oak Ridge National Laboratory</span>
         </div>
 
-        <div class="prose" style="margin-top: var(--space-md)">
+        <div class="prose">
           <p>
-            In Gaussian process (GP) regression, marginal likelihood maximization tunes kernel lengthscales, noise variance $\sigma_n^2$, and function
-            variance $\sigma_f^2$. General-purpose GP libraries optimize $\sigma_f^2$ jointly with the remaining hyperparameters, even though for any
-            single-amplitude covariance $K = e^a M(\mathbf{x})$ with $a = \log \sigma_f^2$, the optimal variance has a closed form. On $n = 22,296$
-            ERA5-Land temperature observations, a single Cholesky evaluation took roughly 35 seconds—yet
-            <span class="hl-1">unprofiled L-BFGS</span> spent 22 evaluations (including 3 rejected trials), whereas
-            <span class="hl-2">profiled L-BFGS</span> converged in 13 evaluations, cutting runtime from 779 s to 495 s.
+            On 22,296 ERA5-Land temperature observations, each Cholesky factorization took about 35 seconds.
+            <span class="hl-1">Unprofiled L-BFGS</span> used 22 evaluations, including three rejected trials.
+            <span class="hl-2">Profiled L-BFGS</span> used 13 evaluations and cut runtime from 779 to 495 seconds.
           </p>
         </div>
 
@@ -976,6 +1069,15 @@ permalink: /publications/amplitude-decoupling/
           </div>
         </div>
       </header>
+
+      <section id="paper" class="section-block" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <div class="prose">
+          {% for paragraph in page.paper.abstract %}
+          <p>{{ paragraph | escape }}</p>
+          {% endfor %}
+        </div>
+      </section>
 
       <!-- SECTION 1: EXACT AMPLITUDE DECOUPLING -->
       <section class="section-block" aria-labelledby="sec1-heading">
@@ -1633,6 +1735,7 @@ permalink: /publications/amplitude-decoupling/
               Replace the $(p+1)$-parameter optimization over $(a, \mathbf{x})$ with $p$-parameter L-BFGS over $\mathbf{x}$, recovering
               $\sigma_{f,*}^2 = q(\mathbf{x}^*)/n$ on completion:
             </p>
+            <!-- prettier-ignore -->
             <pre class="algo-list">
 function EVAL_PROFILED(x):
   Form M(x) = C(l) + tau * I and solve u = M(x)^(-1) y   # Same Cholesky cost as unprofiled
@@ -1646,19 +1749,15 @@ for each L-BFGS step:
   Compute shape search direction d_x from L-BFGS history and grad_x f
   Backtrack alpha until f(x + alpha * d_x) satisfies Armijo sufficient decrease
   Update x and L-BFGS history with accepted trial
-return x* = x, sigma_f^2* = q(x*) / n</pre
-            >
+return x* = x, sigma_f^2* = q(x*) / n</pre>
           </div>
         </details>
       </section>
 
       <footer class="sources-footer">
         <div>
-          <strong>Paper</strong> · Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara, and Narasinga Rao Miniskar,
-          <a href="/assets/pdf/publications/sao2026-neurips-amplitude.pdf"
-            ><em
-              >Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization</em
-            ></a
+          <strong>Paper</strong> · {{ page.paper.authors | array_to_sentence_string | escape }},
+          <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}"><em>{{ page.paper.title | escape }}</em></a
           >, Oak Ridge National Laboratory (40th Conference on Neural Information Processing Systems, NeurIPS 2026).
         </div>
         <div>
@@ -1669,7 +1768,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre
         </div>
         <div>
           <a href="/publications/">All publications</a> · <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Download the poster</a> ·
-          <a href="https://neurips.cc/virtual/2026/poster/148358">NeurIPS 2026</a>
+          <a href="https://neurips.cc/virtual/2026/poster/148358">NeurIPS 2026</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
         </div>
       </footer>
     </main>

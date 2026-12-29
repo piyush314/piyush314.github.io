@@ -3,11 +3,12 @@ layout: post
 title: "Quantum Computers: The Key to Unlocking (or Breaking) the Simulation?"
 date: 2025-03-31 11:35:00
 description: "Exploring the Simulation Hypothesis and whether quantum computers like Google's Willow could reveal or even break our simulated reality."
+og_image: /assets/img/blogQuantum.png
 tags: quantum-computing simulation-hypothesis google-willow philosophy technology physics
 categories: science technology speculation
 ---
 
-{% include figure.liquid path="/assets/img/blogQuantum.png" alt="Quantum Computer Chip" title="Quantum Computing Concept" max-width="50%" %}
+{% include figure.liquid path="assets/img/blogQuantum.png" class="img-fluid rounded" width="1184" height="1198" alt="Quantum Computer Chip" title="Quantum Computing Concept" max-width="50%" zoomable=true %}
 
 What if reality is an illusion? The Simulation Hypothesis—the idea we live in a computer simulation—has fascinated scientists and philosophers for decades. But a key challenge remains: how to test it. Quantum computing could change that. This revolutionary technology blurs the boundaries between science and speculation. Breakthroughs like Google's "Willow" quantum chip raise an intriguing possibility: these machines might interface with the "hypercomputer" behind our simulated reality—exposing its glitches.
 
@@ -21,7 +22,7 @@ How does Willow achieve this? Quantum computers use superposition and entangleme
 
 Picture the universe as a giant computational engine, sparked by the Big Bang and chugging along within the limits of its own physics—limits tied to energy, matter, and concepts like the Thermodynamic Limit or Landauer Limit. Classical computers fit neatly within this framework. But quantum computers? They’re a different beast. Their ability to tackle problems like Willow’s benchmark, reported by [_The Verge_](https://www.theverge.com/2024/12/9/24317382/google-willow-quantum-computing-chip-breakthrough), suggests they might be playing by rules our universe shouldn’t allow.
 
-{% include figure.liquid path="/assets/img/entaglementThesecret.png" alt="Quantum Entanglement Concept" title="Quantum Entanglement" max-width="50%" %}
+{% include figure.liquid path="assets/img/entaglementThesecret.png" class="img-fluid rounded" width="1024" height="1536" alt="Quantum Entanglement Concept" title="Quantum Entanglement" max-width="50%" zoomable=true %}
 
 So, here’s the wild idea: What if quantum computers aren’t just working _inside_ our reality? What if they’re "offloading" their toughest calculations to a "hypercomputer"—the hypothetical machine running our universe as a simulation? In this view, quantum entanglement—where particles seem to instantly influence each other across vast distances—could be a shortcut in the simulation’s code, and Willow’s insane speed might be a glimpse of the hypercomputer’s true power, as explored in [_The Quantum Connection_](https://medium.com/@nicjames0515/the-quantum-connection-to-the-simulation-hypothesis-191645f58514).
 

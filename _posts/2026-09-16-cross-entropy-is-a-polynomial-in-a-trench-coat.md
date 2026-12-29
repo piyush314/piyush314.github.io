@@ -4,7 +4,9 @@ title: "Cross-Entropy Is a Polynomial in a Trench Coat"
 subtitle: "Softmax training, log-determinants, and the complex zeros hiding in a positive polynomial."
 topic_line: "Machine learning × Optimization × Linear algebra"
 date: 2026-09-16 12:00:00
+last_modified_at: 2026-12-29
 description: "How polynomial capacity connects softmax training, trace-power log-determinant estimation, and the complex zeros that limit Taylor series."
+og_image: /assets/img/cross-entropy/complex-zeros-softmax.png
 tags: machine-learning softmax cross-entropy polynomials posynomials log-sum-exp curvature optimization probability linear-algebra polynomial-capacity log-determinants complex-zeros information-theory
 categories: research
 related_posts: false
@@ -33,7 +35,7 @@ $$
 
 A log of a pile of exponentials, minus the score you wanted to win.
 
-The same sum appears in two recent preprints: [**Ghosts of Softmax**][6], which locates complex zeros that limit a local Taylor expansion of cross-entropy, and [**What Trace Powers Reveal About Log-Determinants**][4], which estimates a log-determinant from traces of matrix powers. The connection runs through a familiar object: a polynomial with positive coefficients.
+The same sum appears in two recent preprints: [**Ghosts of Softmax**]({% link _news/announcement_4.md %}), which locates complex zeros that limit a local Taylor expansion of cross-entropy, and [**What Trace Powers Reveal About Log-Determinants**][4], which estimates a log-determinant from traces of matrix powers. The connection runs through a familiar object: a polynomial with positive coefficients.
 
 What does that connection buy us? It explains which label averages a softmax model can match, why some optima require parameters to diverge, and how the same complex-zero calculation appears in both papers.
 

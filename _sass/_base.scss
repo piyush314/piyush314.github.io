@@ -1310,12 +1310,13 @@ swiper-container {
 }
 
 .mermaid {
-  max-width: 600px;
+  max-width: 100%;
   margin: 1.5rem auto;
   text-align: center;
+  overflow-x: auto;
 
   svg {
-    max-width: 100%;
-    height: auto;
+    max-width: 100% !important;
+    height: auto !important;
   }
 }

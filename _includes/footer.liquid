@@ -5,6 +5,7 @@
       {{ site.first_name }}
       {{ site.middle_name }}
       {{ site.last_name }}. {{ site.footer_text }}
+      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
@@ -24,6 +25,7 @@
       {{ site.first_name }}
       {{ site.middle_name }}
       {{ site.last_name }}. {{ site.footer_text }}
+      <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
