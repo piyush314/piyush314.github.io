@@ -58,11 +58,13 @@ publications = bibliography.entries.values.filter_map do |entry|
     .find { |value| !value.empty? }.to_s
 
   authors = entry.author&.convert(:latex)&.map(&:to_s)&.join('; ').to_s
+  day = text(entry, :day)
+  release_date = Date.new(year.to_i, month_number(text(entry, :month)).to_i, day.empty? ? 1 : Integer(day, 10))
 
   {
     'name' => text(entry, :title),
     'publisher' => publisher,
-    'releaseDate' => "#{year}-#{month_number(text(entry, :month))}-01",
+    'releaseDate' => release_date.iso8601,
     'authors' => authors,
     'pages' => text(entry, :pages),
     'url' => publication_url(entry)
