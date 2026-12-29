@@ -619,7 +619,7 @@ footer.sticky-bottom {
     padding: 1rem 0 1.5rem;
 
     h1 {
-      font: 600 clamp(2.15rem, 6vw, 3.6rem)/1.15 var(--post-serif);
+      font: 600 clamp(2.15rem, 6vw, 3.6rem) / 1.15 var(--post-serif);
       color: var(--research-heading);
     }
 
@@ -629,7 +629,7 @@ footer.sticky-bottom {
   }
 
   .post-list h3 {
-    font: 600 clamp(1.35rem, 3vw, 1.75rem)/1.3 var(--post-serif);
+    font: 600 clamp(1.35rem, 3vw, 1.75rem) / 1.3 var(--post-serif);
     text-wrap: balance;
   }
 
@@ -638,11 +638,22 @@ footer.sticky-bottom {
     color: var(--research-heading);
     letter-spacing: -0.015em;
   }
-  .post-list .post-title:hover { text-decoration: underline; }
-  .post-list p, .tag-category-list li { font-family: var(--post-sans); }
-  .post-tags a { display: inline-block; }
-  .post-list .post-tags a { color: var(--global-theme-color); }
-  .post-list .post-tags { line-height: 1.9; }
+  .post-list .post-title:hover {
+    text-decoration: underline;
+  }
+  .post-list p,
+  .tag-category-list li {
+    font-family: var(--post-sans);
+  }
+  .post-tags a {
+    display: inline-block;
+  }
+  .post-list .post-tags a {
+    color: var(--global-theme-color);
+  }
+  .post-list .post-tags {
+    line-height: 1.9;
+  }
 }
 
 .post-title {
@@ -719,7 +730,9 @@ footer.sticky-bottom {
       text-underline-offset: 0.16em;
       color: var(--global-theme-color);
 
-      strong { color: inherit; }
+      strong {
+        color: inherit;
+      }
 
       &:hover {
         color: var(--global-hover-color);
