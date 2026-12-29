@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://piyushsao.org/feed.xml" rel="self" type="application/atom+xml"/><link href="https://piyushsao.org/" rel="alternate" type="text/html" hreflang="en"/><updated>2026-12-29T04:20:31+00:00</updated><id>https://piyushsao.org/feed.xml</id><title type="html">Piyush K. Sao</title><subtitle>Piyush K. Sao, staff scientist at Oak Ridge National Laboratory. Research on exascale graph search, sparse linear algebra and machine learning.
-</subtitle><entry><title type="html">Cross-Entropy Is a Polynomial in a Trench Coat</title><link href="https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat/" rel="alternate" type="text/html" title="Cross-Entropy Is a Polynomial in a Trench Coat"/><published>2026-09-16T12:00:00+00:00</published><updated>2026-09-16T12:00:00+00:00</updated><id>https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat</id><content type="html" xml:base="https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat/"><![CDATA[<p><em>It also moonlights as a partition function, a cumulant generator, and a tool for understanding log-determinants. Its complex zeros are where the cover starts to slip.</em></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://piyushsao.org/feed.xml" rel="self" type="application/atom+xml"/><link href="https://piyushsao.org/" rel="alternate" type="text/html" hreflang="en"/><updated>2026-12-29T09:33:33+00:00</updated><id>https://piyushsao.org/feed.xml</id><title type="html">Piyush K. Sao</title><subtitle>Piyush K. Sao, staff scientist at Oak Ridge National Laboratory. Research on exascale graph search, sparse linear algebra and machine learning.
+</subtitle><entry><title type="html">Cross-Entropy Is a Polynomial in a Trench Coat</title><link href="https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat/" rel="alternate" type="text/html" title="Cross-Entropy Is a Polynomial in a Trench Coat"/><published>2026-09-16T12:00:00+00:00</published><updated>2026-12-29T00:00:00+00:00</updated><id>https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat</id><content type="html" xml:base="https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat/"><![CDATA[<p><em>It also moonlights as a partition function, a cumulant generator, and a tool for understanding log-determinants. Its complex zeros are where the cover starts to slip.</em></p>
 <p>A classifier produces a score, or <strong>logit</strong>, for each possible answer: cat, dog, or toaster. <a href="https://en.wikipedia.org/wiki/Softmax_function">Softmax</a> turns those scores into probabilities:</p>
 \[p_j=\frac{e^{z_j}}{\sum_k e^{z_k}}.\]
 <p>The <a href="https://en.wikipedia.org/wiki/Cross-entropy">cross-entropy</a> loss asks how much probability went to the correct answer $y$, then takes the negative logarithm:</p>
@@ -9,7 +9,7 @@
 =
 \log\left(\sum_j e^{z_j}\right)-z_y.\]
 <p>A log of a pile of exponentials, minus the score you wanted to win.</p>
-<p>The same sum appears in two recent preprints: <a href="https://arxiv.org/html/2603.13552v1" title="Ghosts of Softmax, version 1"><strong>Ghosts of Softmax</strong></a>, which locates complex zeros that limit a local Taylor expansion of cross-entropy, and <a href="https://arxiv.org/abs/2601.12612" title="What Trace Powers Reveal About Log-Determinants"><strong>What Trace Powers Reveal About Log-Determinants</strong></a>, which estimates a log-determinant from traces of matrix powers. The connection runs through a familiar object: a polynomial with positive coefficients.</p>
+<p>The same sum appears in two recent preprints: <a href="/news/announcement_4/"><strong>Ghosts of Softmax</strong></a>, which locates complex zeros that limit a local Taylor expansion of cross-entropy, and <a href="https://arxiv.org/abs/2601.12612" title="What Trace Powers Reveal About Log-Determinants"><strong>What Trace Powers Reveal About Log-Determinants</strong></a>, which estimates a log-determinant from traces of matrix powers. The connection runs through a familiar object: a polynomial with positive coefficients.</p>
 <p>What does that connection buy us? It explains which label averages a softmax model can match, why some optima require parameters to diverge, and how the same complex-zero calculation appears in both papers.</p>
 <p>The disguise is a change of coordinates. <strong>When the logits are linear functions of the trainable parameters plus constants, cross-entropy becomes the logarithm of a ratio built from a generalized positive polynomial.</strong> We will build that identity from one small example, following classical connections through probability and entropy to the two preprints.</p>
 <h2 id="1-a-polynomial-leaves-school">1. A polynomial leaves school</h2>
@@ -192,7 +192,7 @@ A(\theta)-\langle\alpha,\theta\rangle
 
 
 <source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/capacity-geometry-480.webp 480w,/assets/img/cross-entropy/capacity-geometry-800.webp 800w,/assets/img/cross-entropy/capacity-geometry-1400.webp 1400w," type="image/webp" sizes="95vw"/>
-<img src="/assets/img/cross-entropy/capacity-geometry.png" class="img-fluid rounded" width="1448" height="1086" alt="Capacity geometry for P(x)=3+5x+2x squared: target mean 1 lies inside the exponent interval and has a finite optimum; mean 2 lies on its boundary and requires an infinite limiting tilt; mean 3 is outside the interval and has zero capacity." data-zoomable="" loading="lazy" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"/>
+<img src="/assets/img/cross-entropy/capacity-geometry.png" class="img-fluid rounded" width="1448" height="1086" alt="Capacity geometry for P(x)=3+5x+2x squared: target mean 1 lies inside the exponent interval and has a finite optimum; mean 2 lies on its boundary and requires an infinite limiting tilt; mean 3 is outside the interval and has zero capacity." data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 <figcaption class="caption">The three targets from the capacity example, viewed as points relative to the exponent interval. A finite tilt matches an interior mean; boundary means require a limit. Click the image to enlarge.</figcaption>
 </figure>
@@ -303,7 +303,7 @@ e^{t\log(\lambda_i/\mu)}.\]
 
 
 <source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/trace-powers-log-determinants-480.webp 480w,/assets/img/cross-entropy/trace-powers-log-determinants-800.webp 800w,/assets/img/cross-entropy/trace-powers-log-determinants-1400.webp 1400w," type="image/webp" sizes="95vw"/>
-<img src="/assets/img/cross-entropy/trace-powers-log-determinants.png" class="img-fluid rounded" width="1448" height="1086" alt="A matrix spectrum feeds two calculations: positive trace powers emphasize the largest eigenvalues, while a tiny eigenvalue can drive the log-determinant toward negative infinity. The normalized log-moment curve K(t) is convex, equals zero at t=0 and t=1, and has a nonpositive initial slope." data-zoomable="" loading="lazy" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"/>
+<img src="/assets/img/cross-entropy/trace-powers-log-determinants.png" class="img-fluid rounded" width="1448" height="1086" alt="A matrix spectrum feeds two calculations: positive trace powers emphasize the largest eigenvalues, while a tiny eigenvalue can drive the log-determinant toward negative infinity. The normalized log-moment curve K(t) is convex, equals zero at t=0 and t=1, and has a nonpositive initial slope." data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 <figcaption class="caption">Trace powers sample a spectral curve, while the log-determinant depends on its slope at zero. The tiny-eigenvalue example explains why positive moments can miss a contribution that dominates the logarithm. Click the image to enlarge.</figcaption>
 </figure>
@@ -344,7 +344,7 @@ R=
 
 
 <source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/complex-zeros-softmax-480.webp 480w,/assets/img/cross-entropy/complex-zeros-softmax-800.webp 800w,/assets/img/cross-entropy/complex-zeros-softmax-1400.webp 1400w," type="image/webp" sizes="95vw"/>
-<img src="/assets/img/cross-entropy/complex-zeros-softmax.png" class="img-fluid rounded" width="1448" height="1086" alt="A sum of two positive exponentials stays positive on the real line but has complex zeros on a vertical lattice. The distance from the origin to the nearest zero is the Taylor radius of log F; the same calculation applies to binary softmax and a two-point spectral sum." data-zoomable="" loading="lazy" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"/>
+<img src="/assets/img/cross-entropy/complex-zeros-softmax.png" class="img-fluid rounded" width="1448" height="1086" alt="A sum of two positive exponentials stays positive on the real line but has complex zeros on a vertical lattice. The distance from the origin to the nearest zero is the Taylor radius of log F; the same calculation applies to binary softmax and a two-point spectral sum." data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 <figcaption class="caption">The exponential sum has no real zeros, yet its complex zeros bound the Taylor expansion of its logarithm. In the sigmoid example, zeros of the denominator are poles of the sigmoid. The circle depicts a Taylor convergence radius. Click the image to enlarge.</figcaption>
 </figure>
@@ -722,9 +722,9 @@ Preprint, February 2026.</em></p>]]></content><author><name></name></author><cat
 
 
 <source class="responsive-img-srcset" srcset="/assets/img/blogQuantum-480.webp 480w,/assets/img/blogQuantum-800.webp 800w,/assets/img/blogQuantum-1400.webp 1400w," type="image/webp" sizes="95vw"/>
-<img src="/assets/img/blogQuantum.png" width="100%" height="auto" style="
+<img src="/assets/img/blogQuantum.png" class="img-fluid rounded" width="1184" height="1198" style="
 max-width: 50%;
-" alt="Quantum Computer Chip" title="Quantum Computing Concept" loading="lazy" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"/>
+" alt="Quantum Computer Chip" title="Quantum Computing Concept" data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 </figure>
 <p>What if reality is an illusion? The Simulation Hypothesis—the idea we live in a computer simulation—has fascinated scientists and philosophers for decades. But a key challenge remains: how to test it. Quantum computing could change that. This revolutionary technology blurs the boundaries between science and speculation. Breakthroughs like Google’s “Willow” quantum chip raise an intriguing possibility: these machines might interface with the “hypercomputer” behind our simulated reality—exposing its glitches.</p>
@@ -738,9 +738,9 @@ max-width: 50%;
 
 
 <source class="responsive-img-srcset" srcset="/assets/img/entaglementThesecret-480.webp 480w,/assets/img/entaglementThesecret-800.webp 800w,/assets/img/entaglementThesecret-1400.webp 1400w," type="image/webp" sizes="95vw"/>
-<img src="/assets/img/entaglementThesecret.png" width="100%" height="auto" style="
+<img src="/assets/img/entaglementThesecret.png" class="img-fluid rounded" width="1024" height="1536" style="
 max-width: 50%;
-" alt="Quantum Entanglement Concept" title="Quantum Entanglement" loading="lazy" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"/>
+" alt="Quantum Entanglement Concept" title="Quantum Entanglement" data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 </figure>
 <p>So, here’s the wild idea: What if quantum computers aren’t just working <em>inside</em> our reality? What if they’re “offloading” their toughest calculations to a “hypercomputer”—the hypothetical machine running our universe as a simulation? In this view, quantum entanglement—where particles seem to instantly influence each other across vast distances—could be a shortcut in the simulation’s code, and Willow’s insane speed might be a glimpse of the hypercomputer’s true power, as explored in <a href="https://medium.com/@nicjames0515/the-quantum-connection-to-the-simulation-hypothesis-191645f58514"><em>The Quantum Connection</em></a>.</p>
