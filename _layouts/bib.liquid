@@ -208,18 +208,22 @@
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
       {% if entry.html %}
-        {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
-        {% else %}
-          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
-        {% endif %}
+        {% assign html_url = entry.html %}
+        {% assign first_char = html_url | slice: 0 %}
+        {% unless html_url contains '://' %}
+          {% unless first_char == '/' %}
+            {% assign html_url = html_url | prepend: '/assets/html/' %}
+          {% endunless %}
+          {% assign html_url = html_url | relative_url %}
+        {% endunless %}
+        <a href="{{ html_url }}" class="btn btn-sm z-depth-0" role="button">{{ entry.html_label | default: 'HTML' }}</a>
       {% endif %}
       {% if entry.pdf %}
-        {% if entry.pdf contains '://' %}
-          <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-        {% else %}
-          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-        {% endif %}
+        {% assign pdf_url = entry.pdf %}
+        {% unless pdf_url contains '://' %}
+          {% assign pdf_url = pdf_url | prepend: '/assets/pdf/' | relative_url %}
+        {% endunless %}
+        <a href="{{ pdf_url }}" class="btn btn-sm z-depth-0" role="button">{{ entry.pdf_label | default: 'PDF' }}</a>
       {% endif %}
       {% if entry.supp %}
         {% if entry.supp contains '://' %}

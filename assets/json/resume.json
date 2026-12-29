@@ -25,7 +25,8 @@
       "endDate": "",
       "summary": "Computer Science and Mathematics Division",
       "highlights": [
-        "Co-led the development of Frontier’s graph search algorithm with Hao Lu and Mike Matheson. Frontier ranked first on the November 2026 Graph500 BFS list with 757,616 GTEPS across 9,856 nodes.",
+        "Co-led development of Frontier’s breadth-first search algorithm with Hao Lu and Mike Matheson. Frontier ranked first worldwide in Graph500 in November 2026, traversing 757.6 trillion edges per second across 9,856 nodes.",
+        "First author of a NeurIPS 2026 paper on Gaussian process training. Solving for amplitude analytically reduced training time from 779 to 495 seconds on 22,296 ERA5-Land temperature observations.",
         "Developed graph algorithms for GPU clustering and large-scale analysis of biomedical knowledge graphs."
       ]
     },
@@ -181,7 +182,7 @@
       "name": "Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization",
       "publisher": "The Fortieth Annual Conference on Neural Information Processing Systems (NeurIPS)",
       "releaseDate": "2026-12-09",
-      "authors": "Sao, Piyush; Teranishi, Keita; Seal, Sudip K.; Valero-Lara, Pedro; Miniskar, Narasinga R.",
+      "authors": "Sao, Piyush; Teranishi, Keita; Seal, Sudip K.; Valero-Lara, Pedro; Miniskar, Narasinga Rao",
       "pages": "",
       "url": "https://neurips.cc/virtual/2026/poster/148358"
     },
@@ -666,6 +667,6 @@
   "meta": {
     "canonical": "https://piyush314.github.io/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-29T02:57:35Z"
+    "lastModified": "2026-12-29T03:10:05Z"
   }
 }
