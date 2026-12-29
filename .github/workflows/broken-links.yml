@@ -7,6 +7,10 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_bibliography/**"
+      - "scripts/**"
+      - "_plugins/**"
+      - ".lycheeignore"
       - "**.html"
       - "**.js"
       - "**.liquid"
@@ -25,6 +29,10 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_bibliography/**"
+      - "scripts/**"
+      - "_plugins/**"
+      - ".lycheeignore"
       - "**.html"
       - "**.js"
       - "**.liquid"
@@ -38,15 +46,45 @@ on:
       - "!.github/workflows/prettier.yml"
       - "!lighthouse_results/**"
 
+permissions:
+  contents: read
+
 jobs:
   link-checker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
 
-      - name: Link Checker 🔗
+      - name: Render the site from this revision
+        env:
+          JEKYLL_ENV: production
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends imagemagick
+          pip3 install --upgrade jupyter
+          bundle exec ruby scripts/sync_resume_publications.rb
+          bundle exec jekyll build --lsi
+          bundle exec ruby scripts/seo_check.rb
+
+      - name: Check publisher links with a DOI fallback for outages
+        run: ruby scripts/check_publisher_links.rb >> .lycheeignore
+
+      # Keep Markdown checks. Only scan HTML after Jekyll has resolved Liquid
+      # and replaced the old files tracked in _site.
+      - name: Check Markdown and rendered HTML
         uses: lycheeverse/lychee-action@v1.9.0
         with:
           fail: true
-          # removed md files that include liquid tags
-          args: --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/disabled --exclude-path _posts/deleted --exclude-path _projects/disabled --exclude-path _projects/deleted --verbose --no-progress './**/*.md' './**/*.html'
+          args: >-
+            --verbose --no-progress --max-concurrency 6 --max-retries 3
+            --exclude-path vendor --exclude-path node_modules
+            --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md
+            --exclude-path _posts/disabled --exclude-path _posts/deleted
+            --exclude-path _projects/disabled --exclude-path _projects/deleted
+            './**/*.md' '_site/**/*.html'
