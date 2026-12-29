@@ -10,6 +10,9 @@ go.sum
 .hugo_build.lock
 venv
 
+# Keep the optional editor local
+/al-folio-cms/
+
 # Jekyll
 _site/
 .sass-cache/
