@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://piyush314.github.io/sitemap.xml
+Sitemap: https://piyushsao.org/sitemap.xml
