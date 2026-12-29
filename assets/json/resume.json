@@ -178,6 +178,62 @@
   "certificates": [],
   "publications": [
     {
+      "name": "Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization",
+      "publisher": "The Fortieth Annual Conference on Neural Information Processing Systems (NeurIPS)",
+      "releaseDate": "2026-12-09",
+      "authors": "Sao, Piyush; Teranishi, Keita; Seal, Sudip K.; Valero-Lara, Pedro; Miniskar, Narasinga R.",
+      "pages": "",
+      "url": "https://neurips.cc/virtual/2026/poster/148358"
+    },
+    {
+      "name": "Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros",
+      "publisher": "Zenodo preprint",
+      "releaseDate": "2026-09-19",
+      "authors": "Sao, Piyush",
+      "pages": "",
+      "url": "https://doi.org/10.5281/zenodo.22841847"
+    },
+    {
+      "name": "Low/Mixed-Precision for Level 1 BLAS, a Test Case: AXPY",
+      "publisher": "2026 IEEE High Performance Extreme Computing Conference (HPEC)",
+      "releaseDate": "2026-09-18",
+      "authors": "Valero-Lara, Pedro; Patrou, Maria; Sao, Piyush; Teranishi, Keita; Vetter, Jeffrey S.; Miniskar, Narasinga Rao; Hernandez, Oscar; Seal, Sudip",
+      "pages": "1–7",
+      "url": "https://doi.org/10.1109/HPEC72120.2026.11802085"
+    },
+    {
+      "name": "A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems",
+      "publisher": "Zenodo preprint",
+      "releaseDate": "2026-09-15",
+      "authors": "Sao, Piyush",
+      "pages": "",
+      "url": "https://doi.org/10.5281/zenodo.22776588"
+    },
+    {
+      "name": "Product-Aware Deterministic Rounding for Quantized Matrix Multiplication",
+      "publisher": "arXiv preprint arXiv:2609.31641",
+      "releaseDate": "2026-09-11",
+      "authors": "Sao, Piyush; Miniskar, Narasinga; Valero-Lara, Pedro; Teranishi, Keita; Seal, Sudip",
+      "pages": "",
+      "url": "https://arxiv.org/abs/2609.31641"
+    },
+    {
+      "name": "A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products",
+      "publisher": "arXiv preprint arXiv:2609.05641",
+      "releaseDate": "2026-09-04",
+      "authors": "Sao, Piyush; Miniskar, Narasinga; Valero-Lara, Pedro; Teranishi, Keita; Seal, Sudip",
+      "pages": "",
+      "url": "https://arxiv.org/abs/2609.05641"
+    },
+    {
+      "name": "Exact Limits of Random Projections for Preserving Geometry: Distance Recovery, Nearest-Neighbor Rankings, and Covariance Shape in Gaussian Models",
+      "publisher": "arXiv preprint arXiv:2609.02155",
+      "releaseDate": "2026-09-02",
+      "authors": "Sao, Piyush",
+      "pages": "",
+      "url": "https://arxiv.org/abs/2609.02155"
+    },
+    {
       "name": "Contraction-Gauge Preconditioning for Quantized Matrix Multiplication",
       "publisher": "arXiv preprint arXiv:2607.18745",
       "releaseDate": "2026-07-01",
@@ -610,6 +666,6 @@
   "meta": {
     "canonical": "https://piyush314.github.io/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-28T14:17:01Z"
+    "lastModified": "2026-12-29T02:57:35Z"
   }
 }
