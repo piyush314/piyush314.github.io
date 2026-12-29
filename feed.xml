@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://piyushsao.org/feed.xml" rel="self" type="application/atom+xml"/><link href="https://piyushsao.org/" rel="alternate" type="text/html" hreflang="en"/><updated>2026-12-29T10:50:33+00:00</updated><id>https://piyushsao.org/feed.xml</id><title type="html">Piyush K. Sao</title><subtitle>Piyush K. Sao, staff scientist at Oak Ridge National Laboratory. Research on exascale graph search, sparse linear algebra and machine learning.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://piyushsao.org/feed.xml" rel="self" type="application/atom+xml"/><link href="https://piyushsao.org/" rel="alternate" type="text/html" hreflang="en"/><updated>2026-12-29T10:52:57+00:00</updated><id>https://piyushsao.org/feed.xml</id><title type="html">Piyush K. Sao</title><subtitle>Piyush K. Sao, staff scientist at Oak Ridge National Laboratory. Research on exascale graph search, sparse linear algebra and machine learning.
 </subtitle><entry><title type="html">Cross-Entropy Is a Polynomial in a Trench Coat</title><link href="https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat/" rel="alternate" type="text/html" title="Cross-Entropy Is a Polynomial in a Trench Coat"/><published>2026-09-16T12:00:00+00:00</published><updated>2026-12-29T00:00:00+00:00</updated><id>https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat</id><content type="html" xml:base="https://piyushsao.org/blog/2026/cross-entropy-is-a-polynomial-in-a-trench-coat/"><![CDATA[<p><em>It also moonlights as a partition function, a cumulant generator, and a tool for understanding log-determinants. Its complex zeros are where the cover starts to slip.</em></p>
 <p>A classifier produces a score, or <strong>logit</strong>, for each possible answer: cat, dog, or toaster. <a href="https://en.wikipedia.org/wiki/Softmax_function">Softmax</a> turns those scores into probabilities:</p>
 \[p_j=\frac{e^{z_j}}{\sum_k e^{z_k}}.\]
@@ -191,7 +191,7 @@ A(\theta)-\langle\alpha,\theta\rangle
 <picture>
 
 
-<source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/capacity-geometry-480.webp 480w,/assets/img/cross-entropy/capacity-geometry-800.webp 800w,/assets/img/cross-entropy/capacity-geometry-1400.webp 1400w," type="image/webp" sizes="95vw"/>
+<source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/capacity-geometry-480.webp 480w, /assets/img/cross-entropy/capacity-geometry-800.webp 800w, /assets/img/cross-entropy/capacity-geometry-1400.webp 1400w" type="image/webp" sizes="95vw"/>
 <img src="/assets/img/cross-entropy/capacity-geometry.png" class="img-fluid rounded" width="1448" height="1086" alt="Capacity geometry for P(x)=3+5x+2x squared: target mean 1 lies inside the exponent interval and has a finite optimum; mean 2 lies on its boundary and requires an infinite limiting tilt; mean 3 is outside the interval and has zero capacity." data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 <figcaption class="caption">The three targets from the capacity example, viewed as points relative to the exponent interval. A finite tilt matches an interior mean; boundary means require a limit. Click the image to enlarge.</figcaption>
@@ -302,7 +302,7 @@ e^{t\log(\lambda_i/\mu)}.\]
 <picture>
 
 
-<source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/trace-powers-log-determinants-480.webp 480w,/assets/img/cross-entropy/trace-powers-log-determinants-800.webp 800w,/assets/img/cross-entropy/trace-powers-log-determinants-1400.webp 1400w," type="image/webp" sizes="95vw"/>
+<source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/trace-powers-log-determinants-480.webp 480w, /assets/img/cross-entropy/trace-powers-log-determinants-800.webp 800w, /assets/img/cross-entropy/trace-powers-log-determinants-1400.webp 1400w" type="image/webp" sizes="95vw"/>
 <img src="/assets/img/cross-entropy/trace-powers-log-determinants.png" class="img-fluid rounded" width="1448" height="1086" alt="A matrix spectrum feeds two calculations: positive trace powers emphasize the largest eigenvalues, while a tiny eigenvalue can drive the log-determinant toward negative infinity. The normalized log-moment curve K(t) is convex, equals zero at t=0 and t=1, and has a nonpositive initial slope." data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 <figcaption class="caption">Trace powers sample a spectral curve, while the log-determinant depends on its slope at zero. The tiny-eigenvalue example explains why positive moments can miss a contribution that dominates the logarithm. Click the image to enlarge.</figcaption>
@@ -343,7 +343,7 @@ R=
 <picture>
 
 
-<source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/complex-zeros-softmax-480.webp 480w,/assets/img/cross-entropy/complex-zeros-softmax-800.webp 800w,/assets/img/cross-entropy/complex-zeros-softmax-1400.webp 1400w," type="image/webp" sizes="95vw"/>
+<source class="responsive-img-srcset" srcset="/assets/img/cross-entropy/complex-zeros-softmax-480.webp 480w, /assets/img/cross-entropy/complex-zeros-softmax-800.webp 800w, /assets/img/cross-entropy/complex-zeros-softmax-1400.webp 1400w" type="image/webp" sizes="95vw"/>
 <img src="/assets/img/cross-entropy/complex-zeros-softmax.png" class="img-fluid rounded" width="1448" height="1086" alt="A sum of two positive exponentials stays positive on the real line but has complex zeros on a vertical lattice. The distance from the origin to the nearest zero is the Taylor radius of log F; the same calculation applies to binary softmax and a two-point spectral sum." data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
 </picture>
 <figcaption class="caption">The exponential sum has no real zeros, yet its complex zeros bound the Taylor expansion of its logarithm. In the sigmoid example, zeros of the denominator are poles of the sigmoid. The circle depicts a Taylor convergence radius. Click the image to enlarge.</figcaption>
@@ -721,7 +721,7 @@ Preprint, February 2026.</em></p>]]></content><author><name></name></author><cat
 <picture>
 
 
-<source class="responsive-img-srcset" srcset="/assets/img/blogQuantum-480.webp 480w,/assets/img/blogQuantum-800.webp 800w,/assets/img/blogQuantum-1400.webp 1400w," type="image/webp" sizes="95vw"/>
+<source class="responsive-img-srcset" srcset="/assets/img/blogQuantum-480.webp 480w, /assets/img/blogQuantum-800.webp 800w, /assets/img/blogQuantum-1400.webp 1400w" type="image/webp" sizes="95vw"/>
 <img src="/assets/img/blogQuantum.png" class="img-fluid rounded" width="1184" height="1198" style="
 max-width: 50%;
 " alt="Quantum Computer Chip" title="Quantum Computing Concept" data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
@@ -737,7 +737,7 @@ max-width: 50%;
 <picture>
 
 
-<source class="responsive-img-srcset" srcset="/assets/img/entaglementThesecret-480.webp 480w,/assets/img/entaglementThesecret-800.webp 800w,/assets/img/entaglementThesecret-1400.webp 1400w," type="image/webp" sizes="95vw"/>
+<source class="responsive-img-srcset" srcset="/assets/img/entaglementThesecret-480.webp 480w, /assets/img/entaglementThesecret-800.webp 800w, /assets/img/entaglementThesecret-1400.webp 1400w" type="image/webp" sizes="95vw"/>
 <img src="/assets/img/entaglementThesecret.png" class="img-fluid rounded" width="1024" height="1536" style="
 max-width: 50%;
 " alt="Quantum Entanglement Concept" title="Quantum Entanglement" data-zoomable="" loading="lazy" onerror="this.onerror=null; if (this.parentElement) { this.parentElement.querySelectorAll('.responsive-img-srcset').forEach(function(s){ s.remove(); }); }"/>
