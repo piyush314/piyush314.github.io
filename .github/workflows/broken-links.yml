@@ -75,12 +75,15 @@ jobs:
 
       # Keep Markdown checks. Only scan HTML after Jekyll has resolved Liquid
       # and replaced the old files tracked in _site.
+      # The two bare font origins are preconnect hints in head.liquid.
+      # Stylesheet and font URLs on those hosts still get checked.
       - name: Check Markdown and rendered HTML
         uses: lycheeverse/lychee-action@v1.9.0
         with:
           fail: true
           args: >-
             --verbose --no-progress --max-concurrency 6 --max-retries 3
+            --exclude '^https://fonts[.](googleapis|gstatic)[.]com/$'
             --exclude-path vendor --exclude-path node_modules
             --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md
             --exclude-path _posts/disabled --exclude-path _posts/deleted
