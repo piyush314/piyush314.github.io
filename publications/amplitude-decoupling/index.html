@@ -1,20 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Explore the NeurIPS 2026 paper by Piyush Sao and coauthors. Adjust the model amplitude and compare Gaussian process training runs."
-    />
-    <meta name="author" content="Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara, Narasinga Rao Miniskar" />
-    <link rel="icon" href="/favicon.ico" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the NeurIPS 2026 paper by Piyush Sao and coauthors. Adjust the model amplitude and compare Gaussian process training runs.">
+    <meta name="author" content="Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara, Narasinga Rao Miniskar">
+    <link rel="icon" href="/favicon.ico">
+    
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?249af309b65c2b5bccecb87784077401">
+  <script defer src="/assets/js/google-analytics-setup.js?fcd560c4eb0fe55b8d61b88fc6274095" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+
+
     <title>Amplitude Decoupling in Gaussian Process Training</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/libs/katex-0.18.2/katex.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Roboto+Mono:wght@100..700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/libs/katex-0.18.2/katex.min.css">
     <script defer src="/assets/libs/katex-0.18.2/katex.min.js"></script>
     <script defer src="/assets/libs/katex-0.18.2/contrib/auto-render.min.js"></script>
     <style>
@@ -917,8 +917,8 @@
           <div>
             <a href="/assets/pdf/publications/sao2026-neurips-amplitude.pdf">Paper (PDF)</a>
             <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Poster (PDF)</a>
-            <a href="https://neurips.cc/virtual/2026/poster/148358">NeurIPS</a>
-            <a href="https://openreview.net/forum?id=yTtdoIL1Yk">OpenReview</a>
+            <a href="https://neurips.cc/virtual/2026/poster/148358" rel="external nofollow noopener" target="_blank">NeurIPS</a>
+            <a href="https://openreview.net/forum?id=yTtdoIL1Yk" rel="external nofollow noopener" target="_blank">OpenReview</a>
           </div>
         </nav>
         <div class="kicker">NeurIPS 2026 · Gaussian processes</div>
@@ -999,7 +999,7 @@
           </div>
           <div class="eq-note">
             In $(r, \mathbf{x})$ coordinates the Hessian is block diagonal: $\nabla^2_{(r,\mathbf{x})} F = \mathrm{diag}\bigl(\frac{n}{2}e^{-r},\;
-            \nabla^2 f(\mathbf{x})\bigr)$. Underestimating $\sigma_f^2$ ($r \ll 0$) drives curvature exponentially upward, while overestimating ($r >
+            \nabla^2 f(\mathbf{x})\bigr)$. Underestimating $\sigma_f^2$ ($r \ll 0$) drives curvature exponentially upward, while overestimating ($r &gt;
             0$) grows linearly.
           </div>
         </div>
@@ -1014,7 +1014,7 @@
                 </p>
               </div>
               <div class="chart-frame" id="penalty-chart-wrap">
-                <svg id="penalty-svg" viewBox="0 0 640 320" role="img" aria-label="Amplitude penalty curve and curvature"></svg>
+                <svg id="penalty-svg" viewbox="0 0 640 320" role="img" aria-label="Amplitude penalty curve and curvature"></svg>
               </div>
               <p class="source">Source: Theorem 1 &amp; Proposition 9 (unconstrained NLL and MAP priors on $\sigma_f^2$).</p>
             </div>
@@ -1025,7 +1025,7 @@
                   <label class="field-label" for="slider-r">Mismatch $r = \log(\sigma_f^2 / \sigma_{f,*}^2)$</label>
                   <span class="readout-chip" id="readout-r">-1.53</span>
                 </div>
-                <input type="range" id="slider-r" min="-3.0" max="3.0" step="0.05" value="-1.53" oninput="onPenaltyParamChange()" />
+                <input type="range" id="slider-r" min="-3.0" max="3.0" step="0.05" value="-1.53" oninput="onPenaltyParamChange()">
               </div>
 
               <div class="control-group">
@@ -1033,7 +1033,7 @@
                   <label class="field-label" for="slider-n">Sample Size $n$</label>
                   <span class="readout-chip" id="readout-n">60</span>
                 </div>
-                <input type="range" id="slider-n" min="20" max="200" step="10" value="60" oninput="onPenaltyParamChange()" />
+                <input type="range" id="slider-n" min="20" max="200" step="10" value="60" oninput="onPenaltyParamChange()">
               </div>
 
               <div class="control-group">
@@ -1144,7 +1144,7 @@
                   </p>
                 </div>
                 <div class="chart-frame compact">
-                  <svg id="pole-obj-svg" viewBox="0 0 640 245" role="img" aria-label="Objective change along search line"></svg>
+                  <svg id="pole-obj-svg" viewbox="0 0 640 245" role="img" aria-label="Objective change along search line"></svg>
                 </div>
               </div>
 
@@ -1156,7 +1156,7 @@
                   </p>
                 </div>
                 <div class="chart-frame compact">
-                  <svg id="pole-err-svg" viewBox="0 0 640 245" role="img" aria-label="Cubic extrapolation error comparison"></svg>
+                  <svg id="pole-err-svg" viewbox="0 0 640 245" role="img" aria-label="Cubic extrapolation error comparison"></svg>
                 </div>
                 <p class="source">
                   Live simulation uses exact Cholesky on $n=32$ points (1D SE kernel) matching Appendix B's setup; reference $n=40$ seed-7 metrics
@@ -1171,7 +1171,7 @@
                   <label class="field-label" for="slider-dt">Log-noise-ratio step $d_t$</label>
                   <span class="readout-chip" id="readout-dt">-2.2</span>
                 </div>
-                <input type="range" id="slider-dt" min="-6.5" max="-1.2" step="0.1" value="-2.2" oninput="onPoleSliderChange()" />
+                <input type="range" id="slider-dt" min="-6.5" max="-1.2" step="0.1" value="-2.2" oninput="onPoleSliderChange()">
               </div>
 
               <div class="control-group">
@@ -1179,7 +1179,7 @@
                   <label class="field-label" for="slider-sf0">Initial amplitude $\sigma_{f,0}^2$</label>
                   <span class="readout-chip" id="readout-sf0">0.08</span>
                 </div>
-                <input type="range" id="slider-sf0" min="0.04" max="2.0" step="0.04" value="0.08" oninput="onPoleSliderChange()" />
+                <input type="range" id="slider-sf0" min="0.04" max="2.0" step="0.04" value="0.08" oninput="onPoleSliderChange()">
               </div>
 
               <div class="mini-stats">
@@ -1275,7 +1275,7 @@
             </p>
           </div>
           <div class="chart-frame" id="kappa-chart-wrap">
-            <svg id="kappa-svg" viewBox="0 0 820 270" role="img" aria-label="Condition number comparison across six synthetic GP problems"></svg>
+            <svg id="kappa-svg" viewbox="0 0 820 270" role="img" aria-label="Condition number comparison across six synthetic GP problems"></svg>
           </div>
           <p class="source">
             Source: Table 10. All instances use SE kernel on $[0,1]^3$; ratio $\kappa(H)/\kappa(\nabla^2 f)$ ranges from 2.96× to 4.45×.
@@ -1302,9 +1302,9 @@
           <div class="eq-label">Equation (10) &amp; Definition 7 · Exact Armijo-Margin Split</div>
           <div>$$A_F(\alpha) = A_f(\alpha) + A_\Psi(\alpha)$$</div>
           <div class="eq-note">
-            A rejected trial ($A_F > 0$) is <span class="hl-1">amplitude-only</span> if $A_f(\alpha) \le 0$ (the profiled objective would have passed
-            along the same shape ray), <span class="hl-2">mixed</span> if both $A_f > 0$ and $A_\Psi > 0$, or <strong>shape-only</strong> if $A_\Psi
-            \le 0$. Accepted trials ($A_F \le 0$) with $A_f > 0$ are <strong>amplitude-assisted</strong>.
+            A rejected trial ($A_F &gt; 0$) is <span class="hl-1">amplitude-only</span> if $A_f(\alpha) \le 0$ (the profiled objective would have passed
+            along the same shape ray), <span class="hl-2">mixed</span> if both $A_f &gt; 0$ and $A_\Psi &gt; 0$, or <strong>shape-only</strong> if $A_\Psi
+            \le 0$. Accepted trials ($A_F \le 0$) with $A_f &gt; 0$ are <strong>amplitude-assisted</strong>.
           </div>
         </div>
 
@@ -1319,7 +1319,7 @@
                 </p>
               </div>
               <div class="chart-frame">
-                <svg id="traj-svg" viewBox="0 0 640 280" role="img" aria-label="Unprofiled trajectory decomposition across steps 0 to 6"></svg>
+                <svg id="traj-svg" viewbox="0 0 640 280" role="img" aria-label="Unprofiled trajectory decomposition across steps 0 to 6"></svg>
               </div>
               <div class="table-wrap" style="margin-top: var(--space-sm)">
                 <table class="data-table" id="traj-table">
@@ -1442,7 +1442,7 @@
               <button type="button" class="btn" id="bench-btn-fisher" onclick="setBenchBaseline('fisher')">vs. Safeguarded Fisher</button>
             </div>
             <div class="chart-frame" id="bench-chart-wrap">
-              <svg id="bench-svg" viewBox="0 0 540 310" role="img" aria-label="Paired benchmark evaluation comparison"></svg>
+              <svg id="bench-svg" viewbox="0 0 540 310" role="img" aria-label="Paired benchmark evaluation comparison"></svg>
             </div>
             <p class="source">
               Source: Tables 3, 5, and 6. Safeguarded Fisher scoring forms $p$ extra $M^{-1}\partial_j M$ solves ($\Theta(pn^3)$) per step.
@@ -1456,7 +1456,7 @@
               <p class="chart-sub">Mean rejected trials per run ($n=80$, 20 paired starts, Table 7)</p>
             </div>
             <div class="chart-frame" id="sweep-chart-wrap">
-              <svg id="sweep-svg" viewBox="0 0 540 310" role="img" aria-label="Rejected trials per run as noise ratio approaches zero"></svg>
+              <svg id="sweep-svg" viewbox="0 0 540 310" role="img" aria-label="Rejected trials per run as noise ratio approaches zero"></svg>
             </div>
             <p class="source">
               Source: Table 7. Per-trial rejection rates stayed 0.36–0.50 across all variants; amplitude-initialized runs rejected 1.25×–1.61× more
@@ -1640,8 +1640,7 @@ for each L-BFGS step:
   Compute shape search direction d_x from L-BFGS history and grad_x f
   Backtrack alpha until f(x + alpha * d_x) satisfies Armijo sufficient decrease
   Update x and L-BFGS history with accepted trial
-return x* = x, sigma_f^2* = q(x*) / n</pre
-            >
+return x* = x, sigma_f^2* = q(x*) / n</pre>
           </div>
         </details>
       </section>
@@ -1649,11 +1648,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre
       <footer class="sources-footer">
         <div>
           <strong>Paper</strong> · Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara, and Narasinga Rao Miniskar,
-          <a href="/assets/pdf/publications/sao2026-neurips-amplitude.pdf"
-            ><em
-              >Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization</em
-            ></a
-          >, Oak Ridge National Laboratory (40th Conference on Neural Information Processing Systems, NeurIPS 2026).
+          <a href="/assets/pdf/publications/sao2026-neurips-amplitude.pdf"><em>Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization</em></a>, Oak Ridge National Laboratory (40th Conference on Neural Information Processing Systems, NeurIPS 2026).
         </div>
         <div>
           <strong>Benchmarks and datasets</strong> · ERA5-Land 2 m hourly temperature (Muñoz-Sabater et al., 2021; CC BY 4.0); Bike Sharing (Fanaee-T,
@@ -1663,7 +1658,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre
         </div>
         <div>
           <a href="/publications/">All publications</a> · <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Download the poster</a> ·
-          <a href="https://neurips.cc/virtual/2026/poster/148358">NeurIPS 2026</a>
+          <a href="https://neurips.cc/virtual/2026/poster/148358" rel="external nofollow noopener" target="_blank">NeurIPS 2026</a>
         </div>
       </footer>
     </main>
