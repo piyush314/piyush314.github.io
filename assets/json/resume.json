@@ -26,7 +26,7 @@
       "endDate": "",
       "summary": "Computer Science and Mathematics Division",
       "highlights": [
-        "Co-led development of Frontier’s breadth-first search algorithm with Hao Lu and Mike Matheson. Frontier ranked first worldwide in Graph500 in November 2026, traversing 757.6 trillion edges per second across 9,856 nodes.",
+        "Led end-to-end algorithm design and implementation for Frontier’s Graph500 breadth-first search, from random number generation to distributed sparse collectives and GPU kernels. Collaborated with Hao Lu and Mike Matheson on the full-scale submission across 9,856 nodes, ranking first worldwide in November 2026 at 757.6 trillion edge traversals per second.",
         "First author of a NeurIPS 2026 paper on Gaussian process training. Solving for amplitude analytically reduced training time from 779 to 495 seconds on 22,296 ERA5-Land temperature observations.",
         "Developed graph algorithms for GPU clustering and large-scale analysis of biomedical knowledge graphs."
       ]
@@ -125,7 +125,7 @@
       "date": "2026-11-15",
       "awarder": "Graph500",
       "url": "https://graph500.org/?page_id=1477",
-      "summary": "Co-led the ORNL team that achieved 757.6 trillion edge traversals per second."
+      "summary": "Led end-to-end BFS algorithm and implementation; collaborated with Hao Lu and Mike Matheson on the 9,856-node submission (757.6 trillion edge traversals per second)."
     },
     {
       "title": "ORNL Special Performance Award",

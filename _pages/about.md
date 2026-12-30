@@ -23,7 +23,7 @@ I design algorithms for supercomputers. I study how to solve large systems of eq
 <div class="frontier-highlight" markdown="1">
 ## Frontier takes first place in Graph500
 
-With Hao Lu and Mike Matheson, I co-led the team that developed Frontier’s graph search algorithm. It reached **757.6 trillion edge traversals per second** across 9,856 nodes in the November 2026 breadth-first search benchmark.
+I led the end-to-end algorithm and implementation behind Frontier’s breadth-first search—from random number generation to distributed sparse collectives and GPU kernels. In collaboration with Hao Lu and Mike Matheson, we scaled the Graph500 submission across 9,856 nodes to **757.6 trillion edge traversals per second**, taking first place worldwide in November 2026.
 
 {% include frontier_links.liquid %} · [Official results]({{ site.data.frontier.results }})
 
