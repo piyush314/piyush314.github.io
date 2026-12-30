@@ -1933,21 +1933,31 @@ paper:
           </p>
         </div>
         <aside class="impact-callout" aria-labelledby="gordon-bell-heading">
-          <div class="kicker">Related research</div>
-          <h3 id="gordon-bell-heading">Shortest paths in biomedical knowledge graphs</h3>
-          <p>Two related projects were ACM Gordon Bell Prize finalists. Their performance figures describe separate applications.</p>
+          <div class="kicker">ACM Gordon Bell Prize finalists · SC20 and SC22</div>
+          <h3 id="gordon-bell-heading">Scaling all-pairs shortest paths from Summit to Frontier</h3>
+          <p>
+            Both projects used the distributed Floyd–Warshall method described in this paper to compute all-pairs shortest paths (APSP).
+            <strong>Piyush Sao led the development of the distributed APSP solver and the effort to scale it on Summit and Frontier.</strong>
+            Ramakrishnan Kannan led the biomedical knowledge graph applications.
+          </p>
+          <p>
+            The reported rates come from timing the APSP computation end to end. The timings include communication between nodes and exclude
+            initialization and input/output.
+          </p>
           <ul>
             <li>
-              <strong>SC20 · Summit.</strong>
-              <a href="https://www.osti.gov/servlets/purl/1798621"><em>Scalable Knowledge Graph Analytics at 136 Petaflop/s</em> (PDF)</a> explored
-              possible drug treatments using connections in the COVID-19 literature.
+              <strong>Summit · 136 PFLOP/s.</strong> <a href="https://www.osti.gov/servlets/purl/1798621">DSNAPSHOT (SC20, PDF)</a> computed all
+              pairwise distances for a graph with 4.43 million vertices in 21.3 minutes on 4,096 nodes.
             </li>
             <li>
-              <strong>SC22 · Frontier.</strong>
-              <a href="https://www.osti.gov/servlets/purl/1997807"><em>Exaflops Biomedical Knowledge Graph Analytics</em> (PDF)</a> studied paths in
-              the SPOKE biomedical knowledge graph, reaching 1.004 EFLOP/s.
+              <strong>Frontier · 1.004 EFLOP/s.</strong> <a href="https://www.osti.gov/servlets/purl/1997807">COAST (SC22, PDF)</a> completed the same
+              computation for 7.06 million vertices in 11.7 minutes on 9,200 nodes.
             </li>
           </ul>
+          <p>
+            The <a href="/assets/pdf/publications/lu2023eurompi-comm.pdf">EuroMPI ’23 paper (PDF)</a> explains how the team optimized communication
+            across a two-dimensional grid of MPI processes.
+          </p>
           <p><a href="/projects/6_knowledgegraphs/">Explore the knowledge graph research project →</a></p>
         </aside>
       </section>

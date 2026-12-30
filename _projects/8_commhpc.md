@@ -68,7 +68,9 @@ Developed unified code paths supporting:
 
 ## Exascale MPI Optimization
 
-Work on optimizing 2D grid-based MPI communication patterns at exascale (EuroMPI 2023), addressing bottlenecks in data exchange patterns common to both linear algebra and graph algorithms.
+I led the effort to scale the distributed all-pairs shortest paths (APSP) solver on Summit and Frontier for two ACM Gordon Bell Prize finalist projects. Ramakrishnan Kannan led the biomedical knowledge graph applications. The [end-to-end APSP benchmarks](https://piyushsao.org/publications/parallelfw/#gordon-bell-heading) reached **136 PFLOP/s on Summit** (SC20) and **1.004 EFLOP/s on Frontier** (SC22).
+
+The distributed Floyd–Warshall method described in our ParallelFW paper arranges MPI processes in a two-dimensional grid. Each process can start broadcasting the next panels while GPUs finish computing the current update. Our EuroMPI 2023 paper examines how these communication techniques improve performance for both APSP and the mixed-precision dense solver `HPL-MxP`.
 
 ## Community Standards
 
@@ -77,6 +79,7 @@ Co-authored the **Interface for Sparse Linear Algebra Operations** (2024), a com
 ## Key Publications
 
 - P. Sao, R. Kannan, X.S. Li, R. Vuduc. _A communication-avoiding 3D sparse triangular solver._ ICS 2019 {% cite sao2019ics %}.
+- P. Sao, H. Lu, R. Kannan, V. Thakkar, R. Vuduc, T. Potok. _Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters._ HPDC 2021 ([Interactive page](https://piyushsao.org/publications/parallelfw/)) {% cite sao2020scalable %}.
 - Y. Liu, N. Ding, P. Sao, S. Williams, X.S. Li. _Unified Communication Optimization Strategies for Sparse Triangular Solver on CPU and GPU Clusters._ SC 2023 {% cite liu2023unified %}.
 - H. Lu, P. Sao, M. Matheson, R. Kannan, F. Wang, T. Potok. _Optimizing Communication in 2D Grid-Based MPI Applications at Exascale._ EuroMPI 2023 {% cite lu2023optimizing %}.
 - V. Thakkar, R. Kannan, P. Sao, et al. _Dense semiring linear algebra on modern CUDA hardware._ SIAM CSE 2021 {% cite thakkar2021dense %}.

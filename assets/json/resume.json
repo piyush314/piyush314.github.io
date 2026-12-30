@@ -28,7 +28,8 @@
       "highlights": [
         "Led end-to-end algorithm design and implementation for Frontier’s Graph500 breadth-first search, from random number generation to distributed sparse collectives and GPU kernels. Collaborated with Hao Lu and Mike Matheson on the full-scale submission across 9,856 nodes, ranking first worldwide in November 2026 at 757.6 trillion edge traversals per second.",
         "First author of a NeurIPS 2026 paper on Gaussian process training. Solving for amplitude analytically reduced training time from 779 to 495 seconds on 22,296 ERA5-Land temperature observations.",
-        "Developed graph algorithms for GPU clustering and large-scale analysis of biomedical knowledge graphs."
+        "Led development and scaling of the distributed all-pairs shortest paths (APSP) solver for two ACM Gordon Bell Prize finalist projects. End-to-end APSP runs sustained 136 PFLOP/s on Summit and 1.004 EFLOP/s on Frontier. Ramakrishnan Kannan led the biomedical knowledge graph applications. We published the scaling techniques at HPDC 2021 and EuroMPI 2023.",
+        "Developed parallel GPU algorithms in ArborX for minimum spanning trees and single-linkage clustering (PANDORA, ICPP 2024)."
       ]
     },
     {
@@ -137,7 +138,7 @@
       "title": "SC22 Gordon Bell Finalist",
       "date": "2022",
       "awarder": "",
-      "summary": "Exaflops biomedical knowledge graph analytics",
+      "summary": "Led development and scaling of COAST for Exaflops Biomedical Knowledge Graph Analytics. The APSP computation took 11.7 minutes on 9,200 Frontier nodes, sustaining 1.004 EFLOP/s.",
       "url": "https://www.olcf.ornl.gov/sc22/"
     },
     {
@@ -157,7 +158,7 @@
       "title": "SC20 Gordon Bell Finalist",
       "date": "2020",
       "awarder": "",
-      "summary": "Scalable Knowledge Graph Analytics at 136 PetaFlop/s",
+      "summary": "Led development and scaling of DSNAPSHOT for Scalable Knowledge Graph Analytics. The APSP computation took 21.3 minutes on 4,096 Summit nodes, sustaining 136 PFLOP/s.",
       "url": "https://www.olcf.ornl.gov/2020/11/10/four-teams-using-ornls-summit-supercomputer-named-finalists-in-2020-gordon-bell-prize/"
     },
     {
@@ -631,6 +632,6 @@
   "meta": {
     "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-30T19:21:35Z"
+    "lastModified": "2026-12-30T19:51:34Z"
   }
 }
