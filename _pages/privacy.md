@@ -22,4 +22,4 @@ If you choose **Decline**, the site does not load Google Analytics. Your browser
 
 This preference covers Google Analytics. GitHub Pages hosts the site, and some pages load fonts, scripts or embedded content from other providers. Their servers receive the network requests required to deliver those resources.
 
-For questions, contact [Piyush Sao](mailto:saopk@ornl.gov).
+For questions, email me at [{{ site.email }}](mailto:{{ site.email | encode_email }}) or [{{ site.ornl_email }}](mailto:{{ site.ornl_email | encode_email }}).

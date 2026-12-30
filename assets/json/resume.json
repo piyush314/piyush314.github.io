@@ -3,7 +3,8 @@
     "name": "Piyush K. Sao",
     "label": "Staff Scientist",
     "image": "",
-    "email": "saopk@ornl.gov",
+    "email": "piyush@piyushsao.org",
+    "ornlEmail": "saopk@ornl.gov",
     "phone": "",
     "url": "https://piyushsao.org",
     "summary": "I develop parallel algorithms for graph search, sparse linear algebra and machine learning on large CPU and GPU systems.",
@@ -630,6 +631,6 @@
   "meta": {
     "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-29T03:10:05Z"
+    "lastModified": "2026-12-29T18:59:44Z"
   }
 }

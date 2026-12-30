@@ -11,7 +11,11 @@
     {% when 'discord_id' %}
       <a href="https://discord.com/users/{{ social[1] }}" title="Discord"><i class="fa-brands fa-discord"></i></a>
     {% when 'email' %}
-      <a href="mailto:{{ social[1] | encode_email }}" title="Email" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      {% if social[1] and site.email %}
+        <a href="mailto:{{ site.email | encode_email }}" title="Email {{ site.email }}" aria-label="Email {{ site.email }}"
+          ><i class="fa-solid fa-envelope" aria-hidden="true"></i
+        ></a>
+      {% endif %}
     {% when 'facebook_id' %}
       <a href="https://facebook.com/{{ social[1] }}" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
     {% when 'flickr_id' %}

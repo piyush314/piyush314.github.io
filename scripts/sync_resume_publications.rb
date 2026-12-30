@@ -80,6 +80,8 @@ resume['references'] = []
 config = YAML.safe_load_file(File.join(ROOT, '_config.yml'), aliases: true)
 site_url = config.fetch('url').delete_suffix('/') + config['baseurl'].to_s.delete_suffix('/')
 resume['basics']['url'] = site_url
+resume['basics']['email'] = config.fetch('email')
+resume['basics']['ornlEmail'] = config.fetch('ornl_email')
 resume['meta']['canonical'] = "#{site_url}/assets/json/resume.json"
 resume['meta']['lastModified'] = Time.now.utc.strftime('%Y-%m-%dT%H:%M:%SZ')
 

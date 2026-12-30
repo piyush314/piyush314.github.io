@@ -7,7 +7,7 @@
 # bluesky_url: # your bluesky URL
 # dblp_url: # your DBLP profile url
 # discord_id: # your discord id (18-digit unique numerical identifier)
-email: saopk@ornl.gov # your email address
+email: true # show the primary email from _config.yml
 # facebook_id: # your facebook id
 # flickr_id: # your flickr id
 github_username: piyush314 # your GitHub user name

@@ -33,4 +33,6 @@ At ORNL’s [Computer Science and Mathematics Division](https://www.ornl.gov/div
 
 I studied at [IIT Madras](https://www.iitm.ac.in/) and earned my PhD at [Georgia Tech](https://cse.gatech.edu/), where I worked with [Richard Vuduc](https://vuduc.org/) in the [HPC Garage](https://hpcgarage.org/).
 
-[Publications]({{ '/publications/' | relative_url }}) · [CV and résumé]({{ '/cv/' | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.scholar_userid }}) · [Email](mailto:{{ site.email | encode_email }})
+[Publications]({{ '/publications/' | relative_url }}) · [CV and résumé]({{ '/cv/' | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.scholar_userid }})
+
+Email me at [{{ site.email }}](mailto:{{ site.email | encode_email }}) or [{{ site.ornl_email }}](mailto:{{ site.ornl_email | encode_email }}).
