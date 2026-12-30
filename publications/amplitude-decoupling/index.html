@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore the NeurIPS 2026 study by Piyush Sao and coauthors. Profiling amplitude reduced likelihood evaluations in six of eight full-size Gaussian process runs.">
+    <meta name="description" content="See why solving for amplitude can speed up Gaussian process training. Explore the NeurIPS 2026 results with interactive charts and a step-by-step example.">
     <meta name="author" content="Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara, Narasinga Rao Miniskar">
     <meta name="citation_title" content="Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization">
     
@@ -29,13 +29,13 @@
     <meta property="og:site_name" content="Piyush K. Sao">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Amplitude Decoupling in Gaussian Process Training | Piyush K. Sao">
-    <meta property="og:description" content="Explore the NeurIPS 2026 study by Piyush Sao and coauthors. Profiling amplitude reduced likelihood evaluations in six of eight full-size Gaussian process runs.">
+    <meta property="og:description" content="See why solving for amplitude can speed up Gaussian process training. Explore the NeurIPS 2026 results with interactive charts and a step-by-step example.">
     <meta property="og:url" content="https://piyushsao.org/publications/amplitude-decoupling/">
     <meta property="og:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
     <meta property="og:locale" content="en">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Amplitude Decoupling in Gaussian Process Training">
-    <meta name="twitter:description" content="Explore the NeurIPS 2026 study by Piyush Sao and coauthors. Profiling amplitude reduced likelihood evaluations in six of eight full-size Gaussian process runs.">
+    <meta name="twitter:description" content="See why solving for amplitude can speed up Gaussian process training. Explore the NeurIPS 2026 results with interactive charts and a step-by-step example.">
     <meta name="twitter:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
     
     <meta name="twitter:site" content="@piyusch">
@@ -47,7 +47,7 @@
         "@type": "WebPage",
         "name": "Amplitude Decoupling in Gaussian Process Training",
         "headline": "Amplitude Decoupling in Gaussian Process Training: Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization",
-        "description": "Explore the NeurIPS 2026 study by Piyush Sao and coauthors. Profiling amplitude reduced likelihood evaluations in six of eight full-size Gaussian process runs.",
+        "description": "See why solving for amplitude can speed up Gaussian process training. Explore the NeurIPS 2026 results with interactive charts and a step-by-step example.",
         "url": "https://piyushsao.org/publications/amplitude-decoupling/",
         "isPartOf": { "@id": "https://piyushsao.org/#website" },
         "mainEntity": {
@@ -150,7 +150,7 @@
         --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 15%, var(--background)) 60%);
 
         /* Semantic tokens */
-        --positive: #1b8a6b;
+        --positive: #116e55;
         --warning: #b43c0b;
         --focus: #121212;
 
@@ -223,6 +223,22 @@
       .prose p:last-child {
         margin-bottom: 0;
       }
+      .prose ul {
+        padding-left: 1.3em;
+        margin: 0;
+      }
+      .prose li + li {
+        margin-top: var(--space-sm);
+      }
+      .prose a {
+        color: var(--secondary);
+        text-underline-offset: 0.18em;
+      }
+      .prose a:focus-visible,
+      details.inline-drawer summary:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
 
       /* Typography roles */
       .kicker {
@@ -230,7 +246,6 @@
         font-size: var(--label-size);
         font-weight: 500;
         letter-spacing: 0.08em;
-        text-transform: uppercase;
         color: var(--tertiary);
         margin-bottom: var(--space-sm);
       }
@@ -332,15 +347,48 @@
         padding-top: 0;
         border-top: none;
       }
+      .review-highlight {
+        align-self: start;
+        margin: 0;
+        padding-inline-start: var(--space-md);
+        border-inline-start: 3px dotted var(--tertiary);
+        scroll-margin-block-start: var(--space-xl);
+      }
+      .review-highlight blockquote {
+        margin: 0;
+        font-size: clamp(1.05rem, 1rem + 0.22vw, 1.18rem);
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+      .review-highlight figcaption {
+        margin-top: var(--space-sm);
+        font-size: 0.94rem;
+        font-style: italic;
+        color: var(--on-surface-variant);
+        text-wrap: balance;
+      }
+      @media (min-width: 900px) {
+        .paper-summary {
+          grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+          column-gap: var(--space-xl);
+        }
+        .paper-summary > h2 {
+          grid-column: 1 / -1;
+        }
+      }
 
       /* Ink-ruled stat strip */
       .stat-strip {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: var(--space-lg);
         margin-top: var(--space-sm);
       }
       .stat {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 0;
         border-top: var(--ink-rule);
         padding-top: var(--space-sm);
         border-radius: var(--rounded-lg);
@@ -348,19 +396,21 @@
       .stat-label {
         font-family: var(--font-label);
         font-size: var(--label-size);
-        text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--on-surface-variant);
         margin-bottom: var(--space-xs);
       }
       .stat-number {
         font-family: var(--font-label);
-        font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.35rem);
+        font-size: clamp(1rem, 3.05vw, 2.1rem);
         font-weight: 500;
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.025em;
         line-height: 1.1;
         color: var(--on-surface);
+      }
+      .stat-number .katex {
+        font-size: 0.96em;
       }
       .stat-delta {
         font-family: var(--font-label);
@@ -401,8 +451,14 @@
         background: var(--surface-container-low);
         border-left: 3px solid var(--on-surface);
         padding: var(--space-md) var(--space-lg);
-        max-width: 72ch;
+        max-width: 100%;
         overflow-x: auto;
+      }
+      .equation-band .katex-display {
+        margin: 0;
+      }
+      .equation-band .katex-display > .katex {
+        min-width: max-content;
       }
       .equation-band .eq-label {
         font-family: var(--font-label);
@@ -843,6 +899,14 @@
       }
 
       /* Responsive adjustments */
+      @media (max-width: 980px) {
+        .stat-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stat-number {
+          font-size: clamp(1rem, 5.85vw, 1.85rem);
+        }
+      }
       @media (max-width: 860px) {
         .figure-split {
           grid-template-columns: 1fr;
@@ -853,8 +917,8 @@
           padding: var(--space-md) var(--space-md) var(--space-2xl);
           gap: var(--space-xl);
         }
-        .stat-strip {
-          grid-template-columns: 1fr 1fr;
+        .equation-band {
+          padding-inline: var(--space-sm);
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -934,9 +998,6 @@
         .paper-links div {
           gap: 0.65rem 0.85rem;
         }
-        .stat-number {
-          font-size: clamp(1.15rem, 5.4vw, 1.65rem);
-        }
         .page-grid {
           padding-top: var(--space-md);
         }
@@ -1011,8 +1072,10 @@
           <span class="paper-subtitle">Exact Decomposition, Pole Cancellation, and Evaluation-Efficient Optimization</span>
         </h1>
         <p class="deck">
-          A rejected step in Gaussian process training can cost as much as an accepted one. What changes when we solve for the amplitude exactly at
-          each trial? Explore the penalty, follow a line search and compare the results across datasets.
+          Every trial step in exact Gaussian process training requires factorizing an $n \times n$ covariance matrix, so a rejected line-search step
+          costs as much as an accepted one. Standard optimizers still spend evaluations tuning the kernel's overall output scale ($\sigma_f^2$)
+          numerically—even though we can solve for it exactly at every step with a single scalar division. Explore what this decoupling removes, trace
+          a live line search, and compare evaluation savings across datasets.
         </p>
         <div class="byline">
           <span>Piyush Sao, Keita Teranishi, Sudip K. Seal, Pedro Valero-Lara, and Narasinga Rao Miniskar</span>
@@ -1021,51 +1084,77 @@
 
         <div class="prose">
           <p>
-            On 22,296 ERA5-Land temperature observations, each Cholesky factorization took about 35 seconds.
-            <span class="hl-1">Unprofiled L-BFGS</span> used 22 evaluations, including three rejected trials.
-            <span class="hl-2">Profiled L-BFGS</span> used 13 evaluations and cut runtime from 779 to 495 seconds.
+            <strong>The cost in practice:</strong> On 22,296 ERA5-Land temperature observations, training took roughly 35 seconds per evaluation.
+            Standard (unprofiled) L-BFGS needed 22 evaluations—including three rejected line-search trials—and ran for 779 seconds. Solving for
+            $\sigma_f^2$ in closed form (profiled L-BFGS) converged in 13 evaluations, cutting runtime to 495 seconds.
           </p>
         </div>
-
         <div class="stat-strip" aria-label="Headline experimental findings">
           <div class="stat">
-            <div class="stat-label">Amplitude-Only Rejections</div>
+            <div class="stat-label">Scale-Driven Rejections</div>
             <div class="stat-number">63%</div>
-            <div class="stat-delta story">38 of 60 rejected synthetic trials</div>
-            <div class="stat-bar"><span style="width: 63%"></span></div>
+            <div class="stat-delta story">38 of 60 rejected synthetic line-search trials failed solely due to $\sigma_f^2$</div>
           </div>
           <div class="stat">
-            <div class="stat-label">Synthetic &amp; Subset Wins</div>
+            <div class="stat-label">Benchmark Wins (Multi-Start)</div>
             <div class="stat-number">7 / 8</div>
-            <div class="stat-delta compare">Holm p ≤ 3×10⁻³ · saves 7.5–24 evals</div>
-            <div class="stat-bar"><span class="compare" style="width: 87.5%"></span></div>
+            <div class="stat-delta compare">Holm $p \le 3 \times 10^{-3}$ · saves 7.5–24 evaluations per run</div>
           </div>
           <div class="stat">
-            <div class="stat-label">Full-Size Eval Savings</div>
+            <div class="stat-label">Full-Size Exact GP Savings</div>
             <div class="stat-number">12.5–55.6%</div>
-            <div class="stat-delta positive">6 of 8 runs · Bike rose +18.8%</div>
-            <div class="stat-bar"><span class="positive" style="width: 75%"></span></div>
+            <div class="stat-delta positive">Fewer evaluations in 6 of 8 runs · Bike rose +18.8%</div>
           </div>
           <div class="stat">
-            <div class="stat-label">Identity Accuracy</div>
-            <div class="stat-number">≤ 5×10⁻¹³</div>
-            <div class="stat-delta">Verified over 750 random points</div>
-            <div class="stat-bar"><span class="compare" style="width: 100%"></span></div>
+            <div class="stat-label">Decomposition Accuracy</div>
+            <div class="stat-number">$\le 5 \times 10^{-13}$</div>
+            <div class="stat-delta">Exact identity verified over 750 random parameter points</div>
           </div>
         </div>
       </header>
 
-      <section id="paper" class="section-block" aria-labelledby="abstract-heading">
+      <section id="paper" class="section-block paper-summary" aria-labelledby="abstract-heading">
         <h2 id="abstract-heading">Abstract</h2>
         <div class="prose">
-          
-          <p>Gaussian process (GP) hyperparameters are commonly fit by maximizing the marginal likelihood, and the function variance $\sigma_f^2$ can be profiled out in closed form. We characterize exactly what profiling removes. For covariance matrices $K=e^a M(x)$ with $a=\log\sigma_f^2$, the negative log-likelihood decomposes as $F(a,x)=f(x)+\Psi_n(r)$ with $\Psi_n(r)=\frac{n}{2}(e^{-r}+r-1)$, where $f$ is the profiled objective and $r=a-a^*(x)$ is the amplitude mismatch between the current and the optimal log function variance.</p>
-          
-          <p>At simple zeros of an eigenvalue of the analytically continued kernel matrix, the convex penalty $\Psi_n$ carries the polar singularity of $F$, where $f$ has only a logarithmic branch point. On the profile manifold, wherever the joint Hessian is positive definite, removing $\Psi_n$ cannot increase the condition number relative to it. The identity splits every Armijo margin exactly into a profiled-shape part and an amplitude-mismatch part, which grades each rejected line-search trial using quantities an evaluation already computes, and it extends to log-normal, gamma, and inverse-gamma priors on $\sigma_f^2$.</p>
-          
-          <p>Over 20 paired starts on synthetic problems and on subsets of three regression benchmarks, profiling reduced L-BFGS objective evaluations in seven of eight settings (Holm-adjusted Wilcoxon $p \le 3 \times 10^{-3}$). In full-size exact GPs on ERA5-Land and the Bike, Elevators, and Kin40k benchmarks ($n$ from 14,940 to 36,000), it reduced evaluations in six of eight runs, by 12.5% to 55.6%, and increased them on Bike, by up to 18.8%. None of the unprofiled rejections was amplitude-only, whereas six of seven were when four of the runs were repeated with the coordinates and step rules of the profiled runs.</p>
-          
+          <p>
+            Training an exact Gaussian process (GP) means tuning kernel hyperparameters to maximize the marginal likelihood, where each objective
+            evaluation requires an expensive matrix factorization. Although the kernel's overall output scale (function variance $\sigma_f^2$) admits
+            an exact closed-form optimum at every step—a technique called <em>profiling</em>—standard optimizers typically tune it numerically
+            alongside the other hyperparameters. We characterize exactly what profiling removes from the training objective. Factoring the covariance
+            matrix as $K = e^a M(x)$ with $a = \log \sigma_f^2$ splits the negative log-likelihood cleanly into $F(a,x) = f(x) + \Psi_n(r)$. Here $f$
+            is the profiled objective, $r = a - a^*(x)$ measures the mismatch between the current and optimal log output scale, and $\Psi_n(r) =
+            \frac{n}{2}(e^{-r} + r - 1)$ is an asymmetric convex penalty.
+          </p>
+          <p>
+            This exact split reveals why jointly optimizing $\sigma_f^2$ creates avoidable line-search friction—and yields three structural gains from
+            profiling. First, $\Psi_n$ carries the entire polar singularity of $F$ at simple zeros of an eigenvalue of the analytically continued
+            kernel matrix; profiling cancels that pole completely, leaving $f$ with only a milder logarithmic branch point. Second, profiling never
+            worsens local curvature conditioning: wherever the joint Hessian is positive definite on the profile manifold, removing $\Psi_n$ keeps the
+            condition number at or below the joint Hessian's. Third, the identity splits every Armijo line-search margin into a profiled-shape term
+            and an amplitude-mismatch term, diagnosing why any rejected trial failed using quantities an evaluation already computes. The same
+            decomposition extends directly to log-normal, gamma, and inverse-gamma priors on $\sigma_f^2$.
+          </p>
+          <p>
+            Empirically, profiling reduced L-BFGS objective evaluations in seven of eight settings across 20 paired starts on synthetic problems and
+            subsets of three regression benchmarks (Holm-adjusted Wilcoxon $p \le 3 \times 10^{-3}$). On full-size exact GPs spanning $n = 14{,}940$
+            to $36{,}000$ points (ERA5-Land, Bike, Elevators, and Kin40k), profiling cut evaluations by 12.5% to 55.6% in six of eight runs, though
+            evaluations rose by up to 18.8% on Bike. Finally, our Armijo diagnostic shows how strongly rejection causes depend on optimization setup:
+            none of the rejections under the original unprofiled protocol was amplitude-only, whereas six of seven became amplitude-only when we
+            repeated four runs with the profiled coordinates and step rules.
+          </p>
         </div>
+        <figure class="review-highlight prose" id="review" aria-label="Excerpt from the initial meta-review">
+          <blockquote cite="https://openreview.net/forum?id=yTtdoIL1Yk&amp;noteId=afewGrjzmi">
+            <p>
+              "Resolving a longstanding conceptual gap in the field. The derived theoretical properties (the pole cancellation result and Hessian
+              decoupling in particular) were praised as convincing and insightful. The Armijo failure diagnostic was highlighted as a novel and
+              practical tool."
+            </p>
+          </blockquote>
+          <figcaption>
+            — NeurIPS 2026 Area Chair Meta-Review (<a href="https://openreview.net/forum?id=yTtdoIL1Yk&amp;noteId=afewGrjzmi" rel="external nofollow noopener" target="_blank">OpenReview</a>)
+          </figcaption>
+        </figure>
       </section>
 
       <!-- SECTION 1: EXACT AMPLITUDE DECOUPLING -->
@@ -1074,55 +1163,47 @@
           <div class="kicker">01 · Exact Amplitude Decoupling (Theorem 1 &amp; Proposition 2)</div>
           <h2 id="sec1-heading">Every unprofiled evaluation adds an asymmetric convex penalty $\Psi_n(r)$</h2>
         </div>
-
         <div class="prose">
           <p>
-            Factoring out the log function variance $a = \log \sigma_f^2$ writes the covariance matrix as $K = e^a M(\mathbf{x})$, where
-            $M(\mathbf{x}) = C(\ell) + \tau I$ and $\tau = \sigma_n^2 / \sigma_f^2$ is the noise-to-signal ratio. Given $q(\mathbf{x}) =
-            \mathbf{y}^\top M(\mathbf{x})^{-1} \mathbf{y}$, minimizing the negative log-likelihood $F(a,\mathbf{x})$ over $a$ at fixed $\mathbf{x}$
-            yields $e^{a^*(\mathbf{x})} = \sigma_{f,*}^2(\mathbf{x}) = q(\mathbf{x})/n$ at the cost of a single scalar division.
+            Factoring the log function variance $a = \log \sigma_f^2$ out of the covariance matrix gives $K = e^a M(x)$, where $M(x) = C(\ell) + \tau
+            I$ and $\tau = \sigma_n^2 / \sigma_f^2$ is the noise-to-signal ratio. Once we compute $q(x) = y^\top M(x)^{-1} y$, minimizing the negative
+            log-likelihood $F(a,x)$ over $a$ at fixed $x$ takes a single scalar division: $e^{a^*(x)} = \sigma_{f,*}^2(x) = q(x)/n$.
           </p>
           <p>
-            Away from the profile manifold $\{a = a^*(\mathbf{x})\}$, substituting $r = a - a^*(\mathbf{x})$ splits the
-            <span class="hl-1">unprofiled objective $F(a,\mathbf{x})$</span> into the
-            <span class="hl-2">profiled objective $f(\mathbf{x})$</span> plus an exact non-negative gap:
+            Away from the profile manifold $\{a = a^*(x)\}$, writing $r = a - a^*(x)$ splits the unprofiled objective $F(a,x)$ into the profiled
+            objective $f(x)$ and an exact non-negative gap:
           </p>
         </div>
-
-        <div class="equation-band">
-          <div class="eq-label">Theorem 1 · Amplitude-Mismatch Decomposition</div>
-          <div>
-            $$F(a, \mathbf{x}) = f(\mathbf{x}) + \Psi_n(r), \qquad \Psi_n(r) = \frac{n}{2}\bigl(e^{-r} + r - 1\bigr), \qquad r = a - a^*(\mathbf{x})$$
-          </div>
-          <div class="eq-note">
-            In $(r, \mathbf{x})$ coordinates the Hessian is block diagonal: $\nabla^2_{(r,\mathbf{x})} F = \mathrm{diag}\bigl(\frac{n}{2}e^{-r},\;
-            \nabla^2 f(\mathbf{x})\bigr)$. Underestimating $\sigma_f^2$ ($r \ll 0$) drives curvature exponentially upward, while overestimating ($r &gt;
-            0$) grows linearly.
-          </div>
+        <div class="equation-band">$$F(a,x) = f(x) + \Psi_n(r), \qquad \Psi_n(r) = \frac{n}{2}(e^{-r} + r - 1), \qquad r = a - a^*(x)$$</div>
+        <div class="prose">
+          <p>
+            In $(r,x)$ coordinates, the Hessian becomes block diagonal: $\nabla_{(r,x)}^2 F = \mathrm{diag}\!\left(\frac{n}{2} e^{-r},\, \nabla^2
+            f(x)\right)$. Underestimating $\sigma_f^2$ ($r \ll 0$) drives both the penalty and its curvature exponentially upward, whereas
+            overestimating it ($r \gt 0$) increases the penalty only linearly.
+          </p>
         </div>
-
         <div class="figure-shell">
           <div class="figure-split">
             <div>
               <div class="chart-header">
-                <h3 class="chart-title">Asymmetry of the Amplitude Penalty $\Psi_n(r)$</h3>
-                <p class="chart-sub" id="penalty-chart-sub">
-                  Penalty in nats and curvature $\Psi_n''(r)$ vs. mismatch $r = a - a^*(\mathbf{x})$ for $n = 60$
-                </p>
+                <h3 class="chart-title">How the penalty changes with amplitude</h3>
+                <p class="chart-sub" id="penalty-chart-sub">Negative values mean the variance is too low. Positive values mean it is too high.</p>
               </div>
               <div class="chart-frame" id="penalty-chart-wrap">
                 <svg id="penalty-svg" viewbox="0 0 640 320" role="img" aria-label="Amplitude penalty curve and curvature"></svg>
               </div>
-              <p class="source">Source: Theorem 1 &amp; Proposition 9 (unconstrained NLL and MAP priors on $\sigma_f^2$).</p>
+              <p class="source">
+                Theorem 1 gives the default curve. Select a prior to see how an assumption about the variance changes it (Proposition 9).
+              </p>
             </div>
 
             <div class="figure-controls">
               <div class="control-group">
                 <div class="control-header">
-                  <label class="field-label" for="slider-r">Mismatch $r = \log(\sigma_f^2 / \sigma_{f,*}^2)$</label>
-                  <span class="readout-chip" id="readout-r">-1.53</span>
+                  <label class="field-label" for="slider-r">Log variance mismatch $r$</label>
+                  <span class="readout-chip" id="readout-r">-1.55</span>
                 </div>
-                <input type="range" id="slider-r" min="-3.0" max="3.0" step="0.05" value="-1.53" oninput="onPenaltyParamChange()">
+                <input type="range" id="slider-r" min="-3.0" max="3.0" step="0.05" value="-1.55" oninput="onPenaltyParamChange()">
               </div>
 
               <div class="control-group">
@@ -1134,9 +1215,9 @@
               </div>
 
               <div class="control-group">
-                <label class="field-label" for="select-prior">Function-Variance Prior (Proposition 9)</label>
+                <label class="field-label" for="select-prior">Assumption about the variance (prior)</label>
                 <select id="select-prior" onchange="onPenaltyParamChange()">
-                  <option value="none">Unconstrained MLE (Theorem 1)</option>
+                  <option value="none">No prior (maximum likelihood)</option>
                   <option value="invgamma">Inverse-Gamma (α₀=2, β₀=1, ν=1)</option>
                   <option value="gamma">Gamma (k=2, θ=0.15 · BoTorch pre-0.12)</option>
                   <option value="lognormal">Log-Normal (s₀=1.0, ν=0)</option>
@@ -1146,48 +1227,50 @@
               <div class="mini-stats">
                 <div>
                   <div class="mini-stat-label">Penalty $\Psi_n(r)$</div>
-                  <div class="mini-stat-val story" id="val-psi">62.8 nats</div>
+                  <div class="mini-stat-val story" id="val-psi">64.8 nats</div>
                 </div>
                 <div>
-                  <div class="mini-stat-label">Scale Ratio $\sigma_f^2 / \sigma_{f,*}^2$</div>
-                  <div class="mini-stat-val" id="val-ratio">0.22×</div>
+                  <div class="mini-stat-label">Trial variance / best variance</div>
+                  <div class="mini-stat-val" id="val-ratio">0.21×</div>
                 </div>
                 <div>
                   <div class="mini-stat-label">Curvature $\Psi''(r)$</div>
-                  <div class="mini-stat-val story" id="val-curv">138.6</div>
+                  <div class="mini-stat-val story" id="val-curv">141.3</div>
                 </div>
                 <div>
-                  <div class="mini-stat-label">Manifold Ratio $\Psi''(r)/(n/2)$</div>
-                  <div class="mini-stat-val compare" id="val-curv-ratio">4.62×</div>
+                  <div class="mini-stat-label">Relative curvature $\Psi''(r)/\Psi''(0)$</div>
+                  <div class="mini-stat-val compare" id="val-curv-ratio">4.71×</div>
                 </div>
               </div>
-              <div class="status-note" id="penalty-regime-note">
-                Underestimated variance ($r &lt; 0$): exponential penalty wall inflates Hessian curvature.
+              <div class="status-note" id="penalty-regime-note" aria-live="polite">
+                <span class="default-note"><strong>Underestimated variance ($r = -1.55$):</strong> the exponential penalty wall inflates curvature $4.7\times$ above its
+                  manifold value.</span><span class="live-note" hidden></span>
               </div>
             </div>
           </div>
         </div>
 
         <details class="inline-drawer">
-          <summary>How Proposition 9 extends decoupling to Log-Normal, Inverse-Gamma, and Gamma priors</summary>
+          <summary>How three common priors change the calculation</summary>
           <div class="drawer-body">
             <p>
-              Adding a negative log prior $R(a)$ (with Jacobian $\nu a$, where $\nu=1$ for priors on $\sigma_f^2$ and $\nu=0$ for priors on $a$)
-              preserves strict convexity in $a$ and gives $F^\dagger(a,\mathbf{x}) = f^\dagger(\mathbf{x}) + \Psi^\dagger(a - a^\dagger(\mathbf{x}))$:
+              A prior expresses what we expect the variance to be before seeing the data. With any of these three priors we can still solve for the
+              amplitude separately, using the same matrix calculation (Proposition 9). The resulting score is
+              $F^\dagger(a,\mathbf{x})=f^\dagger(\mathbf{x})+\Psi^\dagger(a-a^\dagger(\mathbf{x}))$. Here $b=\frac{1}{2}e^{-a^\dagger}q$ and $\nu$ is
+              1 for a prior on $\sigma_f^2$ or 0 for a prior on $a$.
             </p>
             <ul style="margin: var(--space-xs) 0; padding-left: var(--space-lg)">
               <li>
-                <strong>Inverse-Gamma ($\alpha_0, \beta_0$):</strong> Retains exact closed form $e^{a^\dagger} = (q + 2\beta_0)/\bar{n}$ and exact
-                penalty $\Psi_{\bar{n}}(r)$ with effective sample size $\bar{n} = n + 2\alpha_0 + 2\nu$.
+                <strong>Inverse-gamma.</strong> The best variance is $e^{a^\dagger}=(q+2\beta_0)/\bar n$. The penalty keeps its original form
+                $\Psi_{\bar n}(r)$ with $\bar n=n+2\alpha_0+2\nu$.
               </li>
               <li>
-                <strong>Gamma ($k, \theta$):</strong> Retains closed form $e^{a^\dagger} = \bigl(\sqrt{m^2 + 2\theta q} - m\bigr)/(2\theta)$ with $m =
-                n/2 - k + \nu$ and $\Psi^\dagger(r) = b(e^{-r} + r - 1) + \theta e^{a^\dagger}(e^r - r - 1)$ (covers BoTorch's pre-0.12 default with
-                $k=2, \theta=0.15$).
+                <strong>Gamma.</strong> Let $m=n/2-k+\nu$. The best variance is $e^{a^\dagger}=(\sqrt{m^2+2\theta q}-m)/(2\theta)$. The penalty
+                becomes $\Psi^\dagger(r)=b(e^{-r}+r-1)+\theta e^{a^\dagger}(e^r-r-1)$. The example uses $e^{a^\dagger}=1$.
               </li>
               <li>
-                <strong>Log-Normal ($\mu_0, s_0$):</strong> Requires solving one monotone scalar root $-\frac{1}{2}e^{-a}q + \frac{n}{2} + \nu + (a -
-                \mu_0)/s_0^2 = 0$ with zero matrix work, yielding $\Psi^\dagger(r) = b(e^{-r} + r - 1) + r^2/(2s_0^2)$.
+                <strong>Log-normal.</strong> Solve the scalar equation $-e^{-a}q/2+n/2+\nu+(a-\mu_0)/s_0^2=0$. The penalty becomes
+                $\Psi^\dagger(r)=b(e^{-r}+r-1)+r^2/(2s_0^2)$.
               </li>
             </ul>
           </div>
@@ -1198,46 +1281,44 @@
       <section class="section-block" aria-labelledby="sec2-heading">
         <div>
           <div class="kicker">02 · Singularity Structure &amp; Pole Cancellation (Theorem 3 &amp; Corollary 4)</div>
-          <h2 id="sec2-heading">Cubic extrapolation errors were 194 to 1,147 times larger without profiling</h2>
+          <h2 id="sec2-heading">Profiling shrinks cubic extrapolation errors by 194× to 1,147×</h2>
         </div>
-
         <div class="prose">
           <p>
-            Even when $M(\mathbf{x})$ is strictly positive definite along every real line, complex singularities of its analytic continuation govern
-            the convergence radius of Taylor series and cubic line-search interpolants. At a simple complex zero $z_s$ where an eigenvalue $\mu(z_s) =
-            0$ with $\mathbf{v}_s^\top\mathbf{y} \neq 0$, <span class="hl-1">fixed-amplitude $F$</span> inherits a
-            <strong>simple pole</strong> $\frac{A}{z-z_s}$ from $q(\mathbf{x}) = \mathbf{y}^\top M^{-1}\mathbf{y}$.
+            Complex singularities of the analytic continuation of $M(x)$ govern the convergence radius of Taylor series and cubic line-search
+            interpolants, even when $M(x)$ stays strictly positive definite along every real line. Fixed-amplitude $F$ inherits a simple pole
+            $\frac{A}{z - z_s}$ from $q(x) = y^\top M^{-1} y$ wherever a complex eigenvalue vanishes ($\mu(z_s) = 0$) with $v_s^\top y \neq 0$.
           </p>
           <p>
-            <span class="hl-2">Profiling replaces $q$ with $\log q$</span>, canceling the pole completely and leaving only a logarithmic branch point
-            $-\frac{n-1}{2}\log(z - z_s)$. Along log-noise-ratio paths $M(\alpha) = C + \tau_0 e^{\alpha d_t} I$, Corollary 4 proves both objectives
-            are analytic in the strip $|\mathrm{Im}\,\alpha| &lt; \pi/|d_t|$, whose half-width $\rho = \pi/|d_t|$ shrinks as $|d_t|$ grows.
+            Profiling replaces $q$ with $\log q$, canceling that pole completely and leaving only a logarithmic branch point, $-\frac{n-1}{2}\log(z -
+            z_s)$. Along log-noise-ratio paths $M(\alpha) = C + \tau_0 e^{\alpha d_t} I$, both objectives remain analytic inside the strip
+            $\vert{}\mathrm{Im}\,\alpha\vert{} \lt \pi / \vert{}d_t\vert{}$ (Corollary 4)—a strip whose half-width $\rho = \pi / \vert{}d_t\vert{}$
+            shrinks as the step steepness $\vert{}d_t\vert{}$ grows.
           </p>
         </div>
-
         <div class="equation-band">
-          <div class="eq-label">Theorem 3 · Polar-Divergence Cancellation Near Simple Spectrum Zeros</div>
-          <div>
-            $$F(a, \mathbf{x}(z)) = \frac{A}{z - z_s} + \frac{1}{2}\log(z - z_s) + O(1) \quad\text{vs.}\quad f(\mathbf{x}(z)) = -\frac{n-1}{2}\log(z -
-            z_s) + O(1)$$
-          </div>
+          $$F(a,x(z)) = \frac{A}{z-z_s} + \frac{1}{2}\log(z-z_s) + O(1) \quad \text{vs.} \quad f(x(z)) = -\frac{n-1}{2}\log(z-z_s) + O(1)$$
         </div>
-
         <div class="figure-shell">
           <div class="btn-row" role="group" aria-label="Appendix B line-search steepness presets">
-            <button type="button" class="btn active" id="preset-dt-22" onclick="setPolePreset(-2.2)">Steepness $d_t = -2.2$ ($\rho = 1.43$)</button>
-            <button type="button" class="btn" id="preset-dt-40" onclick="setPolePreset(-4.0)">Steepness $d_t = -4.0$ ($\rho = 0.79$)</button>
-            <button type="button" class="btn" id="preset-dt-60" onclick="setPolePreset(-6.0)">Steepness $d_t = -6.0$ ($\rho = 0.52$)</button>
+            <button type="button" class="btn active" id="preset-dt-22" aria-label="Gentle, steepness minus 2.2, guide 1.43" onclick="setPolePreset(-2.2)">
+              Gentle $d_t = -2.2$ ($\rho = 1.43$)
+            </button>
+            <button type="button" class="btn" id="preset-dt-40" aria-label="Steep, steepness minus 4.0, guide 0.79" onclick="setPolePreset(-4.0)">
+              Steep $d_t = -4.0$ ($\rho = 0.79$)
+            </button>
+            <button type="button" class="btn" id="preset-dt-60" aria-label="Steepest, steepness minus 6.0, guide 0.52" onclick="setPolePreset(-6.0)">
+              Steepest $d_t = -6.0$ ($\rho = 0.52$)
+            </button>
           </div>
 
           <div class="figure-split">
             <div style="display: grid; gap: var(--space-lg)">
               <div>
                 <div class="chart-header">
-                  <h3 class="chart-title">Live Cholesky Objective Change Along Real Search Line ($\alpha \in [0, 1]$)</h3>
+                  <h3 class="chart-title">How much does each score change?</h3>
                   <p class="chart-sub" id="pole-top-sub">
-                    Exact $n=32$ SE kernel run from $(\sigma_f^2, \ell, \tau) = (0.08, 0.22, 3\times 10^{-3})$ · log scale (values &lt; 0.5 drawn at
-                    0.5)
+                    The horizontal axis shows step size $\alpha$ from 0 to 1. The vertical axis uses a log scale, with values below 0.5 shown at 0.5.
                   </p>
                 </div>
                 <div class="chart-frame compact">
@@ -1247,17 +1328,15 @@
 
               <div>
                 <div class="chart-header">
-                  <h3 class="chart-title">Extrapolated Cubic Model Error from $\alpha \in \{0, 0.12, 0.24, 0.36\}$</h3>
-                  <p class="chart-sub">
-                    Absolute error $|\text{cubic} - \Delta g|$ over $[0, 1]$; shaded region $[0.36, 1]$ shows extrapolation failure
-                  </p>
+                  <h3 class="chart-title">How far off was the prediction?</h3>
+                  <p class="chart-sub">The cubic uses steps of 0, 0.12, 0.24 and 0.36. A lower curve means a smaller absolute error.</p>
                 </div>
                 <div class="chart-frame compact">
                   <svg id="pole-err-svg" viewbox="0 0 640 245" role="img" aria-label="Cubic extrapolation error comparison"></svg>
                 </div>
                 <p class="source">
-                  Live simulation uses exact Cholesky on $n=32$ points (1D SE kernel) matching Appendix B's setup; reference $n=40$ seed-7 metrics
-                  shown at right.
+                  This live simulation uses exact Cholesky factorizations on $n = 32$ points (1D SE kernel) matching Appendix B; reference metrics for
+                  $n = 40$ (seed 7) appear at right.
                 </p>
               </div>
             </div>
@@ -1265,7 +1344,7 @@
             <div class="figure-controls">
               <div class="control-group">
                 <div class="control-header">
-                  <label class="field-label" for="slider-dt">Log-noise-ratio step $d_t$</label>
+                  <label class="field-label" for="slider-dt">Change in log noise ratio $d_t$</label>
                   <span class="readout-chip" id="readout-dt">-2.2</span>
                 </div>
                 <input type="range" id="slider-dt" min="-6.5" max="-1.2" step="0.1" value="-2.2" oninput="onPoleSliderChange()">
@@ -1281,7 +1360,7 @@
 
               <div class="mini-stats">
                 <div>
-                  <div class="mini-stat-label">Heuristic Strip $\rho = \pi/|d_t|$</div>
+                  <div class="mini-stat-label">Guide $\rho = \pi/|d_t|$</div>
                   <div class="mini-stat-val" id="pole-rho">1.43</div>
                 </div>
                 <div>
@@ -1342,40 +1421,37 @@
           <div class="kicker">03 · Curvature Transformation (Theorem 5 &amp; Corollary 6)</div>
           <h2 id="sec3-heading">Profiling cuts Hessian condition numbers by 2.96× to 4.45×</h2>
         </div>
-
         <div class="prose">
           <p>
-            On the profile manifold, differentiating $F(a^*(\mathbf{x}),\mathbf{x})$ reveals the exact Schur-complement correction that profiling
-            removes from the joint Hessian $H(\mathbf{x}) = \nabla^2_{(a,\mathbf{x})} F(a^*(\mathbf{x}),\mathbf{x})$:
+            Differentiating $F(a^*(x), x)$ on the profile manifold exposes the exact Schur-complement correction that profiling strips from the joint
+            Hessian $H(x) = \nabla_{(a,x)}^2 F(a^*(x), x)$:
           </p>
         </div>
-
         <div class="equation-band">
-          <div class="eq-label">Theorem 5 &amp; Corollary 6 · Schur-Complement Conditioning</div>
-          <div>
-            $$\nabla^2 f(\mathbf{x}) = \mathbf{F}_{\mathbf{xx}} - \frac{n}{2}(\nabla_{\mathbf{x}}\log q)(\nabla_{\mathbf{x}}\log q)^\top, \qquad
-            \kappa\bigl(\nabla^2 f(\mathbf{x})\bigr) \le \kappa\bigl(H(\mathbf{x})\bigr)$$
-          </div>
-          <div class="eq-note">
-            Whenever $H(\mathbf{x})$ is positive definite, Cauchy interlacing guarantees $\lambda_{\min}(\nabla^2 f) \ge \lambda_{\min}(H)$ and
-            $\lambda_{\max}(\nabla^2 f) \le \lambda_{\max}(H)$. Crucially, $\nabla^2 f$ can be worse conditioned than the fixed-amplitude block
-            $\mathbf{F}_{\mathbf{xx}}$ alone—omitting the amplitude row/column hides the coupling curvature the unprofiled optimizer actually faces.
-          </div>
+          $$\nabla^2 f(x) = F_{xx} - \frac{n}{2}(\nabla_x \log q)(\nabla_x \log q)^\top, \qquad \kappa(\nabla^2 f(x)) \le \kappa(H(x))$$
         </div>
-
+        <div class="prose">
+          <p>
+            Whenever $H(x)$ is positive definite, Cauchy interlacing traps the profiled spectrum inside the joint spectrum: $\lambda_{\min}(\nabla^2
+            f) \ge \lambda_{\min}(H)$ and $\lambda_{\max}(\nabla^2 f) \le \lambda_{\max}(H)$. Crucially, $\nabla^2 f$ can still be worse conditioned
+            than the fixed-amplitude block $F_{xx}$ alone, because dropping the amplitude row and column hides the coupling curvature that an
+            unprofiled optimizer actually faces.
+          </p>
+        </div>
         <div class="figure-shell">
           <div class="chart-header">
-            <h3 class="chart-title">Condition Numbers at Profiled Optima Across Six Synthetic Instances</h3>
+            <h3 class="chart-title">Curvature at the best fit in six examples</h3>
             <p class="chart-sub">
-              Joint Hessian <span class="hl-1">$\kappa(H)$</span> vs. Profiled Hessian <span class="hl-2">$\kappa(\nabla^2 f)$</span> vs.
-              Fixed-Amplitude Shape Block $\kappa(\mathbf{F}_{\mathbf{xx}})$ (Table 10)
+              Compare fitting everything together (joint), solving for amplitude at each trial (profiled) and holding amplitude fixed. Lower is
+              better.
             </p>
           </div>
           <div class="chart-frame" id="kappa-chart-wrap">
             <svg id="kappa-svg" viewbox="0 0 820 270" role="img" aria-label="Condition number comparison across six synthetic GP problems"></svg>
           </div>
           <p class="source">
-            Source: Table 10. All instances use SE kernel on $[0,1]^3$; ratio $\kappa(H)/\kappa(\nabla^2 f)$ ranges from 2.96× to 4.45×.
+            Table 10 reports these six examples with a squared exponential kernel on the unit cube. The guarantee compares the joint and profiled
+            fits.
           </p>
         </div>
       </section>
@@ -1386,33 +1462,36 @@
           <div class="kicker">04 · Per-Trial Attribution &amp; Trajectory Diagnostics (Eq. 10, Def. 7, Prop. 8)</div>
           <h2 id="sec4-heading">Splitting every Armijo margin exposes why line searches backtrack</h2>
         </div>
-
         <div class="prose">
           <p>
-            Along any trial step $\alpha$ from $(a_0,\mathbf{x}_0)$ in direction $d = (d_a, d_{\mathbf{x}})$, the Armijo sufficient-decrease test
-            checks $A_g(\alpha) = \Delta g(\alpha) - c_1 \alpha \phi_g'(0) \le 0$. Because $\phi_F = \phi_f + \phi_\Psi$ and the margin is linear,
-            every unprofiled trial splits without extra matrix solves:
+            The Armijo sufficient-decrease test checks $A_g(\alpha) = \Delta g(\alpha) - c_1 \alpha \phi_g'(0) \le 0$ along any trial step $\alpha$
+            from $(a_0, x_0)$ in direction $d = (d_a, d_x)$. Because $\phi_F = \phi_f + \phi_\Psi$ and the margin is linear, every unprofiled trial
+            splits without extra matrix solves:
           </p>
         </div>
-
-        <div class="equation-band">
-          <div class="eq-label">Equation (10) &amp; Definition 7 · Exact Armijo-Margin Split</div>
-          <div>$$A_F(\alpha) = A_f(\alpha) + A_\Psi(\alpha)$$</div>
-          <div class="eq-note">
-            A rejected trial ($A_F &gt; 0$) is <span class="hl-1">amplitude-only</span> if $A_f(\alpha) \le 0$ (the profiled objective would have passed
-            along the same shape ray), <span class="hl-2">mixed</span> if both $A_f &gt; 0$ and $A_\Psi &gt; 0$, or <strong>shape-only</strong> if $A_\Psi
-            \le 0$. Accepted trials ($A_F \le 0$) with $A_f &gt; 0$ are <strong>amplitude-assisted</strong>.
-          </div>
+        <div class="equation-band">$$A_F(\alpha) = A_f(\alpha) + A_\Psi(\alpha)$$</div>
+        <div class="prose">
+          <p>This exact split classifies every trial:</p>
+          <ul>
+            <li>
+              <strong>Amplitude-only rejection</strong> ($A_F \gt 0$, $A_f \le 0$): the profiled objective would have accepted the same shape step.
+            </li>
+            <li>
+<strong>Mixed rejection</strong> ($A_F \gt 0$, $A_f \gt 0$, $A_\Psi \gt 0$): both shape and amplitude margins fail.</li>
+            <li>
+<strong>Shape-only rejection</strong> ($A_F \gt 0$, $A_\Psi \le 0$): the shape step fails on its own.</li>
+            <li>
+<strong>Amplitude-assisted acceptance</strong> ($A_F \le 0$, $A_f \gt 0$): amplitude improvement masks a failing shape step.</li>
+          </ul>
         </div>
-
         <!-- Trajectory Stepper (Table 1) -->
         <div class="figure-shell">
           <div class="figure-split">
             <div>
               <div class="chart-header">
-                <h3 class="chart-title">Anatomy of an Unprofiled L-BFGS Trajectory Started Far from the Manifold</h3>
+                <h3 class="chart-title">Replay a run that started with the variance too low</h3>
                 <p class="chart-sub">
-                  Table 1 ($n=60, \sigma_f^2=3, \sigma_n^2=0.005, \sigma_{f,0}^2=0.3$) — click any step to inspect $S_k$, $M_\Psi$, and backtracks
+                  Follow the seven recorded steps in Table 1. Select a step to see the score, the amplitude penalty and the number of retries.
                 </p>
               </div>
               <div class="chart-frame">
@@ -1435,25 +1514,28 @@
                   <tbody id="traj-tbody"></tbody>
                 </table>
               </div>
-              <p class="source">Source: Table 1 (seed 1501). Entries rounded independently, so $F$ and $f + \Psi_n$ may differ in the last digit.</p>
+              <p class="source">
+                Table 1 uses 60 observations (seed 1501). $M_\Psi$ is the largest absolute change in penalty along the search line. $S_k$ divides this
+                by the largest absolute change in the total score. Values in the table round independently.
+              </p>
             </div>
 
             <div class="figure-controls">
               <div class="control-label-wrap">
                 <div class="kicker" style="margin-bottom: 2px">Step Inspector</div>
-                <h3 id="traj-step-title" style="margin: 0">Step 0 · Heavy Backtracking</h3>
+                <h3 id="traj-step-title" style="margin: 0">Step 0 · Four retries</h3>
               </div>
               <div class="btn-row" role="group" aria-label="Trajectory step controls">
-                <button type="button" class="btn" id="btn-step-prev" onclick="stepTraj(-1)">Prev</button>
-                <button type="button" class="btn primary" id="btn-step-next" onclick="stepTraj(1)">Next Step</button>
+                <button type="button" class="btn" id="btn-step-prev" onclick="stepTraj(-1)">Previous step</button>
+                <button type="button" class="btn primary" id="btn-step-next" onclick="stepTraj(1)">Next step</button>
               </div>
               <div class="mini-stats">
                 <div>
-                  <div class="mini-stat-label">Dominance $S_k$</div>
+                  <div class="mini-stat-label">Relative change $S_k$</div>
                   <div class="mini-stat-val story" id="traj-sk">0.75</div>
                 </div>
                 <div>
-                  <div class="mini-stat-label">Max Amp Swing $M_\Psi$</div>
+                  <div class="mini-stat-label">Max. penalty change $M_\Psi$</div>
                   <div class="mini-stat-val story" id="traj-mpsi">63 nats</div>
                 </div>
                 <div>
@@ -1465,8 +1547,9 @@
                   <div class="mini-stat-val" id="traj-bt">4</div>
                 </div>
               </div>
-              <p class="status-note warn" id="traj-insight" style="margin: 0">
-                At Step 0, $\Psi_n(r) = 62.8$ nats accounts for 67% of the total NLL. Four trials fail before an Armijo step is accepted.
+              <p class="status-note warn" id="traj-insight" aria-live="polite" style="margin: 0">
+                <span class="default-note">At Step 0, $\Psi_n(r) = 62.8$ nats accounts for two-thirds of the NLL. The line search rejects four trials before accepting an
+                  Armijo step.</span><span class="live-note" hidden></span>
               </p>
             </div>
           </div>
@@ -1475,21 +1558,16 @@
         <!-- Rejection Classification Switcher (Tables 2, 8, 9) -->
         <div class="figure-shell" style="margin-top: var(--space-md)">
           <div class="chart-header">
-            <h3 class="chart-title">Why Starting Manifold Distance &amp; Step Rules Flip Rejection Classes</h3>
+            <h3 class="chart-title">How the starting point and step rules affect rejections</h3>
             <p class="chart-sub">
-              Compare rejected Armijo trials across far-start synthetic runs (Table 2) vs. near-manifold full-size runs (Tables 8 &amp; 9)
+              Compare a poor starting amplitude in synthetic tests with the original large runs and four reruns using the profiled method’s step
+              rules.
             </p>
           </div>
           <div class="btn-row" role="group" aria-label="Rejection attribution dataset filter">
-            <button type="button" class="btn active" id="attr-btn-synth" onclick="setAttrMode('synth')">
-              Synthetic Far-Start (Table 2 · 60 rejections)
-            </button>
-            <button type="button" class="btn" id="attr-btn-orig" onclick="setAttrMode('orig')">
-              Full-Size Original Protocol (Table 8 · 8 rejections)
-            </button>
-            <button type="button" class="btn" id="attr-btn-match" onclick="setAttrMode('match')">
-              Full-Size Matched Protocol (Table 9 · 7 rejections)
-            </button>
+            <button type="button" class="btn active" id="attr-btn-synth" onclick="setAttrMode('synth')">Synthetic data · 60 rejections</button>
+            <button type="button" class="btn" id="attr-btn-orig" onclick="setAttrMode('orig')">Original runs · 8 rejections</button>
+            <button type="button" class="btn" id="attr-btn-match" onclick="setAttrMode('match')">Matched reruns · 7 rejections</button>
           </div>
 
           <div class="figure-split">
@@ -1500,9 +1578,12 @@
               </table>
             </div>
             <div class="figure-controls">
-              <div class="mini-stat-label">Attribution Breakdown</div>
+              <div class="mini-stat-label">Reasons for rejection</div>
               <div id="attr-bars" style="display: grid; gap: var(--space-sm)"></div>
-              <div class="status-note" id="attr-takeaway" style="margin-top: var(--space-xs)"></div>
+              <div class="status-note" id="attr-takeaway" aria-live="polite" style="margin-top: var(--space-xs)">
+                <span class="default-note">In runs started far from the profile manifold, 63% of rejected trials (38 of 60)—and 19 of 21 at $\mathrm{SNR} \ge 20$—were
+                  amplitude-only. None was shape-only.</span><span class="live-note" hidden></span>
+              </div>
             </div>
           </div>
         </div>
@@ -1514,50 +1595,48 @@
           <div class="kicker">05 · Empirical Evaluation Efficiency (Tables 3–7 &amp; 9)</div>
           <h2 id="sec5-heading">Profiling reduced evaluations in six of eight full-size runs</h2>
         </div>
-
         <div class="prose">
           <p>
-            Across 20 paired starts on five synthetic problems and $n=60$ subsets of Bike, Elevators, and Kin40k,
-            <span class="hl-2">profiled L-BFGS</span> outperformed <span class="hl-1">unprofiled L-BFGS</span> in 7 of 8 settings (Holm-adjusted
-            Wilcoxon $p \le 3\times 10^{-3}$) and beat amplitude-initialized L-BFGS ($a_0 = a^*(\mathbf{x}_0)$) in 6 of 8 settings ($p &lt; 0.01$).
-            Preconditioning with safeguarded Fisher scoring is complementary: profiling its objective via the efficient Fisher information
-            $\mathbf{I}_{\mathbf{xx}} - I_{\mathbf{x}a} I_{aa}^{-1} I_{a\mathbf{x}}$ reduced evaluations further in 6 of 8 settings ($p \le 0.03$) and
-            lifted plain Fisher convergence from 51/100 to 99/100 synthetic runs.
+            Profiled L-BFGS outperformed unprofiled L-BFGS in 7 of 8 settings ($p \le 3 \times 10^{-3}$, Holm-adjusted Wilcoxon) and beat
+            amplitude-initialized L-BFGS ($a_0 = a^*(x_0)$) in 6 of 8 settings ($p \lt 0.01$) across 20 paired starts on five synthetic problems and
+            $n = 60$ subsets of Bike, Elevators, and Kin40k. Safeguarded Fisher scoring complements profiling: profiling its objective via the
+            efficient Fisher information $I_{xx} - I_{xa} I_{aa}^{-1} I_{ax}$ cut evaluations further in 6 of 8 settings ($p \le 0.03$) and lifted
+            plain Fisher convergence from 51/100 to 99/100 synthetic runs.
           </p>
         </div>
-
         <div class="two-col">
           <!-- Paired Multi-start Explorer -->
           <div class="figure-shell">
             <div class="chart-header">
-              <h3 class="chart-title">Paired Multi-Start Evaluations to Target (20 Starts)</h3>
-              <p class="chart-sub">Mean evaluations (Tables 3 &amp; 5); toggle optimizer comparison</p>
+              <h3 class="chart-title">How many evaluations did each method need?</h3>
+              <p class="chart-sub">Choose a comparison. Shorter bars mean fewer evaluations on average among runs that reached the target.</p>
             </div>
             <div class="btn-row" role="group" aria-label="Paired starts baseline comparison">
-              <button type="button" class="btn active" id="bench-btn-unprof" onclick="setBenchBaseline('unprof')">vs. Unprofiled L-BFGS</button>
-              <button type="button" class="btn" id="bench-btn-init" onclick="setBenchBaseline('init')">vs. $a_0 = a^*(\mathbf{x}_0)$ Init</button>
-              <button type="button" class="btn" id="bench-btn-fisher" onclick="setBenchBaseline('fisher')">vs. Safeguarded Fisher</button>
+              <button type="button" class="btn active" id="bench-btn-unprof" onclick="setBenchBaseline('unprof')">Joint L-BFGS</button>
+              <button type="button" class="btn" id="bench-btn-init" onclick="setBenchBaseline('init')">Best amplitude at start only</button>
+              <button type="button" class="btn" id="bench-btn-fisher" onclick="setBenchBaseline('fisher')">Safeguarded Fisher scoring</button>
             </div>
             <div class="chart-frame" id="bench-chart-wrap">
               <svg id="bench-svg" viewbox="0 0 540 310" role="img" aria-label="Paired benchmark evaluation comparison"></svg>
             </div>
             <p class="source">
-              Source: Tables 3, 5, and 6. Safeguarded Fisher scoring forms $p$ extra $M^{-1}\partial_j M$ solves ($\Theta(pn^3)$) per step.
+              Tables 3, 5 and 6. The first five rows list sample size, signal variance and noise variance. Fisher scoring does extra matrix work at
+              each step, so the bar lengths alone cannot tell us which method runs faster.
             </p>
           </div>
 
           <!-- Singular Boundary Noise Sweep (Table 7) -->
           <div class="figure-shell">
             <div class="chart-header">
-              <h3 class="chart-title">Approaching the Singular Boundary ($\tau = 10^{-1} \to 10^{-6}$)</h3>
-              <p class="chart-sub">Mean rejected trials per run ($n=80$, 20 paired starts, Table 7)</p>
+              <h3 class="chart-title">What happens as the noise level falls?</h3>
+              <p class="chart-sub">Average number of rejected trials across 20 paired starts with 80 observations at each noise level.</p>
             </div>
             <div class="chart-frame" id="sweep-chart-wrap">
               <svg id="sweep-svg" viewbox="0 0 540 310" role="img" aria-label="Rejected trials per run as noise ratio approaches zero"></svg>
             </div>
             <p class="source">
-              Source: Table 7. Per-trial rejection rates stayed 0.36–0.50 across all variants; amplitude-initialized runs rejected 1.25×–1.61× more
-              trials for $\tau \le 10^{-2}$ due to longer trajectories.
+              Per-trial rejection rates stayed between 0.36 and 0.50 across all variants; amplitude-initialized runs rejected $1.25\times$ to
+              $1.61\times$ more trials for $\tau \le 10^{-2}$ because their trajectories ran longer.
             </p>
           </div>
         </div>
@@ -1565,9 +1644,11 @@
         <!-- Full-Size Exact GPs (Table 4 & Table 9) -->
         <div class="figure-shell" style="margin-top: var(--space-md)">
           <div class="chart-header">
-            <h3 class="chart-title">Full-Size Exact GP Training ($n = 4,000$ to $36,000$)</h3>
+            <h3 class="chart-title">Eight training runs with 4,000 to 36,000 observations</h3>
             <p class="chart-sub">
-              Unprofiled vs. Profiled evaluations, wall-clock runtime (SE runs on Apple M3 Max, 128 GB), and matched-protocol comparison
+              Each row compares one run per method. $n$ counts observations and $D$ counts input features. The three evaluation columns show the
+              original joint search, a joint search using the profiled method’s step rules, and profiling. Times are in seconds for the original and
+              profiled runs on an Apple M3 Max. Dashes mean no result was reported.
             </p>
           </div>
           <div class="table-wrap">
@@ -1578,11 +1659,11 @@
                   <th class="num">$n$</th>
                   <th class="num">$D$</th>
                   <th>Kernel</th>
-                  <th class="num">Unprofiled</th>
-                  <th class="num">Matched $(a,\log\ell,\log\tau)$</th>
+                  <th class="num">Joint</th>
+                  <th class="num">Matched</th>
                   <th class="num">Profiled</th>
-                  <th class="num">Change (vs. Orig)</th>
-                  <th class="num">Time U / P (s)</th>
+                  <th class="num">Change vs. joint</th>
+                  <th class="num">Time (joint / profiled)</th>
                   <th class="num">Assisted</th>
                 </tr>
               </thead>
@@ -1687,8 +1768,9 @@
             </table>
           </div>
           <p class="source">
-            *ERA5-Land $n=10,000$ unprofiled runs stopped at a stationary point 93.06 nats above the profiled optimum ($\ell=0.106, \tau=0.0125$ vs.
-            $\ell=0.081, \tau=0.0085$). On Kin40k, mean time per profiled evaluation was slightly higher despite 12.5% fewer evaluations.
+            On ERA5-Land ($n = 10{,}000$), unprofiled runs stopped at a stationary point 93.06 nats above the profiled optimum ($\ell = 0.106, \tau =
+            0.0125$ vs. $\ell = 0.081, \tau = 0.0085$). On Kin40k, each profiled evaluation took slightly longer on average, offsetting the 12.5% drop
+            in evaluation count.
           </p>
         </div>
       </section>
@@ -1699,30 +1781,34 @@
           <div class="kicker">06 · Practice, Scope &amp; Limitations</div>
           <h2 id="sec6-heading">When amplitude profiling pays off—and where its guarantees stop</h2>
         </div>
-
         <div class="prose">
           <p>
-            Profiling removes the convex penalty $\Psi_n$, cancels kernel-spectrum poles, and reduces the joint Hessian condition number without
-            adding matrix operations or altering the unconstrained optimum. It pays off most decisively when initialization starts far from the
-            profile manifold ($|r_0|$ large) or when line searches explore steep noise-ratio directions. Near the profile manifold ($|r_0| \le 1.84$
-            in full-size runs), results ranged from a 55.6% evaluation drop on Elevators to an 18.8% increase on Bike, where a single aggressive
-            profiled L-BFGS step pushed $\ell \approx 9 \times 10^9$ and triggered five backtracking trials.
+            Profiling removes the convex penalty $\Psi_n$, cancels kernel-spectrum poles, and keeps the condition number at or below the joint
+            Hessian's—all without adding matrix operations or altering the unconstrained optimum. It pays off most decisively when training starts far
+            from the profile manifold ($\vert{}r_0\vert{}$ large) or when line searches explore steep noise-ratio directions. Near the profile
+            manifold ($\vert{}r_0\vert{} \le 1.84$ in full-size runs), results ranged from a 55.6% evaluation drop on Elevators to an 18.8% increase
+            on Bike, where one aggressive profiled L-BFGS step pushed $\ell \approx 9 \times 10^9$ and triggered five backtracking trials.
           </p>
-          <p>
-            <strong>Scope &amp; Limitations:</strong> The decomposition requires a covariance with a single function-variance scalar $K = e^a
-            M(\mathbf{x})$; additive sums $K = \sum_k \sigma_k^2 C_k + \sigma_n^2 I$ and multi-output kernels do not admit a general closed-form
-            profile. Box constraints $L \le a \le U$ remain exact via $\mathrm{clip}(a^*(\mathbf{x}), L, U)$. Armijo attribution covers
-            sufficient-decrease tests only, not Wolfe curvature conditions or line-search-free optimizers like Adam, nor fully Bayesian hyperparameter
-            marginalization.
-          </p>
+          <h3>Scope &amp; Limitations</h3>
+          <ul>
+            <li>
+              <strong>Kernel structure:</strong> The decomposition requires a covariance with a single function-variance scalar, $K = e^a M(x)$.
+              Additive sums ($K = \sum_k \sigma_k^2 C_k + \sigma_n^2 I$) and multi-output kernels lack a general closed-form profile.
+            </li>
+            <li>
+<strong>Box constraints:</strong> Bounds $L \le a \le U$ remain exact through $\mathrm{clip}(a^*(x), L, U)$.</li>
+            <li>
+              <strong>Optimization and inference:</strong> Armijo attribution applies solely to sufficient-decrease tests; it excludes Wolfe curvature
+              checks, line-search-free optimizers such as Adam, and fully Bayesian hyperparameter marginalization.
+            </li>
+          </ul>
         </div>
-
         <details class="inline-drawer">
-          <summary>Algorithm 1 · Amplitude-Profiled Exact GP Training Loop</summary>
+          <summary>How to implement profiled training (Algorithm 1)</summary>
           <div class="drawer-body">
             <p>
-              Replace the $(p+1)$-parameter optimization over $(a, \mathbf{x})$ with $p$-parameter L-BFGS over $\mathbf{x}$, recovering
-              $\sigma_{f,*}^2 = q(\mathbf{x}^*)/n$ on completion:
+              Search over the $p$ shape parameters using L-BFGS. At each trial, reuse the matrix solve to compute $q$. Once the search finishes,
+              recover the best variance as $\sigma_{f,*}^2=q(\mathbf{x}^*)/n$.
             </p>
             <!-- prettier-ignore -->
             <pre class="algo-list">
@@ -1777,6 +1863,14 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         }
         initAllInteractiveViews();
       });
+
+      function showNote(element, text) {
+        const original = element.querySelector(".default-note");
+        const live = element.querySelector(".live-note");
+        original.hidden = Boolean(text);
+        live.hidden = !text;
+        live.textContent = text || "";
+      }
 
       function svgEl(tag, attrs, textContent) {
         var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -1852,6 +1946,10 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
 
         var stats = computePriorPenalty(r, n, prior);
         var ratio = Math.exp(r);
+        sliderR.setAttribute(
+          "aria-valuetext",
+          r.toFixed(2) + ", variance " + ratio.toFixed(2) + " times the best variance, penalty " + stats.psi.toFixed(1) + " nats"
+        );
         var curvRatio = stats.curv / stats.baseCurv;
 
         var psiEl = document.getElementById("val-psi");
@@ -1865,24 +1963,21 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         if (ratioEl) ratioEl.textContent = ratio.toFixed(2) + "×";
         if (curvEl) curvEl.textContent = stats.curv.toFixed(1);
         if (curvRatioEl) curvRatioEl.textContent = curvRatio.toFixed(2) + "×";
-        if (subEl) subEl.textContent = `Penalty in nats and curvature vs. mismatch r for n = ${n}`;
+        if (subEl)
+          subEl.textContent = "With " + n + " observations, negative values of r mean the variance is too low. Positive values mean it is too high.";
 
         if (noteEl) {
-          if (r < -0.5) {
-            noteEl.className = "status-note warn";
-            noteEl.textContent = `Underestimated variance (r = ${r.toFixed(2)}): exponential penalty wall inflates curvature ${curvRatio.toFixed(
-              1
-            )}× above the manifold.`;
-          } else if (r > 0.5) {
-            noteEl.className = "status-note";
-            noteEl.textContent = `Overestimated variance (r = +${r.toFixed(
-              2
-            )}): penalty grows linearly at slope ~n/2 while curvature flattens toward 0.`;
+          noteEl.className = "status-note" + (r < -0.5 ? " warn" : Math.abs(r) <= 0.5 ? " ok" : "");
+          if (r === -1.55 && prior === "none") {
+            showNote(noteEl);
+          } else if (r === 0) {
+            showNote(noteEl, "This is the best variance for these settings. The penalty is zero.");
           } else {
-            noteEl.className = "status-note ok";
-            noteEl.textContent = `Near the profile manifold (|r| <= 0.5): amplitude mismatch is small and curvature is close to n/2 = ${(
-              n / 2
-            ).toFixed(0)}.`;
+            var position = r < 0 ? "below" : "above";
+            showNote(
+              noteEl,
+              "The variance is " + position + " the best value. Curvature is " + curvRatio.toFixed(2) + " times what it would be at the best value."
+            );
           }
         }
 
@@ -2012,7 +2107,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
               y: pad.top + 12,
               class: "label-muted",
             },
-            "Manifold (r = 0)"
+            "Best fit (r = 0)"
           )
         );
 
@@ -2234,6 +2329,12 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         return sum;
       }
 
+      function setButtonActive(button, active) {
+        if (!button) return;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+
       function setPolePreset(dt) {
         var slider = document.getElementById("slider-dt");
         var sfSlider = document.getElementById("slider-sf0");
@@ -2262,9 +2363,9 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         var row22 = document.getElementById("ref-row-22");
         var row40 = document.getElementById("ref-row-40");
         var row60 = document.getElementById("ref-row-60");
-        if (btn22) btn22.classList.toggle("active", Math.abs(dt + 2.2) < 0.05);
-        if (btn40) btn40.classList.toggle("active", Math.abs(dt + 4.0) < 0.05);
-        if (btn60) btn60.classList.toggle("active", Math.abs(dt + 6.0) < 0.05);
+        setButtonActive(btn22, Math.abs(dt + 2.2) < 0.05);
+        setButtonActive(btn40, Math.abs(dt + 4.0) < 0.05);
+        setButtonActive(btn60, Math.abs(dt + 6.0) < 0.05);
         if (row22) row22.classList.toggle("is-selected", Math.abs(dt + 2.2) < 0.05);
         if (row40) row40.classList.toggle("is-selected", Math.abs(dt + 4.0) < 0.05);
         if (row60) row60.classList.toggle("is-selected", Math.abs(dt + 6.0) < 0.05);
@@ -2776,9 +2877,8 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           sk: 0.75,
           mpsi: 63,
           bt: 4,
-          title: `Step 0 · Heavy Backtracking`,
+          title: `Step 0 · Four retries`,
           cls: "warn",
-          note: `At Step 0, Ψₙ(r) = 62.8 nats accounts for two-thirds of the NLL. Four line-search trials fail before an Armijo step is accepted.`,
         },
         {
           step: 1,
@@ -2789,9 +2889,9 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           sk: 1.01,
           mpsi: 105,
           bt: 2,
-          title: `Step 1 · Amplitude Overshoot`,
+          title: `Step 1 · Two more retries`,
           cls: "warn",
-          note: `Amplitude mismatch dominates the search line (S₁ = 1.01, MΨ = 105 nats), causing two more rejected trials.`,
+          note: `The variance is still too low. The penalty changes by as much as 105 nats along the search line. The optimizer rejects two trials.`,
         },
         {
           step: 2,
@@ -2802,9 +2902,9 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           sk: 1.01,
           mpsi: 4.4,
           bt: 0,
-          title: `Step 2 · Linear Side of Penalty`,
+          title: `Step 2 · A full step works`,
           cls: "",
-          note: `Mismatch flips positive (r = +0.65), where Ψₙ grows only linearly. Despite S₂ = 1.01, MΨ drops to 4.4 nats and the unit step passes.`,
+          note: `The variance is now too high. The largest change in the penalty drops from 105 to 4.4 nats, and the first trial passes.`,
         },
         {
           step: 3,
@@ -2815,9 +2915,9 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           sk: 1.04,
           mpsi: 0.76,
           bt: 0,
-          title: `Step 3 · Approaching the Manifold`,
+          title: `Step 3 · Closing the gap`,
           cls: "",
-          note: `Shape objective f(x) has effectively converged near 56.0 while residual amplitude mismatch shrinks to 0.8 nats.`,
+          note: `The profiled score has settled near 56 nats. The amplitude penalty adds just 0.8 nats.`,
         },
         {
           step: 4,
@@ -2828,9 +2928,9 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           sk: 0.88,
           mpsi: 0.1,
           bt: 0,
-          title: `Step 4 · High Sₖ, Negligible MΨ`,
+          title: `Step 4 · A small change overall`,
           cls: "ok",
-          note: `S₄ = 0.88 looks large as a ratio, but MΨ = 0.10 nats is negligible—showing why scale-free Sₖ must be read alongside MΨ.`,
+          note: `The ratio looks large at 0.88, but the penalty changes by at most 0.10 nats. A large share of a small change can still be small.`,
         },
         {
           step: 5,
@@ -2841,9 +2941,9 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           sk: 0.28,
           mpsi: 0.0021,
           bt: 0,
-          title: `Step 5 · Manifold Reached`,
+          title: `Step 5 · Almost at the best variance`,
           cls: "ok",
-          note: `Ψₙ(r) vanishes to 0.0 nats and amplitude variation drops to 0.0021 nats.`,
+          note: `The penalty rounds to zero. Its largest change along the search line is just 0.0021 nats.`,
         },
         {
           step: 6,
@@ -2854,9 +2954,9 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           sk: 0.23,
           mpsi: 0.013,
           bt: 0,
-          title: `Step 6 · Converged`,
+          title: `Step 6 · The search stops`,
           cls: "ok",
-          note: `Unprofiled and profiled NLL coincide at 56.0 nats with r ≈ 0.01.`,
+          note: `Both scores round to 56.0 nats. The fitted variance is within about 1% of the best variance for this shape.`,
         },
       ];
 
@@ -2882,7 +2982,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         if (btEl) btEl.textContent = String(d.bt);
         if (noteEl) {
           noteEl.className = "status-note" + (d.cls ? " " + d.cls : "");
-          noteEl.textContent = d.note;
+          showNote(noteEl, d.note);
         }
         if (prevBtn) prevBtn.disabled = activeTrajStep === 0;
         if (nextBtn) nextBtn.disabled = activeTrajStep === TRAJ_STEPS.length - 1;
@@ -3061,7 +3161,6 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
             ["Total (Table 2)", "1–3,000", 60, 38, 22, 0, "0.91"],
           ],
           counts: { amp: 38, mixed: 22, shape: 0 },
-          note: `Started far from the profile manifold, 63% of all rejected trials (38/60) were amplitude-only—and 19 of 21 at SNR ≥ 20. Zero trials were shape-only.`,
         },
         orig: {
           headers: ["Dataset (Table 8)", "Step", "α", "AF", "Af", "AΨ", "Class"],
@@ -3076,7 +3175,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
             ["Elevators 14,940 M5/2", "1", "1.000", "0.0579", "0.0406", "0.0173", "mixed (29.9%)"],
           ],
           counts: { amp: 0, mixed: 7, shape: 1 },
-          note: `Under the original full-size protocol (near manifold |r₀| ≤ 1.84 and step cap 0.9π/|dt|), 0/8 rejections were amplitude-only—yet 5 of 7 mixed rejections had amplitude shares above 50% (up to 98.9%).`,
+          note: `In the original large runs, none of the eight rejections was due to amplitude alone. Seven were mixed. Amplitude accounted for over half the shortfall in five of those seven (Table 8).`,
         },
         match: {
           headers: ["Dataset (Table 9)", "Orig Evals", "Matched Evals", "Profiled Evals", "Amp-Only / Mixed / Shape", "Assisted", "Class Summary"],
@@ -3087,7 +3186,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
             ["Elevators 14,940 SE", 27, 25, 12, "3 / 0 / 0", 3, "amp-only at Steps 3 & 6"],
           ],
           counts: { amp: 6, mixed: 1, shape: 0 },
-          note: `When four SE runs were repeated under the exact coordinates (a, log ℓ, log τ) and unit step rules of profiled L-BFGS, 6 of 7 rejections flipped to amplitude-only.`,
+          note: `We repeated four joint searches using the same parameter coordinates and step rules as the profiled method. Amplitude alone explained six of seven rejections in these new runs (Table 9).`,
         },
       };
 
@@ -3099,7 +3198,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         var keys = Object.keys(btns);
         for (var i = 0; i < keys.length; i++) {
           var b = document.getElementById(btns[keys[i]]);
-          if (b) b.classList.toggle("active", keys[i] === mode);
+          setButtonActive(b, keys[i] === mode);
         }
 
         var thead = document.getElementById("attr-thead");
@@ -3161,7 +3260,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         }
 
         var noteEl = document.getElementById("attr-takeaway");
-        if (noteEl) noteEl.textContent = data.note;
+        if (noteEl) showNote(noteEl, data.note);
       }
 
       // =========================================================================
@@ -3183,7 +3282,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
         var keys = Object.keys(btns);
         for (var i = 0; i < keys.length; i++) {
           var b = document.getElementById(btns[keys[i]]);
-          if (b) b.classList.toggle("active", keys[i] === mode);
+          setButtonActive(b, keys[i] === mode);
         }
         renderBenchSvg(mode);
       }
@@ -3243,7 +3342,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           )
         );
 
-        var labelCompare = mode === "unprof" ? "Unprofiled L-BFGS" : mode === "init" ? "a₀ = a*(x₀) L-BFGS" : "Safeguarded Fisher (F)";
+        var labelCompare = mode === "unprof" ? "Joint L-BFGS" : mode === "init" ? "Best amplitude at start" : "Safeguarded Fisher (F)";
         var labelFocal = mode === "fisher" ? "Profiled Fisher (f)" : "Profiled L-BFGS";
 
         svg.appendChild(svgEl("circle", { cx: pad.left + 8, cy: 12, r: 4, fill: "var(--data-2)" }));
