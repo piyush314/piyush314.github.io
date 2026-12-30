@@ -2,4 +2,7 @@ github_users:
   - piyush314
 
 github_repos:
+  - piyush314/gauge-floors
+  - piyush314/random-projection-geometry
   - piyush314/ghosts-of-softmax
+  - piyush314/neumanOpt

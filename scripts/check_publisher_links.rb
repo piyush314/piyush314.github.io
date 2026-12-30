@@ -13,7 +13,9 @@ def fetch(url, *options)
 end
 
 # The chapter's DOI resolver and the article's landing page share a publisher.
+acm_doi = '10.1145/3431379.3460651'
 citations = {
+  "https://doi.org/#{acm_doi}" => acm_doi,
   'https://doi.org/10.1007/978-3-030-43229-4_46' => '10.1007/978-3-030-43229-4_46',
   'https://www.nature.com/articles/d41586-024-04028-3' => '10.1038/d41586-024-04028-3'
 }
@@ -22,17 +24,30 @@ pages = Dir.glob('_site/**/*.html').map { |file| File.read(file) }
 citations.each do |url, doi|
   next unless pages.any? { |page| page.include?(url) }
 
-  code = fetch(url, '--output', File::NULL, '--write-out', '%{http_code}')
-  next if code.start_with?('2')
-  abort "HTTP #{code} for #{url}" unless code == '503'
+  result = fetch(url, '--output', File::NULL, '--write-out', '%{http_code} %{url_effective}')
+  code, destination = result.split(' ', 2)
+  next if code&.start_with?('2')
+  # Only accept ACM's bot challenge after a successful redirect to the exact paper.
+  acm = doi == acm_doi
+  if acm
+    abort "Unexpected response for #{url}" unless code == '403' && destination == "https://dl.acm.org/doi/#{doi}"
+  else
+    abort "HTTP #{code} for #{url}" unless code == '503'
+  end
 
   record = JSON.parse(fetch("https://api.crossref.org/works/#{doi}", '--fail')).fetch('message')
   primary = record.dig('resource', 'primary', 'URL')
-  expected = url.start_with?('https://doi.org/') ? "https://link.springer.com/#{doi}" : url
+  expected = if acm
+               destination
+             elsif url.start_with?('https://doi.org/')
+               "https://link.springer.com/#{doi}"
+             else
+               url
+             end
   unless record.fetch('DOI').casecmp?(doi) && primary&.sub(/\Ahttp:/, 'https:') == expected
     abort "Crossref record does not match #{url}"
   end
 
-  warn "::warning::#{url} returned HTTP 503. Verified DOI #{doi} via Crossref. Publisher availability is unconfirmed."
+  warn "::warning::#{url} returned HTTP #{code}. Verified DOI #{doi} via Crossref. Publisher availability is unconfirmed."
   puts "\n^#{Regexp.escape(url)}$"
 end

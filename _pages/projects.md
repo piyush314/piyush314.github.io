@@ -47,6 +47,14 @@ horizontal: false
     {% endfor %}
   </div>
   {% endif %}
+  {% if category == 'software' and site.data.repositories.github_repos.size > 0 %}
+  <p class="mt-3">
+    <strong>Code on GitHub</strong><br>
+    {% for repo in site.data.repositories.github_repos %}
+    <a href="{{ repo | prepend: 'https://github.com/' | escape }}">{{ repo | split: '/' | last | escape }}</a>{% unless forloop.last %} · {% endunless %}
+    {% endfor %}
+  </p>
+  {% endif %}
   {% endfor %}
 
 {% else %}

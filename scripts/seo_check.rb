@@ -1,7 +1,8 @@
 #!/usr/bin/env ruby
-# Run after the production build: bundle exec ruby scripts/seo_check.rb [build_directory]
+# Run after the production build: bundle exec ruby scripts/seo_check.rb [--check-projects] [build_directory]
 require 'json'
 require 'nokogiri'
+require 'open3'
 require 'uri'
 require 'fileutils'
 
@@ -10,21 +11,33 @@ HOST = URI(ORIGIN).host
 ARCHIVE = %r{\A/blog/(?:\d{4}|(?:tag|category)/[^/]+)/\z}
 NEWS = '/news/'
 PREPRINT = '/news/announcement_4/'
-COMPANION = '/publications/amplitude-decoupling/'
+COMPANIONS = {
+  '/publications/amplitude-decoupling/' => [5, 'sao2026-neurips-amplitude.pdf'],
+  '/publications/parallelfw/' => [6, 'sao2020hpdc-apsp.pdf']
+}.freeze
+PROJECT_PAGES = %w[
+  /gauge-floors/
+  /ghosts-of-softmax/
+  /neumanOpt/
+  /random-projection-geometry/
+].map { |path| ORIGIN + path }.freeze
 
 def meta(doc, name)
   doc.css("meta[name='#{name}'],meta[property='#{name}']").map { |n| n['content'].to_s.strip }
 end
 
 def references(doc)
-  links = doc.css('a[href], img[src], script[src], link[rel=stylesheet]').map { |n| n['href'] || n['src'] }
+  # These exact anchors are served by separate GitHub Pages repositories.
+  links = doc.css('a[href]').map { |n| n['href'] } - PROJECT_PAGES
+  links.concat(doc.css('img[src], script[src], link[rel=stylesheet]').map { |n| n['href'] || n['src'] })
   doc.css('source[srcset], img[srcset]').each do |n|
     links.concat(n['srcset'].split(',').filter_map { |item| item.split.first })
   end
   links + meta(doc, 'og:image') + meta(doc, 'twitter:image')
 end
 
-abort 'Usage: bundle exec ruby scripts/seo_check.rb [build_directory]' if ARGV.length > 1
+check_projects = ARGV.delete('--check-projects')
+abort 'Usage: bundle exec ruby scripts/seo_check.rb [--check-projects] [build_directory]' if ARGV.length > 1
 root = File.expand_path(ARGV.first || '_site')
 abort "Missing #{root}/sitemap.xml. Run the production build first." unless File.file?("#{root}/sitemap.xml")
 map = Nokogiri::XML(File.read("#{root}/sitemap.xml")) { |cfg| cfg.strict.nonet }
@@ -38,7 +51,7 @@ Dir.glob('**/*.html', base: root).each do |file|
   path = "/#{file}".sub(%r{/index\.html\z}, '/')
   docs[path] = Nokogiri::HTML5.parse(File.read(File.join(root, file)))
 end
-['/', NEWS, PREPRINT, COMPANION, '/404.html'].each { |path| abort "Missing #{path}" unless docs.key?(path) }
+['/', NEWS, PREPRINT, *COMPANIONS.keys, '/404.html'].each { |path| abort "Missing #{path}" unless docs.key?(path) }
 (urls - docs.keys.map { |path| ORIGIN + path }).each { |url| errors << "Unexpected sitemap URL #{url}" }
 
 # Full news posts have internal title links in the archive. Inline blurbs do not.
@@ -109,20 +122,39 @@ press = rows.find { |row| row.at_css('a[href^="https://alphasignal.ai/paper/"]')
 errors << 'Expected separate Ghosts of Softmax preprint and AlphaSignal rows' unless preprint && press && preprint != press
 errors << 'Ghosts of Softmax must stay in the sitemap' unless urls.include?(ORIGIN + PREPRINT)
 
-paper = docs[COMPANION]
-%w[citation_title citation_author citation_publication_date citation_conference_title citation_pdf_url].each do |key|
-  errors << "#{COMPANION} missing #{key}" if meta(paper, key).all?(&:empty?)
-end
-errors << 'Expected all five NeurIPS authors' unless meta(paper, 'citation_author').uniq.size == 5
-errors << 'Missing readable NeurIPS abstract' if paper.at_css('#paper .prose')&.text.to_s.strip.empty?
-meta(paper, 'citation_pdf_url').each do |pdf|
-  name = pdf.delete_prefix(ORIGIN + COMPANION)
-  valid = pdf.start_with?(ORIGIN + COMPANION) && name.match?(/\A[^\/?#]+\.pdf\z/i) && File.file?(root + COMPANION + name)
-  errors << "#{COMPANION} citation_pdf_url must point to a PDF in the same directory" unless valid
-  original = root + '/assets/pdf/publications/sao2026-neurips-amplitude.pdf'
-  if valid && (!File.file?(original) || !FileUtils.compare_file(original, root + COMPANION + name))
-    errors << 'NeurIPS citation PDF does not match the original paper'
+COMPANIONS.each do |path, (author_count, filename)|
+  paper = docs.fetch(path)
+  %w[citation_title citation_author citation_publication_date citation_conference_title citation_pdf_url].each do |key|
+    errors << "#{path} missing #{key}" if meta(paper, key).all?(&:empty?)
+  end
+  errors << "#{path} expected #{author_count} authors" unless meta(paper, 'citation_author').uniq.size == author_count
+  if path == '/publications/amplitude-decoupling/'
+    errors << 'Missing readable NeurIPS abstract' if paper.at_css('#paper .prose')&.text.to_s.strip.empty?
+  elsif meta(paper, 'citation_doi') != ['10.1145/3431379.3460651']
+    errors << 'Incorrect ParallelFW DOI'
+  end
+  meta(paper, 'citation_pdf_url').each do |pdf|
+    name = pdf.delete_prefix(ORIGIN + path)
+    valid = pdf.start_with?(ORIGIN + path) && name.match?(/\A[^\/?#]+\.pdf\z/i) && File.file?(root + path + name)
+    errors << "#{path} citation_pdf_url must point to a PDF in the same directory" unless valid
+    original = root + '/assets/pdf/publications/' + filename
+    if valid && (!File.file?(original) || !FileUtils.compare_file(original, root + path + name))
+      errors << "#{path} citation PDF does not match the original paper"
+    end
   end
 end
+
+if check_projects
+  PROJECT_PAGES.each do |url|
+    code, status = Open3.capture2('curl', '--silent', '--show-error', '--max-time', '20', '--retry', '2',
+                                '--output', File::NULL, '--write-out', '%{http_code}', url)
+    if !status.success?
+      errors << "Failed to fetch project page #{url}"
+    elsif code != '200'
+      errors << "Project page #{url} returned HTTP #{code}"
+    end
+  end
+end
+
 abort errors.uniq.join("\n") unless errors.empty?
 puts "SEO checks passed for #{docs.size} pages and #{urls.size} sitemap URLs."

@@ -29,14 +29,15 @@ def month_number(value)
 end
 
 def publication_url(entry)
-  website = text(entry, :website)
-  return website unless website.empty?
-
+  # A project website can cover multiple papers. Prefer the paper's own record.
   doi = text(entry, :doi)
   return "https://doi.org/#{doi}" unless doi.empty?
 
   arxiv = text(entry, :arxiv)
   return "https://arxiv.org/abs/#{arxiv}" unless arxiv.empty?
+
+  website = text(entry, :website)
+  return website unless website.empty?
 
   url = text(entry, :url)
   return url unless url.empty?

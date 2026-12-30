@@ -374,7 +374,7 @@
       "releaseDate": "2022-01-01",
       "authors": "Kannan, Ramakrishnan; Sao, Piyush; Lu, Hao; Kurzak, Jakub; Schenk, Gundolf; Shi, Yongmei; Lim, Seung-Hwan; Israni, Sharat; Thakkar, Vijay; Cong, Guojing; Patton, Robert M.; Baranzini, Sergio E.; Vuduc, Richard W.; Potok, Thomas E.",
       "pages": "61–71",
-      "url": "https://ieeexplore.ieee.org/iel7/10046045/10045783/10046083.pdf"
+      "url": "https://www.osti.gov/servlets/purl/1997807"
     },
     {
       "name": "A single-tree algorithm to compute the Euclidean minimum spanning tree on GPUs",
@@ -398,7 +398,7 @@
       "releaseDate": "2021-01-01",
       "authors": "Sao, Piyush; Lu, Hao; Kannan, Ramakrishnan; Thakkar, Vijay; Vuduc, Richard; Potok, Thomas",
       "pages": "121–131",
-      "url": "/assets/pdf/publications/sao2020hpdc-apsp.pdf"
+      "url": "https://doi.org/10.1145/3431379.3460651"
     },
     {
       "name": "Dense semiring linear algebra on modern cuda hardware",
@@ -631,6 +631,6 @@
   "meta": {
     "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-29T18:59:44Z"
+    "lastModified": "2026-12-30T19:21:35Z"
   }
 }

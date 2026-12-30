@@ -70,7 +70,8 @@ jobs:
           pip3 install --upgrade jupyter
           bundle exec ruby scripts/sync_resume_publications.rb
           bundle exec jekyll build --lsi
-          bundle exec ruby scripts/seo_check.rb
+          bundle exec ruby scripts/seo_check.rb --check-projects
+          node scripts/check_parallelfw.cjs
 
       - name: Check publisher links with a DOI fallback for outages
         run: ruby scripts/check_publisher_links.rb >> .lycheeignore
@@ -79,12 +80,13 @@ jobs:
       # and replaced the old files tracked in _site.
       # The two bare font origins are preconnect hints in head.liquid.
       # Stylesheet and font URLs on those hosts still get checked.
+      # The Springer chapter DOI takes six redirects to reach the article.
       - name: Check Markdown and rendered HTML
         uses: lycheeverse/lychee-action@v1.9.0
         with:
           fail: true
           args: >-
-            --verbose --no-progress --max-concurrency 6 --max-retries 3
+            --verbose --no-progress --max-concurrency 6 --max-retries 3 --max-redirects 10
             --exclude '^https://fonts[.](googleapis|gstatic)[.]com/$'
             --exclude-path vendor --exclude-path node_modules
             --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md

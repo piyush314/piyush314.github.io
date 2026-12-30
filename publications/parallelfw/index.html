@@ -1,0 +1,2995 @@
+---
+layout: none
+permalink: /publications/parallelfw/
+last_modified_at: 2026-12-30
+title: "ParallelFW: Scalable All-Pairs Shortest Paths on Multi-GPU Clusters"
+description: "Explore ParallelFW on Summit with interactive simulations and charts from the HPDC 2021 paper on computing shortest paths across trillions of vertex pairs."
+citation_pdf: /assets/pdf/publications/sao2020hpdc-apsp.pdf
+paper:
+  title: "Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters"
+  authors:
+    - Piyush Sao
+    - Hao Lu
+    - Ramakrishnan Kannan
+    - Vijay Thakkar
+    - Richard Vuduc
+    - Thomas Potok
+  conference: "Proceedings of the 30th International Symposium on High-Performance Parallel and Distributed Computing (HPDC '21)"
+  published: "2021-06-21"
+  doi: "10.1145/3431379.3460651"
+  abstract: >-
+    ParallelFW computes all-pairs shortest paths on GPU clusters. Co-ParallelFW overlaps communication with computation.
+    Me-ParallelFW distributes the distance matrix across host memory and streams tiles to the GPUs.
+    The paper reports 8.1 PFLOP/s on 256 Summit nodes and a separate run with 1.66 million vertices on 64 nodes.
+---
+
+{% assign companion_url = page.url | replace: 'index.html', '' | absolute_url %} {% assign paper_url = companion_url | append: 'paper.pdf' %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta name="author" content="{{ page.paper.authors | join: ', ' | escape }}" />
+    <meta name="citation_title" content="{{ page.paper.title | escape }}" />
+    {% for author in page.paper.authors %}
+    <meta name="citation_author" content="{{ author | escape }}" />
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.paper.published | replace: '-', '/' }}" />
+    <meta name="citation_conference_title" content="{{ page.paper.conference | escape }}" />
+    <meta name="citation_doi" content="{{ page.paper.doi | escape }}" />
+    <meta name="citation_pdf_url" content="{{ paper_url | escape }}" />
+    {% if site.enable_google_verification %}
+    <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}" />
+    {% endif %}
+    <link rel="canonical" href="{{ companion_url | escape }}" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:site_name" content="{{ site.title | escape }}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{{ page.title | escape }} | {{ site.title | escape }}" />
+    <meta property="og:description" content="{{ page.description | escape }}" />
+    <meta property="og:url" content="{{ companion_url | escape }}" />
+    <meta property="og:image" content="{{ site.og_image | absolute_url | escape }}" />
+    <meta property="og:locale" content="{{ site.lang | escape }}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{ page.title | escape }}" />
+    <meta name="twitter:description" content="{{ page.description | escape }}" />
+    <meta name="twitter:image" content="{{ site.og_image | absolute_url | escape }}" />
+    {% if site.x_username %}
+    <meta name="twitter:site" content="@{{ site.x_username | escape }}" />
+    <meta name="twitter:creator" content="@{{ site.x_username | escape }}" />
+    {% endif %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": {{ page.title | jsonify }},
+        "headline": {{ page.paper.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "url": {{ companion_url | jsonify }},
+        "isPartOf": { "@id": {{ '/#website' | absolute_url | jsonify }} },
+        "mainEntity": {
+          "@type": "ScholarlyArticle",
+          "@id": {{ companion_url | append: '#paper' | jsonify }},
+          "headline": {{ page.paper.title | jsonify }},
+          "abstract": {{ page.paper.abstract | jsonify }},
+          "datePublished": {{ page.paper.published | jsonify }},
+          "author": [
+            {% for author in page.paper.authors %}
+              { "@type": "Person", "name": {{ author | jsonify }}{% if forloop.first %}, "@id": {{ '/#person' | absolute_url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ],
+          "isPartOf": {
+            "@type": "CreativeWork",
+            "name": {{ page.paper.conference | jsonify }}
+          },
+          "sameAs": ["https://doi.org/{{ page.paper.doi }}"],
+          "encoding": {
+            "@type": "MediaObject",
+            "encodingFormat": "application/pdf",
+            "contentUrl": {{ paper_url | jsonify }}
+          }
+        }
+      }
+    </script>
+    {% include scripts/google-analytics.liquid %}
+    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/libs/katex-0.18.2/katex.min.css" />
+    <script defer src="/assets/libs/katex-0.18.2/katex.min.js"></script>
+    <script defer src="/assets/libs/katex-0.18.2/contrib/auto-render.min.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+
+        /* Page and surfaces */
+        --background: #ffffff;
+        --surface-container-low: #f7f7f7;
+        --surface-container: #f2f2f2;
+        --surface-container-high: #ececec;
+
+        /* Ink */
+        --on-surface: #121212;
+        --on-surface-variant: #5f5f5f;
+
+        /* Rules */
+        --outline: #8a8a8a;
+        --outline-variant: #e3e3e3;
+
+        /* Accents */
+        --primary: #121212;
+        --on-primary: #ffffff;
+        --primary-container: #e8e8e8;
+        --on-primary-container: #121212;
+        --secondary: #1f5fa8;
+        --tertiary: #b43c0b;
+        --error: #b42318;
+        --on-error: #ffffff;
+
+        /* Data series, in order of use */
+        --data-1: #e8590c;
+        --data-2: #2f6db5;
+        --data-3: #1b8a6b;
+        --data-4: #8e5bb5;
+        --data-context: #c4c4c4;
+
+        /* Fonts */
+        --font-headline: "Schibsted Grotesk", sans-serif;
+        --font-body: "Newsreader", serif;
+        --font-label: "Roboto Mono", monospace;
+
+        /* Shape */
+        --rounded: 0.25rem;
+        --rounded-lg: 0;
+        --rounded-full: 0.25rem;
+
+        /* Style effects */
+        --ink-rule: 1px solid var(--on-surface);
+        --hairline: 1px solid var(--outline-variant);
+        --grid-dash: 2 3;
+        --story-stroke: 3px;
+        --compare-stroke: 2px;
+        --context-stroke: 1.4px;
+        --bar-height: 6px;
+        --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+        --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+        /* Semantic & derived tints */
+        --positive: #1b8a6b;
+        --warning: #b45309;
+        --focus: var(--primary);
+        --tint-1: color-mix(in srgb, var(--data-1) 12%, var(--background));
+        --tint-2: color-mix(in srgb, var(--data-2) 12%, var(--background));
+        --tint-3: color-mix(in srgb, var(--data-3) 12%, var(--background));
+        --tint-4: color-mix(in srgb, var(--data-4) 12%, var(--background));
+        --tint-error: color-mix(in srgb, var(--error) 10%, var(--background));
+        --hover-ink: color-mix(in srgb, var(--primary) 86%, var(--background));
+
+        /* Narrative type scale */
+        --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.75rem);
+        --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+        --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+        --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+        --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+        /* Spacing scale (4pt base) */
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2.5rem;
+        --space-2xl: 4rem;
+        --space-3xl: 5.5rem;
+
+        /* Motion */
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+        --dur-micro: 120ms;
+        --dur-short: 220ms;
+        --dur-long: 420ms;
+      }
+
+      /* Base reset */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        overflow-x: clip;
+        margin: 0;
+        padding: 0;
+        background: var(--background);
+        color: var(--on-surface);
+        font-family: var(--font-body);
+        font-size: var(--body-size);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        position: static !important;
+      }
+
+      .page-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+        padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+        max-width: 1120px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .page-grid * {
+        min-width: 0;
+      }
+
+      /* Focus rings */
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      /* Top navigation matching site companion pages */
+      .paper-links {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.75rem;
+        border-bottom: var(--ink-rule);
+        font: 600 0.83rem/1.4 var(--font-headline);
+      }
+      .paper-links div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.15rem;
+      }
+      .paper-links a,
+      .sources-footer a {
+        color: var(--on-surface);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.23em;
+      }
+      .paper-links a:hover,
+      .sources-footer a:hover {
+        color: var(--secondary);
+      }
+      .paper-links .back-link {
+        text-decoration: none;
+        color: var(--secondary);
+      }
+      .paper-links .back-link:hover {
+        text-decoration: underline;
+      }
+      .paper-links a:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 4px;
+      }
+
+      /* Reading column & breakout figures */
+      .prose-col {
+        max-width: 65ch;
+      }
+      .prose-col a,
+      .impact-callout a {
+        color: var(--secondary);
+        text-underline-offset: 0.18em;
+      }
+
+      .kicker {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tertiary);
+        margin: 0 0 var(--space-sm) 0;
+      }
+
+      .act-kicker {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--on-surface-variant);
+        padding-top: var(--space-md);
+        border-top: var(--ink-rule);
+        margin: var(--space-2xl) 0 var(--space-sm) 0;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+      }
+
+      .act-tag {
+        color: var(--tertiary);
+        font-weight: 500;
+      }
+
+      h1,
+      h2 {
+        text-wrap: balance;
+      }
+
+      h1 {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: var(--display-size);
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        margin: 0 0 var(--space-md) 0;
+        color: var(--on-surface);
+      }
+
+      h1 .paper-subtitle {
+        display: block;
+        font-size: var(--subhead-size);
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        max-width: 48ch;
+        margin-top: var(--space-md);
+        color: var(--on-surface-variant);
+      }
+
+      h2 {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: var(--headline-size);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin: 0 0 var(--space-md) 0;
+        color: var(--on-surface);
+      }
+
+      h3 {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--subhead-size);
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        margin: var(--space-xl) 0 var(--space-sm) 0;
+        color: var(--on-surface);
+      }
+
+      .deck {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-weight: 400;
+        font-size: calc(var(--body-size) * 1.08);
+        line-height: 1.48;
+        color: var(--on-surface-variant);
+        margin: 0 0 var(--space-md) 0;
+        max-width: 62ch;
+      }
+
+      .byline {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        padding-top: var(--space-md);
+        border-top: var(--hairline);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm) var(--space-lg);
+        margin-bottom: var(--space-lg);
+      }
+
+      p {
+        margin: 0 0 var(--space-md) 0;
+        max-width: 65ch;
+      }
+
+      code {
+        font-family: var(--font-label);
+        font-size: 0.88em;
+      }
+
+      /* Color-keyed text highlights matching chart series */
+      .hl-1 {
+        background: var(--highlight-1);
+        color: var(--tertiary);
+        font-weight: 500;
+        padding: 0 var(--space-xs);
+      }
+      .hl-2 {
+        background: var(--highlight-2);
+        color: var(--secondary);
+        font-weight: 500;
+        padding: 0 var(--space-xs);
+      }
+
+      /* Gordon Bell Impact Callout */
+      .impact-callout {
+        background: var(--surface-container-low);
+        border-top: var(--ink-rule);
+        border-bottom: var(--hairline);
+        border-left: 3px solid var(--tertiary);
+        padding: var(--space-lg);
+        margin: var(--space-xl) 0;
+        max-width: 78ch;
+      }
+      .impact-callout .kicker {
+        margin-bottom: var(--space-xs);
+      }
+      .impact-callout h3 {
+        margin: 0 0 var(--space-sm) 0;
+      }
+      .impact-callout ul {
+        margin: var(--space-sm) 0 var(--space-md);
+        padding-left: 1.3em;
+      }
+      .impact-callout li + li {
+        margin-top: var(--space-sm);
+      }
+      .impact-callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* OCAR Journey Bar */
+      .ocar-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+        gap: var(--space-md);
+        border-top: var(--hairline);
+        border-bottom: var(--hairline);
+        padding: var(--space-md) 0;
+        margin: var(--space-lg) 0;
+      }
+
+      .ocar-link {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        text-decoration: none;
+        color: var(--on-surface);
+        padding: var(--space-xs) var(--space-sm) var(--space-xs) 0;
+        min-height: 44px;
+        transition: opacity var(--dur-micro) var(--ease-out);
+      }
+      .ocar-link:hover {
+        opacity: 0.72;
+      }
+      .ocar-step {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 500;
+      }
+      .ocar-title {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: 0.95rem;
+        line-height: 1.25;
+      }
+      .ocar-desc {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--on-surface-variant);
+        line-height: 1.35;
+      }
+
+      /* Ink-ruled stat blocks */
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+        gap: var(--space-lg);
+        margin: var(--space-lg) 0;
+      }
+      .stat {
+        border-top: var(--ink-rule);
+        padding-top: var(--space-sm);
+        border-radius: var(--rounded-lg);
+      }
+      .stat-label {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--on-surface-variant);
+        margin-bottom: var(--space-xs);
+      }
+      .figure-value {
+        font-family: var(--font-label);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+        line-height: 1.1;
+        color: var(--on-surface);
+      }
+      .stat-delta {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--tertiary);
+        margin-top: var(--space-xs);
+        line-height: 1.35;
+      }
+      .stat-delta.compare {
+        color: var(--secondary);
+      }
+      .stat-delta.neutral {
+        color: var(--on-surface-variant);
+      }
+      .stat-bar {
+        height: var(--bar-height);
+        background: var(--surface-container-high);
+        margin-top: var(--space-sm);
+        overflow: hidden;
+      }
+      .stat-bar > span {
+        display: block;
+        height: 100%;
+        background: var(--data-1);
+        transition: width var(--dur-long) var(--ease-out);
+      }
+      .stat-bar > span.compare {
+        background: var(--data-2);
+      }
+      .stat-bar > span.positive {
+        background: var(--positive);
+      }
+
+      /* Interactive Figure & Chart Containers */
+      .figure-block {
+        margin: var(--space-lg) 0 var(--space-xl);
+        padding-top: var(--space-md);
+        border-top: var(--hairline);
+        container-type: inline-size;
+      }
+
+      .figure-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        margin-bottom: var(--space-md);
+      }
+
+      .chart-title {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--subhead-size);
+        line-height: 1.2;
+        margin: 0 0 var(--space-xs) 0;
+        color: var(--on-surface);
+      }
+
+      .chart-sub,
+      .source {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        margin: 0;
+      }
+
+      .source {
+        margin-top: var(--space-sm);
+        line-height: 1.45;
+      }
+
+      /* Controls & Inputs */
+      .controls-panel {
+        background: var(--surface-container-low);
+        padding: var(--space-md);
+        margin-bottom: var(--space-md);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        align-items: flex-end;
+        border-top: var(--hairline);
+        border-bottom: var(--hairline);
+      }
+
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+
+      .control-label {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 500;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        align-items: center;
+      }
+
+      button,
+      .tab-btn {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: 0.875rem;
+        min-height: 44px;
+        padding: 0 var(--space-md);
+        border-radius: var(--rounded);
+        cursor: pointer;
+        border: 1px solid var(--outline);
+        background: var(--background);
+        color: var(--on-surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-xs);
+        transition:
+          background-color var(--dur-micro) var(--ease-out),
+          color var(--dur-micro) var(--ease-out);
+      }
+
+      button:hover:not(:disabled):not(.active) {
+        background: var(--surface-container);
+      }
+
+      button.primary {
+        background: var(--primary);
+        color: var(--on-primary);
+        border-color: var(--primary);
+      }
+      button.primary:hover:not(:disabled) {
+        background: var(--hover-ink);
+      }
+
+      button.active,
+      .tab-btn[aria-pressed="true"] {
+        background: var(--primary);
+        color: var(--on-primary);
+        border-color: var(--primary);
+      }
+
+      button:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      select,
+      input[type="number"] {
+        font-family: var(--font-label);
+        font-size: 0.875rem;
+        min-height: 44px;
+        padding: var(--space-xs) var(--space-md);
+        padding-right: var(--space-xl);
+        border: 1px solid var(--outline);
+        border-radius: var(--rounded);
+        background: var(--background);
+        color: var(--on-surface);
+        font-variant-numeric: tabular-nums;
+      }
+
+      input[type="range"] {
+        min-height: 44px;
+        accent-color: var(--data-1);
+        cursor: pointer;
+        min-width: 180px;
+      }
+
+      .mono-chip {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        background: var(--surface-container);
+        color: var(--on-surface-variant);
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--rounded-full);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        font-variant-numeric: tabular-nums;
+      }
+      .mono-chip.story {
+        background: var(--tint-1);
+        color: var(--tertiary);
+      }
+      .mono-chip.compare {
+        background: var(--tint-2);
+        color: var(--secondary);
+      }
+      .mono-chip.good {
+        background: var(--tint-3);
+        color: var(--positive);
+      }
+
+      /* Two-column interactive split */
+      .split-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+        gap: var(--space-xl);
+        align-items: start;
+      }
+
+      @container (max-width: 760px) {
+        .split-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Matrix & Block Tables */
+      .matrix-wrap {
+        overflow-x: auto;
+      }
+
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var(--font-label);
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      table.data-table th {
+        text-align: left;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        padding: var(--space-sm) var(--space-sm);
+        border-bottom: var(--ink-rule);
+      }
+
+      table.data-table td {
+        padding: var(--space-sm) var(--space-sm);
+        border-bottom: var(--hairline);
+        color: var(--on-surface);
+      }
+
+      table.data-table th.num,
+      table.data-table td.num {
+        text-align: right;
+      }
+
+      /* Interactive Distance Matrix Cells */
+      .dist-matrix {
+        border-collapse: collapse;
+        font-family: var(--font-label);
+        font-variant-numeric: tabular-nums;
+        width: 100%;
+        max-width: 440px;
+      }
+      .dist-matrix th,
+      .dist-matrix td {
+        text-align: center;
+        border: 1px solid var(--outline-variant);
+        padding: 0;
+      }
+      .dist-matrix th {
+        background: var(--surface-container-low);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        padding: var(--space-xs);
+        font-weight: 500;
+      }
+      .dist-matrix th.k-active {
+        background: var(--tint-1);
+        color: var(--tertiary);
+        font-weight: 700;
+      }
+      .cell-btn {
+        width: 100%;
+        min-height: 44px;
+        border: none;
+        border-radius: 0;
+        background: var(--background);
+        font-family: var(--font-label);
+        font-size: 0.9rem;
+        font-weight: 400;
+        padding: var(--space-xs);
+        color: var(--on-surface);
+      }
+      .cell-btn:hover {
+        background: var(--surface-container-low);
+      }
+      .cell-btn.row-k {
+        background: var(--tint-1);
+      }
+      .cell-btn.col-k {
+        background: var(--tint-2);
+      }
+      .cell-btn.selected {
+        box-shadow: inset 0 0 0 2px var(--primary);
+        font-weight: 700;
+      }
+      .cell-btn.updated {
+        color: var(--tertiary);
+        font-weight: 700;
+      }
+
+      /* Block Grid (4x4 Blocked FW) */
+      .block-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(56px, 84px));
+        gap: var(--space-xs);
+      }
+      .blk-cell {
+        min-height: 54px;
+        border: 1px solid var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-label);
+        font-size: 0.78rem;
+        padding: var(--space-xs);
+        background: var(--background);
+        transition: background-color var(--dur-short) var(--ease-out);
+      }
+      .blk-cell.diag {
+        background: var(--tint-1);
+        color: var(--tertiary);
+        border-color: var(--data-1);
+        font-weight: 700;
+      }
+      .blk-cell.panel {
+        background: var(--tint-2);
+        color: var(--secondary);
+        border-color: var(--data-2);
+        font-weight: 600;
+      }
+      .blk-cell.outer {
+        background: var(--surface-container);
+        color: var(--on-surface);
+        font-weight: 500;
+      }
+      .blk-cell.done {
+        background: var(--surface-container-low);
+        color: var(--on-surface-variant);
+      }
+
+      /* Formula & Explanation Box */
+      .formula-callout {
+        background: var(--surface-container-low);
+        border-left: 3px solid var(--primary);
+        padding: var(--space-md);
+        margin-top: var(--space-md);
+        font-family: var(--font-label);
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .formula-callout.story {
+        border-left-color: var(--data-1);
+      }
+      .formula-callout.compare {
+        border-left-color: var(--data-2);
+      }
+
+      /* SVG Chart styling */
+      .chart-container {
+        width: 100%;
+        position: relative;
+      }
+      .chart-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+      .series-context {
+        stroke: var(--data-context);
+        stroke-width: var(--context-stroke);
+        fill: none;
+      }
+      .series-compare {
+        stroke: var(--data-2);
+        stroke-width: var(--compare-stroke);
+        fill: none;
+        stroke-linejoin: round;
+      }
+      .series-story {
+        stroke: var(--data-1);
+        stroke-width: var(--story-stroke);
+        fill: none;
+        stroke-linejoin: round;
+      }
+      .series-third {
+        stroke: var(--data-3);
+        stroke-width: var(--compare-stroke);
+        fill: none;
+        stroke-dasharray: 5 3;
+      }
+      .series-story-end {
+        fill: var(--data-1);
+      }
+      .series-compare-end {
+        fill: var(--data-2);
+      }
+      .label-story {
+        fill: var(--tertiary);
+        font-family: var(--font-label);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .label-compare {
+        fill: var(--secondary);
+        font-family: var(--font-label);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .label-context {
+        fill: var(--on-surface-variant);
+        font-family: var(--font-label);
+        font-size: 11px;
+      }
+      .tick-label {
+        fill: var(--on-surface-variant);
+        font-family: var(--font-label);
+        font-size: 11px;
+      }
+      .gridline {
+        stroke: var(--outline-variant);
+        stroke-width: 1;
+        stroke-dasharray: var(--grid-dash);
+      }
+      .baseline {
+        stroke: var(--on-surface);
+        stroke-width: 1;
+      }
+      .threshold-line {
+        stroke: var(--on-surface-variant);
+        stroke-width: 1;
+        stroke-dasharray: 4 4;
+      }
+
+      /* Rank Grid Visualizer */
+      .mpi-grid-6x4 {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: var(--space-xs);
+        max-width: 440px;
+      }
+      .mpi-grid-24x1 {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: var(--space-xs);
+        max-width: 480px;
+      }
+      .rank-tile {
+        min-height: 46px;
+        padding: var(--space-xs);
+        border: 1px solid var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-label);
+        font-size: 0.72rem;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+      .rank-n0 {
+        background: var(--tint-1);
+        border-color: var(--data-1);
+        color: var(--tertiary);
+      }
+      .rank-n1 {
+        background: var(--tint-2);
+        border-color: var(--data-2);
+        color: var(--secondary);
+      }
+      .rank-n2 {
+        background: var(--tint-3);
+        border-color: var(--data-3);
+        color: var(--positive);
+      }
+      .rank-n3 {
+        background: var(--surface-container-high);
+        border-color: var(--outline);
+        color: var(--on-surface);
+      }
+
+      /* Offload Heatmap Table (Figure 6) */
+      .heat-cell {
+        font-family: var(--font-label);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        padding: var(--space-sm);
+        border-bottom: var(--hairline);
+      }
+      .heat-peak {
+        background: var(--tint-1);
+        color: var(--tertiary);
+        font-weight: 600;
+      }
+      .heat-high {
+        background: var(--tint-2);
+        color: var(--secondary);
+        font-weight: 500;
+      }
+      .heat-mid {
+        background: var(--surface-container-low);
+        color: var(--on-surface);
+      }
+      .heat-low {
+        background: var(--background);
+        color: var(--on-surface-variant);
+      }
+
+      /* Hardware Summit Strip */
+      .spec-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: var(--space-md);
+        background: var(--surface-container-low);
+        padding: var(--space-md);
+        border-top: var(--ink-rule);
+        border-bottom: var(--hairline);
+        margin: var(--space-lg) 0;
+      }
+      .spec-item-label {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--on-surface-variant);
+      }
+      .spec-item-val {
+        font-family: var(--font-label);
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--on-surface);
+        margin-top: var(--space-xs);
+        font-variant-numeric: tabular-nums;
+      }
+      .spec-item-sub {
+        font-family: var(--font-label);
+        font-size: 0.75rem;
+        color: var(--on-surface-variant);
+      }
+
+      .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0.35em 0;
+      }
+
+      /* Source footer */
+      footer.sources-footer {
+        border-top: var(--ink-rule);
+        padding-top: var(--space-lg);
+        margin-top: var(--space-2xl);
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        line-height: 1.6;
+        display: grid;
+        gap: var(--space-sm);
+      }
+
+      @media (max-width: 640px) {
+        .page-grid {
+          padding: var(--space-md);
+          gap: var(--space-lg);
+        }
+        .paper-links {
+          font-size: 0.78rem;
+          margin-bottom: 1.25rem;
+        }
+        .paper-links div {
+          gap: 0.65rem 0.85rem;
+        }
+        .controls-panel {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        input[type="range"] {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Charts, legends and keyboard-accessible data tables */
+      .chart-key {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1em;
+        row-gap: 0.2em;
+        margin: 0.45rem 0;
+        font: 0.8rem/1.45 var(--font-label);
+      }
+      .chart-key b {
+        font: 1em sans-serif;
+      }
+      .chart-values summary {
+        cursor: pointer;
+        color: var(--secondary);
+        font: 0.82rem/1.4 var(--font-label);
+        padding: 0.55rem 0;
+      }
+      .chart-values table {
+        font-size: 0.8rem;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      .chart-values caption {
+        text-align: left;
+        font-family: var(--font-label);
+        padding-bottom: 0.45rem;
+      }
+      .chart-values th,
+      .chart-values td {
+        white-space: nowrap;
+        text-align: right;
+      }
+      .chart-values .matrix-wrap {
+        max-height: 22rem;
+      }
+      .chart-container {
+        overflow-x: auto;
+        margin: var(--space-sm) 0;
+        scrollbar-width: thin;
+      }
+      .chart-container .chart-svg {
+        overflow: hidden;
+      }
+      #timeline-svg {
+        min-width: 720px;
+      }
+      #offload-pipe-svg {
+        min-width: 405px;
+      }
+      .chart-container .tick-label {
+        font-size: 12px;
+      }
+      #mem-cap-val {
+        font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+        max-width: 18ch;
+      }
+      #tool-memory .stat-row {
+        gap: var(--space-md);
+      }
+      #tool-memory .stat {
+        display: flex;
+        flex-direction: column;
+      }
+      #tool-memory .stat-delta {
+        margin-bottom: var(--space-sm);
+      }
+      #tool-memory .stat-bar {
+        margin-top: auto;
+      }
+      .ocar-nav {
+        margin-bottom: 0;
+      }
+      .chart-values table th {
+        text-transform: none;
+        letter-spacing: normal;
+      }
+      .formula-callout,
+      .source,
+      .chart-sub,
+      .stat,
+      .btn-row button {
+        overflow-wrap: anywhere;
+      }
+      .formula-callout code {
+        white-space: normal;
+      }
+      button,
+      select {
+        max-width: 100%;
+      }
+      @media (max-width: 640px) {
+        .ocar-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.7rem;
+        }
+        .ocar-title {
+          font-size: 0.9rem;
+        }
+        .ocar-link {
+          padding: 0;
+        }
+        .figure-header {
+          align-items: flex-start;
+        }
+        .btn-row {
+          gap: 0.5rem;
+        }
+        .page-grid .stat-row {
+          gap: 1rem;
+        }
+        .chart-container .tick-label {
+          font-size: 14px;
+        }
+        #scaling-svg .tick-label {
+          font-size: 12px;
+        }
+        .rank-tile {
+          padding: 2px;
+          font-size: 0.68rem;
+        }
+        .distance-rule {
+          font-size: 1rem;
+        }
+      }
+
+      button.active:hover:not(:disabled) {
+        background: var(--hover-ink);
+        color: var(--on-primary);
+      }
+      #offload-pipe-svg {
+        min-width: 0;
+      }
+      .chart-values .matrix-wrap:focus-visible,
+      .chart-container:focus-visible {
+        outline-offset: 1px;
+      }
+      .chart-values th[scope="row"] {
+        font-weight: 500;
+      }
+      .chart-values .data-table caption {
+        line-height: 1.4;
+      }
+      @container (max-width:720px) {
+        #timeline-svg {
+          min-width: 700px;
+        }
+        .timeline-scroll::before {
+          content: "Scroll to see the full timeline →";
+          display: block;
+          margin-bottom: 0.35rem;
+          font: 0.8rem/1.5 var(--font-label);
+          color: var(--secondary);
+        }
+        #offload-pipe-svg text:not(.label-story) {
+          font-size: 13px;
+        }
+        #fig6-table td,
+        #fig6-table th {
+          padding: 0.45rem 0.25rem;
+          font-size: 0.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-grid">
+      <!-- HEADER / OPENING HOOK -->
+      <header>
+        <nav class="paper-links" aria-label="Paper and related resources">
+          <a class="back-link" href="/publications/">← Piyush K. Sao / Publications</a>
+          <div>
+            <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Paper (PDF)</a>
+            <a href="https://doi.org/{{ page.paper.doi }}">DOI</a>
+            <a href="/projects/6_knowledgegraphs/">Knowledge Graphs</a>
+          </div>
+        </nav>
+
+        <p class="kicker">HPDC ’21 · Graph algorithms on Summit</p>
+        <h1>ParallelFW <span class="paper-subtitle">Finding the shortest path between every pair of vertices</span></h1>
+        <p class="deck">
+          A graph with a million vertices has a trillion pairs of endpoints. How do you compute all those distances when the answers alone take up
+          terabytes?
+        </p>
+        <div class="byline">
+          <span>{{ page.paper.authors | array_to_sentence_string | escape }}</span>
+          <span>Oak Ridge National Laboratory &amp; Georgia Institute of Technology</span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Speed · 256 Summit nodes</div>
+            <div class="figure-value">8.1 PFLOP/s</div>
+            <div class="stat-delta neutral">The communication-optimized algorithm reached 70% of theoretical peak.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Graph size · 64 Summit nodes</div>
+            <div class="figure-value">1.66 million vertices</div>
+            <div class="stat-delta neutral">In a separate run, the team stored the distance matrix in host memory.</div>
+          </div>
+        </div>
+        <nav class="ocar-nav" aria-label="In this article">
+          <a class="ocar-link" href="#opening"><span class="ocar-step">01</span><span class="ocar-title">How the algorithm works</span></a>
+          <a class="ocar-link" href="#challenge"><span class="ocar-step">02</span><span class="ocar-title">Network and memory limits</span></a>
+          <a class="ocar-link" href="#action"><span class="ocar-step">03</span><span class="ocar-title">How ParallelFW scales</span></a>
+          <a class="ocar-link" href="#resolution"><span class="ocar-step">04</span><span class="ocar-title">Results on Summit</span></a>
+        </nav>
+      </header>
+
+      <!-- ============================================================
+           ACT I — OPENING
+           ============================================================ -->
+      <section id="opening">
+        <div class="act-kicker"><span class="act-tag">01 · The algorithm</span></div>
+        <div class="prose-col">
+          <h2>Is it faster to go through another vertex?</h2>
+          <p>
+            Imagine a direct trip takes nine minutes. A detour takes three minutes to the first stop and another four to the destination. You save two
+            minutes. The Floyd–Warshall algorithm repeats this comparison for every possible start, destination and intermediate stop.
+          </p>
+          <p>For each stop $k$, the algorithm compares the current distance from $i$ to $j$ with the sum of the two legs through $k$.</p>
+          <p class="distance-rule">$$d_{ij} \gets \min(d_{ij},\,d_{ik}+d_{kj})$$</p>
+          <p>
+            These two operations, addition and minimum, form what’s called <strong>min-plus</strong> arithmetic. The algorithm stores distances in a
+            square matrix. Grouping its entries into tiles lets a GPU update many pairs at once. The paper reports 6.81 TFLOP/s for the min-plus
+            matrix multiplication kernel (<code>SrGemm</code>) on one NVIDIA V100.
+          </p>
+          <p>
+            Try stepping through a small graph below. Select a matrix cell to follow one pair, then switch views to see the order in which a GPU
+            updates tiles.
+          </p>
+        </div>
+
+        <!-- Interactive Tool 1: Min-Plus & Blocked FW Explorer -->
+        <div class="figure-block" id="tool-minplus">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 1 · Follow a shortest path</h3>
+              <p class="chart-sub">Switch between cell-level Min-Plus updates and the 3-step blocked cycle used on GPUs.</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Lab 1 view mode">
+              <button type="button" id="mode-cell-btn" class="active" onclick="setMinPlusMode('cell')">1. Cell-by-Cell Intuition (5×5)</button>
+              <button type="button" id="mode-block-btn" onclick="setMinPlusMode('block')">2. GPU Blocked Cycle (4×4 Blocks)</button>
+            </div>
+          </div>
+
+          <!-- Mode A: 5-Node Cell-by-Cell -->
+          <div id="minplus-cell-view">
+            <div class="controls-panel">
+              <div class="control-group">
+                <label class="control-label" for="graph-preset">Graph Preset</label>
+                <select id="graph-preset" onchange="loadGraphPreset(this.value)">
+                  <option value="hub">Hub Bypass (Shortcut via C)</option>
+                  <option value="ring">Directed Chain &amp; Cross-Link</option>
+                  <option value="dense">Dense Weighted Network</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <span class="control-label">Intermediate Vertex Step (k)</span>
+                <div class="btn-row">
+                  <button type="button" onclick="stepFW(-1)">Prev k</button>
+                  <span class="mono-chip story" id="fw-k-badge">k = 0 (Initial Weights)</span>
+                  <button type="button" class="primary" onclick="stepFW(1)">Next k</button>
+                  <button type="button" onclick="resetFW()">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div>
+                <p class="chart-sub" style="margin-bottom: var(--space-sm)">
+                  Network Topology — highlighted vertex is current intermediate <strong>k</strong>
+                </p>
+                <div class="chart-container">
+                  <svg id="fw-graph-svg" class="chart-svg" viewBox="0 0 420 270" role="img" aria-label="5-vertex weighted graph visualization"></svg>
+                </div>
+              </div>
+
+              <div>
+                <p class="chart-sub" style="margin-bottom: var(--space-sm)">
+                  Click any cell <code>(i, j)</code> to inspect its Min-Plus calculation:
+                </p>
+                <div class="matrix-wrap">
+                  <table class="dist-matrix" id="fw-matrix-table" aria-label="Current shortest distances"></table>
+                </div>
+                <div class="formula-callout story" id="fw-formula-box" aria-live="polite">
+                  Step <strong>k = 0</strong> shows initial direct edge weights (<code>∞</code> means no direct edge). Click
+                  <strong>Next k</strong> to allow paths through vertex <strong>A</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode B: Blocked FW 4x4 -->
+          <div id="minplus-block-view" style="display: none">
+            <div class="controls-panel">
+              <div class="control-group">
+                <span class="control-label">Blocked Iteration (k = 0..3)</span>
+                <div class="btn-row">
+                  <button type="button" onclick="stepBlockedFW(-1)">Prev Phase</button>
+                  <span class="mono-chip story" id="blk-step-badge">k = 0 · Step 1: DiagUpdate</span>
+                  <button type="button" class="primary" onclick="stepBlockedFW(1)">Next Phase</button>
+                  <button type="button" onclick="resetBlockedFW()">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div>
+                <p class="chart-sub" style="margin-bottom: var(--space-sm)">Distance Matrix divided into 4 × 4 GPU blocks (size b × b each)</p>
+                <div class="block-grid-4" id="blk-grid-container"></div>
+                <div class="btn-row" style="margin-top: var(--space-md)">
+                  <span class="mono-chip story">DiagUpdate: A(k,k)</span>
+                  <span class="mono-chip compare">PanelUpdate: Row &amp; Col k</span>
+                  <span class="mono-chip">OuterUpdate: Parallel SrGemm</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="formula-callout" id="blk-explain-box" style="margin-top: 0"></div>
+                <p style="margin-top: var(--space-md); font-size: 0.95rem; color: var(--on-surface-variant)">
+                  Notice the workload split: <strong>DiagUpdate</strong> touches 1 block, <strong>PanelUpdate</strong> touches $2(n_b - 1)$ blocks,
+                  and <strong>OuterUpdate</strong> updates all remaining $(n_b - 1)^2$ blocks using parallel <code>SrGemm</code>—the same compute
+                  pattern as LU factorization in HPL.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="source">Based on Algorithms 1 and 2 in Sao et al., HPDC ’21. The graphs in this example are illustrative.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACT II — CHALLENGE
+           ============================================================ -->
+      <section id="challenge">
+        <div class="act-kicker"><span class="act-tag">02 · The constraints</span></div>
+        <div class="prose-col">
+          <h2>Moving data can take longer than computing</h2>
+          <p>
+            On Summit, six GPUs share each node’s connection to the rest of the supercomputer. In the baseline algorithm, a node updates a diagonal
+            tile and its row and column of tiles. It then broadcasts those two panels to the other processes that need them. GPUs waiting for a panel
+            can sit idle.
+          </p>
+
+          <div class="spec-strip" aria-label="Summit supercomputer node specifications">
+            <div>
+              <div class="spec-item-label">Cluster Scale</div>
+              <div class="spec-item-val">4,608 Nodes</div>
+              <div class="spec-item-sub">2 × 22-core IBM POWER9 CPUs/node</div>
+            </div>
+            <div>
+              <div class="spec-item-label">GPUs per Node</div>
+              <div class="spec-item-val">6 × V100</div>
+              <div class="spec-item-sub">16 GB of high-bandwidth memory each</div>
+            </div>
+            <div>
+              <div class="spec-item-label">Intranode Link</div>
+              <div class="spec-item-val">100 GB/s</div>
+              <div class="spec-item-sub">NVLink-2 bidirectional (50 GB/s each way)</div>
+            </div>
+            <div>
+              <div class="spec-item-label">Internode Network</div>
+              <div class="spec-item-val">25 GB/s</div>
+              <div class="spec-item-sub">InfiniBand · 512 GB of host RAM per node</div>
+            </div>
+          </div>
+
+          <p>
+            Memory is the second constraint. A graph with $n$ vertices needs $4n^2$ bytes to store all distances in single precision. For 1,664,511
+            vertices that’s 11.08 TB (about 10.1 TiB). The GPUs on 64 nodes have 6.14 TB in total, even before allowing space for working buffers. The
+            same nodes offer 32.77 TB of host memory.
+          </p>
+          <p>
+            ParallelFW tackles these limits in two ways. <strong>Co-ParallelFW</strong> schedules useful work while data moves between nodes.
+            <strong>Me-ParallelFW</strong> stores the distance matrix across the nodes’ host memory and sends small tiles to each GPU.
+          </p>
+        </div>
+        <!-- Interactive Tool 2: Summit Memory & Bottleneck Explorer -->
+        <div class="figure-block" id="tool-memory">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 2 · Explore memory and network limits</h3>
+              <p class="chart-sub">
+                Change the graph size or node count to compare raw storage capacity with an estimate of when computation overtakes communication.
+              </p>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="control-group" style="flex: 1 1 auto">
+              <label class="control-label" for="vert-slider"
+                >Graph Vertices (n): <span id="vert-readout" style="color: var(--tertiary)">300,000</span></label
+              >
+              <input type="range" id="vert-slider" min="16384" max="1664511" step="1" value="300000" oninput="updateScaleModel()" />
+              <div class="btn-row" style="margin-top: var(--space-xs)">
+                <button type="button" onclick="setVertPreset(32768)">32k</button>
+                <button type="button" onclick="setVertPreset(120000)">120k (64-node estimate)</button>
+                <button type="button" onclick="setVertPreset(300000)">300k</button>
+                <button type="button" onclick="setVertPreset(524288)">524k (64-node run)</button>
+                <button type="button" onclick="setVertPreset(1664511)">1.66M (11.08 TB)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Summit Nodes (6 GPUs / Node)</span>
+              <div class="btn-row" id="node-btn-group">
+                <button type="button" onclick="setNodeCount(4)">4 Nodes</button>
+                <button type="button" onclick="setNodeCount(16)">16 Nodes</button>
+                <button type="button" class="active" onclick="setNodeCount(64)">64 Nodes</button>
+                <button type="button" onclick="setNodeCount(256)">256 Nodes</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-label">Distance Matrix Size (4n² FP32)</div>
+              <div class="figure-value" id="mem-matrix-val">360 GB</div>
+              <div class="stat-delta neutral" id="mem-per-gpu-val">0.94 GB per GPU</div>
+              <div class="stat-bar"><span id="mem-gpu-bar" style="width: 10%"></span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Aggregate GPU HBM2 vs. Host RAM</div>
+              <div class="figure-value" id="mem-cap-val">6.14 TB GPU / 32.77 TB RAM</div>
+              <div class="stat-delta" id="mem-status-delta">Fits inside GPU HBM2</div>
+              <div class="stat-bar"><span class="compare" id="mem-host-bar" style="width: 10%"></span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Total Work (2n³ Operations)</div>
+              <div class="figure-value" id="comp-flops-val">54.0 PFLOP</div>
+              <div class="stat-delta" id="regime-delta">Compute-Bound Regime</div>
+              <div class="stat-bar"><span class="positive" id="regime-bar" style="width: 75%"></span></div>
+            </div>
+          </div>
+
+          <div class="formula-callout compare" id="scale-insight-box" aria-live="polite"></div>
+          <p class="source">
+            The storage calculation uses decimal GB and TB from §5.1. The simplified model scales the paper’s 120,000-vertex estimate for 64 nodes by
+            $\sqrt{K/64}$ (§§3.4 and 5.2.2). Section 5.4 reports that the network still limited performance below about 208,000 vertices on 64 nodes.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACT III — ACTION
+           ============================================================ -->
+      <section id="action">
+        <div class="act-kicker"><span class="act-tag">03 · The optimizations</span></div>
+        <div class="prose-col">
+          <h2>Keep more traffic inside each node</h2>
+          <p>
+            Each process, or MPI rank, owns part of the distance matrix. A grid of $K_r$ rows and $K_c$ columns of nodes exchanges about $n^2(1/K_r +
+            1/K_c)$ entries per node. For a fixed node count, this expression is smallest when the grid is as close to square as possible.
+          </p>
+          <p>
+            With 16 nodes, a 1 × 16 grid moves 1.0625 matrix equivalents per node. A 4 × 4 grid moves 0.5. That gives the long grid
+            <strong>2.125 times</strong> the communication volume of the square grid. The actual bandwidth also depends on how processes map to GPUs.
+          </p>
+        </div>
+
+        <!-- Lab 3: Rank Placement & Figure 3 -->
+        <div class="figure-block" id="tool-rank">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 3 · Compare rank layouts on four nodes</h3>
+              <p class="chart-sub">Compare two four-node layouts, then check how placement affected bandwidth in a separate benchmark.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="rank-opt-btn" class="active" onclick="setRankLayout('optimal')">Square grid (2 × 2 nodes)</button>
+              <button type="button" id="rank-skew-btn" onclick="setRankLayout('skewed')">Long grid (1 × 4 nodes)</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)" id="rank-grid-caption">
+                2D Matrix Distribution across 4 Summit Nodes (color = physical node)
+              </p>
+              <div id="rank-grid-container" class="mpi-grid-6x4"></div>
+              <div class="formula-callout story" id="rank-math-callout" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)">
+                Figure 3 · Measured bandwidth for 38 rank layouts on a graph with 196,608 vertices
+              </p>
+              <div class="chart-container">
+                <svg
+                  id="fig3-svg"
+                  class="chart-svg"
+                  viewBox="0 0 460 270"
+                  role="img"
+                  aria-label="Bandwidth by node count and rank placement across 38 configurations. The adjacent table lists every placement."
+                ></svg>
+              </div>
+              <div id="fig3-key" class="chart-key"></div>
+              <details class="chart-values" id="fig3-values">
+                <summary>View approximate values</summary>
+                <div class="matrix-wrap" tabindex="0" role="region" aria-label="Chart data"></div>
+              </details>
+              <p class="source">Approximate values read from <a id="fig3-link" href="paper.pdf#page=8">Figure 3 (PDF)</a>.</p>
+            </div>
+          </div>
+          <p class="source">
+            Figure 1 illustrates six ranks per node. Figure 3 uses twelve ranks per node. One-node runs use local links and can exceed the 25 GB/s
+            network limit.
+          </p>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            The next iteration needs just one row and one column of the current update. <strong>Pipelining</strong> gives those tiles priority. The
+            next broadcast can then begin while the GPUs finish the rest of the matrix.
+          </p>
+          <p>
+            With an <strong>asynchronous ring</strong>, each process forwards the panel to its neighbor. Processes that receive it early can get to
+            work. A slow link can still delay downstream processes and the final result. The small diagonal tile uses a tree broadcast to keep latency
+            low.
+          </p>
+        </div>
+        <!-- Lab 4: Pipeline & Ring Timeline -->
+        <div class="figure-block" id="tool-timeline">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 4 · Try a delayed broadcast</h3>
+              <p class="chart-sub">This example shows three iterations. Toggle a single delay at the last receiver in the first panel broadcast.</p>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="control-group">
+              <span class="control-label">Execution Schedule</span>
+              <div class="btn-row">
+                <button type="button" id="sched-base-btn" onclick="setScheduleMode('baseline')">Baseline</button>
+                <button type="button" id="sched-pipe-btn" onclick="setScheduleMode('pipelined')">Pipelined</button>
+                <button type="button" id="sched-async-btn" class="active" onclick="setScheduleMode('async')">Async ring</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Network Contention Test</span>
+              <div class="btn-row">
+                <button type="button" id="straggler-btn" onclick="toggleStraggler()">Delay one receiver · OFF</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-container timeline-scroll" role="region" aria-label="Execution timeline" tabindex="0">
+            <svg
+              id="timeline-svg"
+              class="chart-svg"
+              viewBox="0 0 880 245"
+              role="img"
+              aria-label="Execution timeline comparing Baseline, Pipelined, and Async Ring schedules"
+            ></svg>
+          </div>
+
+          <div class="formula-callout" id="timeline-summary" aria-live="polite"></div>
+          <p class="source">Illustration of Algorithms 3 and 4 and the asynchronous ring broadcast in §3.3. Timing units are illustrative.</p>
+        </div>
+
+        <div class="prose-col">
+          <h2>Stream tiles from host memory</h2>
+          <p>
+            When the matrix outgrows GPU memory, Me-ParallelFW keeps each node’s share in host memory. For each tile, the GPU computes the update, a
+            copy engine sends the result back over NVLink and the CPU merges it into the matrix.
+          </p>
+          <p>
+            Multiple CUDA streams let the three stages work on different tiles at the same time. Once the pipeline fills, its slowest stage sets the
+            pace. Larger blocks give the GPU more work to do while earlier results move back to the CPU.
+          </p>
+          <p>
+            Equation 5 predicts that computation can cover the transfer time from a block size of 624. In Figure 5 the curves for different buffer
+            sizes get close to the GPU-resident baseline above 768. At a block size of 768, Figure 6 shows 6,200 GFLOP/s with a 2K × 2K buffer and a
+            64K operand.
+          </p>
+        </div>
+        <!-- Lab 5: Offload CUDA Streams & Block Size Tuner -->
+        <div class="figure-block" id="tool-offload">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 5 · Overlap computation and data transfers</h3>
+              <p class="chart-sub">
+                Change the stream count to explore overlap. The block size also highlights the corresponding measurement in Figure 5.
+              </p>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="control-group">
+              <span class="control-label">CUDA Streams (s)</span>
+              <div class="btn-row">
+                <button type="button" id="stream-1-btn" onclick="setStreamCount(1)">1 Stream</button>
+                <button type="button" id="stream-2-btn" onclick="setStreamCount(2)">2 Streams</button>
+                <button type="button" id="stream-3-btn" class="active" onclick="setStreamCount(3)">3 Streams</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="block-select">Block Size (b = k)</label>
+              <select id="block-select" onchange="setOffloadBlock(this.value)">
+                <option value="128">128</option>
+                <option value="256">256</option>
+                <option value="512">512</option>
+                <option value="768" selected>768</option>
+                <option value="1024">1024</option>
+                <option value="2048">2048</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)">Illustrative schedule for three tiles (Figure 2, §§4.4–4.5)</p>
+              <div class="chart-container">
+                <svg
+                  id="offload-pipe-svg"
+                  class="chart-svg"
+                  viewBox="0 0 460 220"
+                  role="img"
+                  aria-label="CUDA stream pipeline overlap diagram for SrGemm, d2hXfer, and hostUpdate"
+                ></svg>
+              </div>
+              <div class="formula-callout compare" id="offload-eq-box" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)">Figure 5 · Single-GPU throughput by block size and buffer dimension</p>
+              <div class="chart-container">
+                <svg
+                  id="fig5-svg"
+                  class="chart-svg"
+                  viewBox="0 0 460 250"
+                  role="img"
+                  aria-label="Single GPU throughput in GFLOP/s by block size and GPU buffer dimension"
+                ></svg>
+              </div>
+              <div id="fig5-key" class="chart-key"></div>
+              <details class="chart-values" id="fig5-values">
+                <summary>View approximate values</summary>
+                <div class="matrix-wrap" tabindex="0" role="region" aria-label="Chart data"></div>
+              </details>
+              <p class="source">Approximate values read from <a id="fig5-link" href="paper.pdf#page=9">Figure 5 (PDF)</a>.</p>
+            </div>
+          </div>
+
+          <!-- Exact Figure 6 Empirical Table -->
+          <div style="margin-top: var(--space-lg)">
+            <p class="chart-sub" style="margin-bottom: var(--space-xs)">
+              Figure 6 · Measured offload throughput in GFLOP/s at a fixed block size of 768. The controls above leave this table unchanged.
+            </p>
+            <div class="matrix-wrap" role="region" tabindex="0" aria-label="Buffer comparison">
+              <table class="data-table" id="fig6-table" aria-label="Offload throughput in GFLOP/s for a block size of 768">
+                <thead>
+                  <tr>
+                    <th>Operand Size (n)</th>
+                    <th class="num">Buffer 1K × 1K</th>
+                    <th class="num">Buffer 2K × 2K</th>
+                    <th class="num">Buffer 4K × 4K</th>
+                    <th class="num">Buffer 8K × 8K</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>64K vertices</td>
+                    <td class="heat-cell heat-high">5,800</td>
+                    <td class="heat-cell heat-peak">6,200</td>
+                    <td class="heat-cell heat-peak">6,200</td>
+                    <td class="heat-cell heat-peak">6,300</td>
+                  </tr>
+                  <tr>
+                    <td>32K vertices</td>
+                    <td class="heat-cell heat-high">5,500</td>
+                    <td class="heat-cell heat-high">5,900</td>
+                    <td class="heat-cell heat-high">5,900</td>
+                    <td class="heat-cell heat-high">5,600</td>
+                  </tr>
+                  <tr>
+                    <td>16K vertices</td>
+                    <td class="heat-cell heat-mid">5,200</td>
+                    <td class="heat-cell heat-mid">5,300</td>
+                    <td class="heat-cell heat-mid">5,200</td>
+                    <td class="heat-cell heat-low">4,400</td>
+                  </tr>
+                  <tr>
+                    <td>8K vertices</td>
+                    <td class="heat-cell heat-mid">4,700</td>
+                    <td class="heat-cell heat-mid">4,900</td>
+                    <td class="heat-cell heat-low">4,100</td>
+                    <td class="heat-cell heat-low">2,500</td>
+                  </tr>
+                  <tr>
+                    <td>4K vertices</td>
+                    <td class="heat-cell heat-low">3,800</td>
+                    <td class="heat-cell heat-low">3,600</td>
+                    <td class="heat-cell heat-low">2,200</td>
+                    <td class="heat-cell heat-low">2,200</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="source">
+            The schedule illustrates Figure 2. Figure 5 compares the GPU-resident baseline with four offload buffer sizes. The 20 entries in the table
+            come directly from <a href="paper.pdf#page=9">Figure 6 (PDF)</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACT IV — RESOLUTION
+           ============================================================ -->
+      <section id="resolution">
+        <div class="act-kicker"><span class="act-tag">04 · The results</span></div>
+        <div class="prose-col">
+          <h2>What changed on 64 Summit nodes?</h2>
+          <p>
+            For small graphs, much of the time goes into exchanging panels. The paper reports up to a fourfold improvement in effective bandwidth from
+            combining pipelining, rank placement and asynchronous broadcasts. As the graph grows, computing the updates takes a larger share of the
+            time.
+          </p>
+          <p>
+            At the largest size, only the offload method has a result. It processed 1,664,511 vertices on 64 nodes. The authors report that offloading
+            let them solve graphs 2.5 times as large with a 20% increase in runtime.
+          </p>
+        </div>
+
+        <!-- Results Charts 1 & 2: 64-Node Bandwidth (Fig 4) & Memory Wall (Fig 7) -->
+        <div class="figure-block">
+          <div class="split-grid">
+            <div>
+              <h3 class="chart-title">Figure 4 · Network bandwidth</h3>
+              <p class="chart-sub">The dashed line marks the 120,000-vertex crossover estimated in §5.2.2.</p>
+              <div class="chart-container">
+                <svg
+                  id="fig4-svg"
+                  class="chart-svg"
+                  viewBox="0 0 480 290"
+                  role="img"
+                  aria-label="Effective bandwidth on 64 nodes for four communication strategies"
+                ></svg>
+              </div>
+              <div id="fig4-key" class="chart-key"></div>
+              <details class="chart-values" id="fig4-values">
+                <summary>View approximate values</summary>
+                <div class="matrix-wrap" tabindex="0" role="region" aria-label="Chart data"></div>
+              </details>
+              <p class="source">Approximate values read from <a id="fig4-link" href="paper.pdf#page=8">Figure 4 (PDF)</a>.</p>
+            </div>
+
+            <div>
+              <h3 class="chart-title">Figure 7 · Throughput</h3>
+              <p class="chart-sub">Both axes use logarithmic scales. Only offload continues past 660,562 vertices.</p>
+              <div class="chart-container">
+                <svg
+                  id="fig7-svg"
+                  class="chart-svg"
+                  viewBox="0 0 480 290"
+                  role="img"
+                  aria-label="Throughput on 64 nodes up to 1.66 million vertices. Only the offload curve continues beyond 660,562 vertices."
+                ></svg>
+              </div>
+              <div id="fig7-key" class="chart-key"></div>
+              <details class="chart-values" id="fig7-values">
+                <summary>View approximate values</summary>
+                <div class="matrix-wrap" tabindex="0" role="region" aria-label="Chart data"></div>
+              </details>
+              <p class="source">Approximate values read from <a id="fig7-link" href="paper.pdf#page=9">Figure 7 (PDF)</a>.</p>
+            </div>
+          </div>
+          <p class="source">
+            <strong>Reading Figure 7.</strong> Section 5.4 gives a limit of about 524,000 vertices for GPU-resident runs. The plot includes one more
+            point for each of those methods at 660,562, which we retain here. The paper labels the peak as 3 PFLOP/s but draws the line near 2.49. The
+            reference here uses the stated 3 PFLOP/s.
+          </p>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            How much faster is the same problem on more nodes? In the <strong>strong scaling</strong> test, the graph stays at 300,000 vertices.
+            Section 5.5 reports that the asynchronous version ran 1.6 times as fast as the baseline on 16 nodes and 4.6 times as fast on 256 nodes,
+            with 45% parallel efficiency.
+          </p>
+          <p>
+            In the <strong>weak scaling</strong> test, the graph grows to keep work per node approximately constant. Starting at 300,000 vertices on
+            16 nodes, the asynchronous version stayed close to 100 seconds through 256 nodes.
+          </p>
+          <p>
+            The paper’s headline result of <strong>8.1 PFLOP/s</strong> on 256 nodes, with 80% parallel efficiency, is separate from the fixed-size
+            test. Figure 8 shows about 4.7 PFLOP/s for that test.
+          </p>
+        </div>
+        <!-- Results Chart 3: Strong & Weak Scaling Toggle (Figures 8 & 9) -->
+        <div class="figure-block">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title" id="scaling-title" aria-live="polite">Figure 8 · Strong scaling</h3>
+              <p class="chart-sub" id="scaling-sub">Fixed graph of 300,000 vertices. Higher throughput is better.</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Scaling benchmark view">
+              <button type="button" id="btn-strong-scale" class="active" onclick="setScalingView('strong')">Strong scaling</button>
+              <button type="button" id="btn-weak-scale" onclick="setScalingView('weak')">Weak scaling</button>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <svg
+              id="scaling-svg"
+              class="chart-svg"
+              viewBox="0 0 880 310"
+              role="img"
+              aria-label="Strong and weak scaling across 16 to 256 Summit nodes"
+            ></svg>
+          </div>
+          <div id="scaling-key" class="chart-key"></div>
+          <details class="chart-values" id="scaling-values">
+            <summary>View approximate values</summary>
+            <div class="matrix-wrap" tabindex="0" role="region" aria-label="Chart data"></div>
+          </details>
+          <p class="source">Approximate values read from <a id="scaling-link" href="paper.pdf#page=9">Figure 8 (PDF)</a>.</p>
+
+          <p class="source" id="scaling-note"></p>
+        </div>
+        <div class="prose-col">
+          <h2>Which approach should you use?</h2>
+          <p>
+            If the matrix and its working buffers fit on the GPUs, try overlapping communication with computation first. If memory limits the size of
+            your graph, moving tiles from host memory can make a larger run possible. The cost depends on how much of the transfer the GPUs can hide.
+          </p>
+        </div>
+        <aside class="impact-callout" aria-labelledby="gordon-bell-heading">
+          <div class="kicker">Related research</div>
+          <h3 id="gordon-bell-heading">Shortest paths in biomedical knowledge graphs</h3>
+          <p>Two related projects were ACM Gordon Bell Prize finalists. Their performance figures describe separate applications.</p>
+          <ul>
+            <li>
+              <strong>SC20 · Summit.</strong>
+              <a href="https://www.osti.gov/servlets/purl/1798621"><em>Scalable Knowledge Graph Analytics at 136 Petaflop/s</em> (PDF)</a> explored
+              possible drug treatments using connections in the COVID-19 literature.
+            </li>
+            <li>
+              <strong>SC22 · Frontier.</strong>
+              <a href="https://www.osti.gov/servlets/purl/1997807"><em>Exaflops Biomedical Knowledge Graph Analytics</em> (PDF)</a> studied paths in
+              the SPOKE biomedical knowledge graph, reaching 1.004 EFLOP/s.
+            </li>
+          </ul>
+          <p><a href="/projects/6_knowledgegraphs/">Explore the knowledge graph research project →</a></p>
+        </aside>
+      </section>
+
+      <footer class="sources-footer">
+        <div>
+          Piyush Sao, Hao Lu, Ramakrishnan Kannan, Vijay Thakkar, Richard Vuduc, and Thomas Potok,
+          <em>“Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters,”</em>
+          Proceedings of the 30th International Symposium on High-Performance Parallel and Distributed Computing (HPDC ’21), ACM, 2021. DOI:
+          <a href="https://doi.org/{{ page.paper.doi }}">{{ page.paper.doi }}</a>. Experiments conducted on the Summit supercomputer at the Oak Ridge
+          Leadership Computing Facility (OLCF).
+        </div>
+        <div>
+          <a href="/publications/">All publications</a> ·
+          <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Download paper (PDF)</a> ·
+          <a href="/projects/6_knowledgegraphs/">Knowledge Graph Analytics</a> ·
+          <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      /* ============================================================
+         STATE & DATA
+         ============================================================ */
+      const VERT_NAMES = [`A`, `B`, `C`, `D`, `E`];
+      const NODE_COORDS = [
+        { x: 75, y: 135 },
+        { x: 185, y: 48 },
+        { x: 225, y: 145 },
+        { x: 185, y: 228 },
+        { x: 345, y: 135 },
+      ];
+
+      const GRAPH_PRESETS = {
+        hub: [
+          [0, 3, 2, 9, Infinity],
+          [3, 0, 1, 7, 6],
+          [2, 1, 0, 2, 3],
+          [9, 7, 2, 0, 5],
+          [Infinity, 6, 3, 5, 0],
+        ],
+        ring: [
+          [0, 4, Infinity, Infinity, 12],
+          [Infinity, 0, 2, Infinity, Infinity],
+          [Infinity, Infinity, 0, 3, 8],
+          [6, Infinity, Infinity, 0, 2],
+          [Infinity, 5, Infinity, Infinity, 0],
+        ],
+        dense: [
+          [0, 8, 3, 11, 14],
+          [8, 0, 4, 2, 7],
+          [3, 4, 0, 5, 6],
+          [11, 2, 5, 0, 2],
+          [14, 7, 6, 2, 0],
+        ],
+      };
+
+      let fwPresetKey = `hub`;
+      let fwStepK = 0;
+      let fwSelectedCell = { i: 0, j: 4 };
+      let blockedPhaseIdx = 0;
+
+      let scaleVertices = 300000;
+      let scaleNodes = 64;
+
+      let rankLayoutMode = `optimal`;
+      let scheduleMode = `async`;
+      let hasStraggler = false;
+
+      let streamCount = 3;
+      let offloadBlockSize = 768;
+
+      let scalingView = `strong`;
+
+      /* ============================================================
+         LAB 1: MIN-PLUS & BLOCKED FW
+         ============================================================ */
+      function setMinPlusMode(mode) {
+        const cellView = document.getElementById(`minplus-cell-view`);
+        const blockView = document.getElementById(`minplus-block-view`);
+        const btnCell = document.getElementById(`mode-cell-btn`);
+        const btnBlock = document.getElementById(`mode-block-btn`);
+        if (!cellView || !blockView || !btnCell || !btnBlock) return;
+
+        setLabButton(btnCell, mode === "cell");
+        setLabButton(btnBlock, mode === "block");
+        if (mode === "cell") {
+          cellView.style.display = `block`;
+          blockView.style.display = `none`;
+        } else {
+          cellView.style.display = `none`;
+          blockView.style.display = `block`;
+
+          renderBlockedGrid();
+        }
+      }
+
+      function computeFWState(baseMatrix, steps) {
+        const n = baseMatrix.length;
+        let prev = baseMatrix.map((r) => r.slice());
+        let curr = baseMatrix.map((r) => r.slice());
+        const updated = Array.from({ length: n }, () => Array(n).fill(false));
+
+        for (let k = 0; k < steps; k++) {
+          prev = curr.map((r) => r.slice());
+          for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+              updated[i][j] = false;
+              const via = prev[i][k] + prev[k][j];
+              if (via < prev[i][j]) {
+                curr[i][j] = via;
+                if (k === steps - 1) updated[i][j] = true;
+              }
+            }
+          }
+        }
+        return { prev, curr, updated };
+      }
+
+      function fmtDist(v) {
+        return Number.isFinite(v) ? String(v) : `∞`;
+      }
+
+      function loadGraphPreset(key) {
+        fwPresetKey = GRAPH_PRESETS[key] ? key : `hub`;
+        fwStepK = 0;
+        renderMinPlusLab();
+      }
+
+      function stepFW(delta) {
+        fwStepK = Math.max(0, Math.min(5, fwStepK + delta));
+        renderMinPlusLab();
+      }
+
+      function resetFW() {
+        fwStepK = 0;
+        renderMinPlusLab();
+      }
+
+      function selectFWCell(i, j) {
+        fwSelectedCell = { i, j };
+        renderMinPlusLab();
+      }
+
+      function renderMinPlusLab() {
+        const base = GRAPH_PRESETS[fwPresetKey];
+        const { prev, curr, updated } = computeFWState(base, fwStepK);
+        const activeK = fwStepK - 1;
+
+        const badge = document.getElementById(`fw-k-badge`);
+        if (badge) {
+          badge.textContent = fwStepK === 0 ? `k = 0 (Initial Edge Weights)` : `k = ${fwStepK} (Via Vertex ${VERT_NAMES[activeK]})`;
+        }
+
+        const svg = document.getElementById(`fw-graph-svg`);
+        if (svg) {
+          let html = `<defs>
+            <marker id="arr-ctx" viewBox="0 0 10 10" refX="37" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)"></path>
+            </marker>
+            <marker id="arr-story" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"></path>
+            </marker>
+          </defs>`;
+
+          const n = base.length;
+          for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+              if (i === j || !Number.isFinite(base[i][j])) continue;
+              const isSym = base[i][j] === base[j][i];
+              if (isSym && i > j) continue;
+
+              const p1 = NODE_COORDS[i];
+              const p2 = NODE_COORDS[j];
+              const isShortcut =
+                activeK >= 0 &&
+                ((i === fwSelectedCell.i && j === activeK) ||
+                  (i === activeK && j === fwSelectedCell.j) ||
+                  (isSym && ((j === fwSelectedCell.i && i === activeK) || (j === activeK && i === fwSelectedCell.j))));
+
+              const mx = (p1.x + p2.x) / 2;
+              const my = (p1.y + p2.y) / 2;
+              const dx = p2.x - p1.x;
+              const dy = p2.y - p1.y;
+              const len = Math.hypot(dx, dy) || 1;
+              const offset = isSym ? 0 : 14;
+              const cx = mx - (dy / len) * offset;
+              const cy = my + (dx / len) * offset;
+
+              const strokeCol = isShortcut ? `var(--data-1)` : `var(--data-context)`;
+              const strokeW = isShortcut ? `2.5` : `1.5`;
+              const markerAttr = isSym ? `` : `marker-end="url(#${isShortcut ? `arr-story` : `arr-ctx`})"`;
+              html += `<path d="M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" ${markerAttr} />`;
+
+              const lx = isSym ? mx : 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
+              const ly = isSym ? my - 6 : 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+              html += `<rect x="${lx - 10}" y="${ly - 9}" width="20" height="16" fill="var(--background)" rx="2" />`;
+              html += `<text x="${lx}" y="${ly + 3}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="${
+                isShortcut ? `var(--tertiary)` : `var(--on-surface-variant)`
+              }" font-weight="${isShortcut ? `700` : `500`}">${base[i][j]}</text>`;
+            }
+          }
+
+          for (let idx = 0; idx < n; idx++) {
+            const p = NODE_COORDS[idx];
+            const isK = idx === activeK;
+            const isEnd = idx === fwSelectedCell.i || idx === fwSelectedCell.j;
+            let fill = `var(--background)`;
+            let stroke = `var(--on-surface)`;
+            let textCol = `var(--on-surface)`;
+            if (isK) {
+              fill = `var(--data-1)`;
+              stroke = `var(--data-1)`;
+              textCol = `var(--on-primary)`;
+            } else if (isEnd) {
+              fill = `var(--tint-2)`;
+              stroke = `var(--data-2)`;
+              textCol = `var(--secondary)`;
+            }
+            html += `<circle cx="${p.x}" cy="${p.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="2" />`;
+            html += `<text x="${p.x}" y="${
+              p.y + 5
+            }" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="${textCol}">${VERT_NAMES[idx]}</text>`;
+          }
+          svg.innerHTML = html;
+        }
+
+        const tbl = document.getElementById(`fw-matrix-table`);
+        if (tbl) {
+          let thtml = `<thead><tr><th>From \\ To</th>`;
+          for (let j = 0; j < 5; j++) {
+            const thCls = j === activeK ? `k-active` : ``;
+            thtml += `<th class="${thCls}">${VERT_NAMES[j]}</th>`;
+          }
+          thtml += `</tr></thead><tbody>`;
+          for (let i = 0; i < 5; i++) {
+            thtml += `<tr><th class="${i === activeK ? `k-active` : ``}">${VERT_NAMES[i]}</th>`;
+            for (let j = 0; j < 5; j++) {
+              const cls = [`cell-btn`];
+              if (i === activeK) cls.push(`row-k`);
+              else if (j === activeK) cls.push(`col-k`);
+              if (i === fwSelectedCell.i && j === fwSelectedCell.j) cls.push(`selected`);
+              if (updated[i][j]) cls.push(`updated`);
+              thtml += `<td><button type="button" class="${cls.join(` `)}" aria-pressed="${
+                i === fwSelectedCell.i && j === fwSelectedCell.j
+              }" aria-label="${VERT_NAMES[i]} to ${VERT_NAMES[j]}, distance ${fmtDist(curr[i][j])}" onclick="selectFWCell(${i},${j})">${fmtDist(
+                curr[i][j]
+              )}</button></td>`;
+            }
+            thtml += `</tr>`;
+          }
+          thtml += `</tbody>`;
+          const restoreCellFocus = tbl.contains(document.activeElement);
+          tbl.innerHTML = thtml;
+          if (restoreCellFocus) tbl.querySelector(".selected").focus({ preventScroll: true });
+        }
+
+        const box = document.getElementById(`fw-formula-box`);
+        if (box) {
+          const si = fwSelectedCell.i;
+          const sj = fwSelectedCell.j;
+          if (fwStepK === 0) {
+            box.innerHTML = `<strong>Initial state (k = 0):</strong> <code>Dist[${VERT_NAMES[si]}, ${VERT_NAMES[sj]}] = ${fmtDist(
+              curr[si][sj]
+            )}</code>. Click <strong>Next k</strong> to test intermediate shortcuts through vertex <strong>A</strong>.`;
+          } else {
+            const oldV = prev[si][sj];
+            const ik = prev[si][activeK];
+            const kj = prev[activeK][sj];
+            const sumV = ik + kj;
+            const newV = curr[si][sj];
+            const improved = updated[si][sj];
+            box.innerHTML = `
+              <div><strong>Checking path ${VERT_NAMES[si]} → ${VERT_NAMES[activeK]} → ${VERT_NAMES[sj]}:</strong></div>
+              <div style="margin-top: 4px;">
+                <code>Dist[${VERT_NAMES[si]},${VERT_NAMES[sj]}] = min(${fmtDist(oldV)}, ${fmtDist(ik)} + ${fmtDist(kj)}) = min(${fmtDist(
+                  oldV
+                )}, ${fmtDist(sumV)}) = <strong>${fmtDist(newV)}</strong></code>
+              </div>
+              <div style="margin-top: 4px; color: ${improved ? `var(--tertiary)` : `var(--on-surface-variant)`};">
+                ${
+                  improved
+                    ? `Shortcut improved! Distance dropped from ${fmtDist(oldV)} to ${fmtDist(newV)} via ${VERT_NAMES[activeK]}.`
+                    : `No improvement—keeping existing distance ${fmtDist(oldV)}.`
+                }
+              </div>
+            `;
+          }
+        }
+      }
+
+      function stepBlockedFW(delta) {
+        blockedPhaseIdx = (blockedPhaseIdx + delta + 12) % 12;
+        renderBlockedGrid();
+      }
+
+      function resetBlockedFW() {
+        blockedPhaseIdx = 0;
+        renderBlockedGrid();
+      }
+
+      function renderBlockedGrid() {
+        const k = Math.floor(blockedPhaseIdx / 3);
+        const phase = blockedPhaseIdx % 3;
+        const phaseNames = [`DiagUpdate`, `PanelUpdate`, `OuterUpdate`];
+
+        const badge = document.getElementById(`blk-step-badge`);
+        if (badge) badge.textContent = `k = ${k} · Step ${phase + 1}: ${phaseNames[phase]}`;
+
+        const grid = document.getElementById(`blk-grid-container`);
+        if (grid) {
+          let html = ``;
+          for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 4; j++) {
+              let cls = `done`;
+              let role = `Wait`;
+              if (phase === 0) {
+                if (i === k && j === k) {
+                  cls = `diag`;
+                  role = `FW`;
+                }
+              } else if (phase === 1) {
+                if (i === k && j === k) {
+                  cls = `done`;
+                  role = `A(k,k)`;
+                } else if (i === k || j === k) {
+                  cls = `panel`;
+                  role = `SrGemm`;
+                }
+              } else {
+                if (i !== k && j !== k) {
+                  cls = `outer`;
+                  role = `SrGemm`;
+                } else if (i === k && j === k) {
+                  cls = `done`;
+                  role = `Done`;
+                } else {
+                  cls = `done`;
+                  role = `Panel`;
+                }
+              }
+              html += `<div class="blk-cell ${cls}"><span>A(${i},${j})</span><span style="font-size: 0.68rem;">${role}</span></div>`;
+            }
+          }
+          grid.innerHTML = html;
+        }
+
+        const explain = document.getElementById(`blk-explain-box`);
+        if (explain) {
+          if (phase === 0) {
+            explain.className = `formula-callout story`;
+            explain.innerHTML = `<strong>Step 1 — DiagUpdate (k = ${k}):</strong> Process owning block <code>A(${k},${k})</code> runs Floyd-Warshall internally (on GPU via transitive closure), then broadcasts <code>A(${k},${k})</code> along row ${k} and column ${k}.`;
+          } else if (phase === 1) {
+            explain.className = `formula-callout compare`;
+            explain.innerHTML = `<strong>Step 2 — PanelUpdate (k = ${k}):</strong> Row ${k} multiplies <code>A(${k},${k}) ⊗ A(${k},j)</code> and Column ${k} multiplies <code>A(i,${k}) ⊗ A(${k},${k})</code>, then broadcasts updated panels across the grid.`;
+          } else {
+            explain.className = `formula-callout`;
+            explain.innerHTML = `<strong>Step 3 — OuterUpdate (k = ${k}):</strong> Every process simultaneously runs Min-Plus outer product <code>A(i,j) ⊕ A(i,${k}) ⊗ A(${k},j)</code> via GPU <code>SrGemm</code> across all remaining <code>(i, j ≠ ${k})</code> blocks.`;
+          }
+        }
+      }
+
+      /* ============================================================
+         LAB 2: MEMORY & BOTTLENECK EXPLORER
+         ============================================================ */
+      function setVertPreset(n) {
+        document.getElementById("vert-slider").value = n;
+        updateScaleModel();
+      }
+
+      function setNodeCount(nodes) {
+        scaleNodes = nodes;
+        updateScaleModel();
+      }
+
+      function setLabButton(button, selected) {
+        if (!button) return;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      }
+
+      function scaleEstimate(n, nodes) {
+        // Decimal hardware capacities. This counts one evenly distributed FP32 matrix only.
+        const gpus = 6 * nodes;
+        // For a square node grid, Tcomp/Tcomm scales as n/√K (§§2.7, 3.4).
+        // Anchor the ratio to the paper's 64-node estimate (§5.2.2).
+        const crossover = 120000 * Math.sqrt(nodes / 64);
+        return {
+          bytes: 4 * n * n,
+          gpus,
+          gpuBytes: gpus * 16e9,
+          hostBytes: nodes * 512e9,
+          crossover,
+          computeShare: n / (n + crossover),
+        };
+      }
+
+      function updateScaleModel() {
+        const el = (id) => document.getElementById(id);
+        scaleVertices = Number(el("vert-slider").value);
+        const n = scaleVertices;
+        const { bytes, gpus, gpuBytes, hostBytes, crossover, computeShare } = scaleEstimate(n, scaleNodes);
+        const fitsGpu = bytes <= gpuBytes;
+        const fitsHost = bytes <= hostBytes;
+        const percent = (fraction) => (100 * fraction).toFixed(fraction < 0.001 ? 3 : 1) + "%";
+        const perGpu = bytes / gpus;
+        const singleGpuSize = perGpu < 1e8 ? (perGpu / 1e6).toFixed(2) + " MB" : (perGpu / 1e9).toFixed(2) + " GB";
+
+        el("node-btn-group")
+          .querySelectorAll("button")
+          .forEach((button) => {
+            setLabButton(button, Number.parseInt(button.textContent, 10) === scaleNodes);
+          });
+        el("vert-readout").textContent = n.toLocaleString("en-US");
+        el("mem-matrix-val").textContent = bytes >= 1e12 ? (bytes / 1e12).toFixed(2) + " TB" : (bytes / 1e9).toFixed(2) + " GB";
+        el("mem-per-gpu-val").textContent = singleGpuSize + " per GPU · " + percent(bytes / gpuBytes) + " of HBM2";
+        el("mem-gpu-bar").style.width = percent(Math.min(1, bytes / gpuBytes));
+        el("mem-cap-val").textContent = (gpuBytes / 1e12).toFixed(2) + " TB GPU / " + (hostBytes / 1e12).toFixed(2) + " TB RAM";
+        el("mem-status-delta").className = fitsGpu ? "stat-delta" : "stat-delta compare";
+        el("mem-status-delta").textContent =
+          (fitsGpu ? "Within GPU capacity" : fitsHost ? "Exceeds GPU capacity" : "Exceeds both pools") +
+          " · " +
+          percent(bytes / hostBytes) +
+          " of host RAM";
+        el("mem-host-bar").style.width = percent(Math.min(1, bytes / hostBytes));
+
+        const pflop = (2 * n ** 3) / 1e15;
+        el("comp-flops-val").textContent =
+          pflop < 1 ? (1000 * pflop).toFixed(2) + " TFLOP" : pflop >= 1000 ? (pflop / 1000).toFixed(2) + " EFLOP" : pflop.toFixed(2) + " PFLOP";
+        el("regime-delta").textContent =
+          (n === crossover ? "Balanced" : n < crossover ? "Network-bound" : "Compute-bound") +
+          " · " +
+          percent(computeShare) +
+          " modeled compute time";
+        el("regime-bar").style.width = percent(computeShare);
+
+        const box = el("scale-insight-box");
+        box.className = fitsGpu ? "formula-callout" : "formula-callout compare";
+        let memory = "The matrix alone fits in aggregate GPU memory. Workspace and communication buffers need extra space.";
+        if (!fitsHost) {
+          memory =
+            "The matrix alone exceeds both GPU memory and host RAM. Even with offload, it needs at least " +
+            Math.ceil(bytes / 512e9) +
+            " nodes before workspace.";
+        } else if (!fitsGpu) {
+          memory = "The matrix exceeds aggregate GPU memory but fits across the nodes’ host RAM. Me-ParallelFW streams tiles to the GPUs.";
+        }
+        if (scaleNodes === 64 && n >= 524288) {
+          memory +=
+            " Section 5.4 gives a limit of about 524,000 vertices for GPU-resident runs, but Figure 7 shows results through 660,562. Only offload continues beyond that point.";
+        }
+        box.innerHTML =
+          "<strong>Storage on " +
+          scaleNodes +
+          " nodes.</strong> " +
+          memory +
+          "<br><strong>Estimated crossover.</strong> Compute and network time balance near " +
+          crossover.toLocaleString("en-US") +
+          " vertices in this simplified model." +
+          (scaleNodes === 64 ? " In testing, the authors observed network limits below 208,000 vertices (§5.4)." : "");
+      }
+
+      /* ============================================================
+         LAB 3: RANK ORDERING & FIGURE 3
+         ============================================================ */
+      function setRankLayout(mode) {
+        rankLayoutMode = mode;
+        renderRankLab();
+      }
+
+      function rankVolume(nodeRows, nodeCols) {
+        // Section 3.4.1, normalized by the number of entries in the matrix.
+        return 1 / nodeRows + 1 / nodeCols;
+      }
+
+      function renderRankLab() {
+        const container = document.getElementById("rank-grid-container");
+        const callout = document.getElementById("rank-math-callout");
+        const cap = document.getElementById("rank-grid-caption");
+        if (!container || !callout || !cap) return;
+
+        const square = rankLayoutMode === "optimal";
+        setLabButton(document.getElementById("rank-opt-btn"), square);
+        setLabButton(document.getElementById("rank-skew-btn"), !square);
+        const [nodeRows, nodeCols, localRows, localCols] = square ? [2, 2, 2, 3] : [1, 4, 1, 6];
+        const rows = nodeRows * localRows;
+        const cols = nodeCols * localCols;
+        container.className = square ? "mpi-grid-6x4" : "mpi-grid-24x1";
+        cap.textContent =
+          nodeRows +
+          "×" +
+          nodeCols +
+          " nodes, " +
+          localRows +
+          "×" +
+          localCols +
+          " ranks per node, " +
+          rows +
+          "×" +
+          cols +
+          " ranks overall" +
+          (square ? " (Figure 1)" : " (shown wrapped)");
+        let html = "";
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const node = Math.floor(r / localRows) * nodeCols + Math.floor(c / localCols);
+            const rank = r * cols + c; // Figure 1 numbers MPI ranks in row-major order.
+            html += '<div class="rank-tile rank-n' + node + '"><strong>N' + node + "</strong><span>r" + rank + "</span></div>";
+          }
+        }
+        container.innerHTML = html;
+        callout.className = square ? "formula-callout story" : "formula-callout compare";
+        callout.innerHTML =
+          "<strong>Modeled traffic per node.</strong> " +
+          "<code>1/" +
+          nodeRows +
+          " + 1/" +
+          nodeCols +
+          " = " +
+          rankVolume(nodeRows, nodeCols).toFixed(2) +
+          "</code> times the matrix size. " +
+          (square
+            ? "A square grid minimizes the sum of row and column traffic."
+            : "That’s " +
+              rankVolume(1, 4) / rankVolume(2, 2) +
+              "× the 2×2 volume. On 16 nodes, a 1×16 grid moves " +
+              rankVolume(1, 16) / rankVolume(4, 4) +
+              "× the 4×4 volume.");
+      }
+
+      function setScheduleMode(mode) {
+        scheduleMode = mode;
+        renderTimelineSVG();
+      }
+
+      function toggleStraggler() {
+        hasStraggler = !hasStraggler;
+        renderTimelineSVG();
+      }
+
+      function buildTimeline(mode, slowRank) {
+        // Same work in each schedule. Only the readiness dependencies change.
+        // D and P include the priority updates on the next diagonal and panels (§3.2).
+        const blocks = [];
+        const ring = mode === "async";
+        let ready = 0;
+        let lastReceive = 0;
+        let outerDone = 0;
+        for (let k = 1; k <= 3; k++) {
+          blocks.push({ row: 0, start: ready, dur: 18, label: "D" + k, kind: "diag" });
+          blocks.push({ row: 0, start: ready + 18, dur: 22, label: "P" + k, kind: "panel" });
+
+          const broadcast = ready + 40;
+          const firstDuration = ring ? 14 : 28;
+          const kind = ring ? "ring" : "tree";
+          const lastStart = Math.max(broadcast, lastReceive);
+          blocks.push({ row: 1, start: broadcast, dur: firstDuration, label: (ring ? "R" : "Tree ") + k, kind });
+          blocks.push({ row: 2, start: lastStart, dur: 28, label: (ring ? "Ring " : "Tree ") + k, kind });
+          lastReceive = lastStart + 28;
+          if (slowRank && k === 1) {
+            blocks.push({ row: 2, start: lastReceive, dur: 42, label: "+42", kind: "stall" });
+            lastReceive += 42;
+          }
+
+          // Late ranks must still receive their panels and finish prior updates in order.
+          const outerStart = Math.max(lastReceive, outerDone);
+          blocks.push({ row: 3, start: outerStart, dur: 46, label: "Outer " + k, kind: "outer" });
+          outerDone = outerStart + 46;
+          if (mode === "baseline") ready = outerDone;
+          else if (mode === "pipelined") ready = outerStart;
+          else ready = broadcast + firstDuration;
+        }
+        return { blocks, total: outerDone };
+      }
+
+      function renderTimelineSVG() {
+        const svg = document.getElementById("timeline-svg");
+        const summary = document.getElementById("timeline-summary");
+        if (!svg || !summary) return;
+        setLabButton(document.getElementById("sched-base-btn"), scheduleMode === "baseline");
+        setLabButton(document.getElementById("sched-pipe-btn"), scheduleMode === "pipelined");
+        setLabButton(document.getElementById("sched-async-btn"), scheduleMode === "async");
+        const slow = document.getElementById("straggler-btn");
+        setLabButton(slow, hasStraggler);
+        slow.textContent = "Delay one receiver · " + (hasStraggler ? "ON" : "OFF");
+
+        const { blocks, total } = buildTimeline(scheduleMode, hasStraggler);
+        const rows = ["Diag + panels", "Next ranks", "Last rank", "Other updates"];
+        const colors = {
+          diag: ["tint-1", "data-1", "tertiary"],
+          panel: ["tint-2", "data-2", "secondary"],
+          tree: ["surface-container-high", "outline", "on-surface"],
+          ring: ["tint-3", "data-3", "positive"],
+          outer: ["primary", "primary", "on-primary"],
+          stall: ["tint-error", "error", "error"],
+        };
+        // Keep a common time axis that accommodates the longest selectable schedule.
+        const left = 115;
+        const scale = (860 - left) / buildTimeline("baseline", true).total;
+        const x = (time) => (left + time * scale).toFixed(2);
+        let html = "";
+        rows.forEach((name, row) => {
+          const y = 43 + row * 46;
+          html += `<text x="105" y="${
+            y + 4
+          }" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${name}</text>
+            <line x1="115" y1="${y}" x2="860" y2="${y}" class="gridline" />`;
+        });
+
+        for (const { row, start, dur, label, kind } of blocks) {
+          const y = 24 + row * 46;
+          const [fill, stroke, text] = colors[kind];
+          html += `<g><title>${rows[row]} · ${label}, ${start}–${start + dur} units</title>
+            <rect x="${x(start)}" y="${y}" width="${(dur * scale).toFixed(
+              2
+            )}" height="38" fill="var(--${fill})" stroke="var(--${stroke})" stroke-width="1.5" rx="2" />
+            <text x="${x(start + dur / 2)}" y="${
+              y + 23
+            }" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--${text})">${label}</text></g>`;
+        }
+        svg.innerHTML =
+          html +
+          `<line x1="${x(total)}" y1="18" x2="${x(total)}" y2="204" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="3 3" />
+          <text x="${x(total)}" y="14" text-anchor="end" class="label-story">${total} simulated units</text>
+          <text x="115" y="228" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">D = diagonal · P = panels · R = early ring delivery · Numbers identify iterations</text>`;
+
+        const descriptions = {
+          baseline: "Each iteration waits for all panel deliveries and all updates before starting the next diagonal.",
+          pipelined: "The next diagonal and panels overlap the remaining updates. The next step waits for both the tree broadcast and prior updates.",
+          async: "The ring delivers panels to the next active ranks first. They can start the next diagonal while other ranks still wait.",
+        };
+        const extra = total - buildTimeline(scheduleMode, false).total;
+        const delay = hasStraggler ? ` A 42-unit delay at the last receiver adds ${extra} units to the total.` : "";
+        const label = { baseline: "Baseline", pipelined: "Pipelined", async: "Async ring" }[scheduleMode];
+        svg.setAttribute("aria-label", `${label}, ${total} simulated units. ${descriptions[scheduleMode]}${delay}`);
+        summary.className = "formula-callout " + (scheduleMode === "baseline" ? "compare" : "story");
+        summary.innerHTML = `<strong>${label} · ${total} simulated units.</strong> ${descriptions[scheduleMode]}${delay}`;
+      }
+
+      /* ============================================================
+         LAB 5: OFFLOAD STREAMS & FIGURE 5
+         ============================================================ */
+      function setStreamCount(s) {
+        streamCount = s;
+        renderOffloadLab();
+      }
+
+      function setOffloadBlock(b) {
+        offloadBlockSize = Number(b);
+        renderOffloadLab();
+      }
+
+      function buildOffloadSchedule(streams, blockSize) {
+        // Illustrative units. Scale t₀ with b so t₀ = t₁ at the paper's estimate b = 624.
+        const durations = [Math.round((24 * blockSize) / 624), 24, 18];
+        const latency = durations.reduce((sum, time) => sum + time, 0);
+        // Section 4.5 gives steady-state costs, not the latency of a finite batch.
+        let period = latency;
+        if (streams === 2) period = Math.min(...durations.map((time) => Math.max(time, latency - time)));
+        if (streams >= 3) period = Math.max(...durations);
+
+        const available = Array(streams).fill(0);
+        const blocks = [];
+        for (let i = 0; i < 3; i++) {
+          const slot = i % streams;
+          let start = Math.max(i * period, available[slot]);
+          durations.forEach((dur, row) => {
+            blocks.push({ row, start, dur, slot, tile: "ABC"[i] });
+            start += dur;
+          });
+          // A stream's buffer is free only after the host update (§4.4).
+          available[slot] = start;
+        }
+        return { blocks, durations, latency, period, total: Math.max(...available) };
+      }
+
+      function renderOffloadLab() {
+        [1, 2, 3].forEach((n) => setLabButton(document.getElementById("stream-" + n + "-btn"), streamCount === n));
+        const { blocks, durations, latency, period, total } = buildOffloadSchedule(streamCount, offloadBlockSize);
+        const slots = blocks
+          .filter((b) => b.row === 0)
+          .map((b) => b.tile + " → X" + b.slot)
+          .join(" · ");
+        const pipeSvg = document.getElementById("offload-pipe-svg");
+        if (pipeSvg) {
+          const lanes = ["GPU (t₀)", "NVLink (t₁)", "CPU (t₂)"];
+          const colors = ["tertiary", "secondary", "positive"];
+          const left = 95;
+          // Compare all stream counts on the same axis at the selected block size.
+          const scale = (445 - left) / (3 * latency);
+          const x = (time) => (left + time * scale).toFixed(2);
+          let html = "";
+          lanes.forEach((name, row) => {
+            const y = 43 + row * 54;
+            html += `<text x="87" y="${
+              y + 4
+            }" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${name}</text>
+              <line x1="95" y1="${y}" x2="445" y2="${y}" class="gridline" />`;
+          });
+          for (const { row, start, dur, slot, tile } of blocks) {
+            const y = 26 + row * 54;
+            html += `<g><title>Tile ${tile}, buffer X${slot}, ${lanes[row]} · ${start}–${start + dur} units</title>
+              <rect x="${x(start)}" y="${y}" width="${(dur * scale).toFixed(2)}" height="34" fill="var(--tint-${row + 1})" stroke="var(--data-${
+                row + 1
+              })" stroke-width="1.5" rx="2" />
+              <text x="${x(start + dur / 2)}" y="${y + 21}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--${
+                colors[row]
+              })">${tile}</text></g>`;
+          }
+          pipeSvg.innerHTML =
+            html +
+            `<line x1="${x(total)}" y1="20" x2="${x(total)}" y2="178" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <text x="${x(total)}" y="194" text-anchor="end" class="label-story">3 tiles · ${total} simulated units</text>
+            <text x="95" y="214" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Tile to buffer · ${slots}</text>`;
+          pipeSvg.setAttribute("aria-label", `Three tiles finish in ${total} simulated units. Buffer assignments: ${slots}.`);
+        }
+
+        const eqBox = document.getElementById("offload-eq-box");
+        if (eqBox) {
+          const [gpu, transfer, cpu] = durations;
+          const masked = period === gpu;
+          const formula = ["", "t₀ + t₁ + t₂", "min max(tᵢ, tⱼ + tₖ)", "max(t₀, t₁, t₂)"][streamCount];
+          let explanation = "One stream processes the three stages in sequence.";
+          if (masked) explanation = "GPU work hides transfer and CPU time in steady state.";
+          else if (period === transfer) explanation = "NVLink limits throughput at this block size.";
+          else if (streamCount === 2) explanation = "Two streams overlap part of the work. A third stream can shorten the interval.";
+          eqBox.className = masked ? "formula-callout story" : "formula-callout compare";
+          eqBox.innerHTML = `<strong>Steady state.</strong> <code>${formula} = ${period}</code> simulated units per tile.
+            ${explanation} The first tile takes ${latency} units (GPU ${gpu}, transfer ${transfer}, CPU ${cpu}).
+            These illustrative times use the paper’s estimate of <code>b = 624</code> for equal GPU and transfer time.`;
+        }
+
+        renderFigure5SVG();
+      }
+
+      // Sao et al., HPDC 2021, pp. 8–10 of paper.pdf. Values were digitized from
+      // the PDF paths, markers and bars using each panel's own axis ticks. Figure 6
+      // is transcribed in HTML. The ideal guide doubles from the last step / 16.
+      const paperCharts = {
+        fig3: {
+          x: [1, 2, 4, 8, 16, 32, 64],
+          points: [
+            [1, 4, 3, 1, 1, 31.1],
+            [1, 2, 6, 1, 1, 21.24],
+            [1, 12, 1, 1, 1, 19.65],
+            [2, 4, 6, 1, 2, 22.89],
+            [2, 8, 3, 2, 1, 20.39],
+            [2, 6, 4, 2, 1, 18.46],
+            [2, 12, 2, 2, 1, 14.52],
+            [4, 4, 12, 2, 2, 24.98],
+            [4, 8, 6, 2, 2, 19.93],
+            [4, 12, 4, 4, 1, 17.41],
+            [4, 24, 2, 4, 1, 15.4],
+            [4, 12, 4, 2, 2, 14.12],
+            [4, 4, 12, 4, 1, 9.44],
+            [8, 16, 6, 4, 2, 20.82],
+            [8, 12, 8, 2, 4, 18.74],
+            [8, 12, 8, 1, 8, 16.69],
+            [8, 3, 32, 1, 8, 14.28],
+            [8, 2, 48, 1, 8, 10.01],
+            [16, 16, 12, 4, 4, 20.76],
+            [16, 24, 8, 4, 4, 18.97],
+            [16, 8, 24, 2, 8, 16.73],
+            [16, 6, 32, 1, 16, 15.31],
+            [16, 4, 48, 2, 8, 11.88],
+            [16, 4, 48, 4, 4, 8.03],
+            [16, 2, 96, 1, 16, 6.61],
+            [32, 16, 24, 4, 8, 22.99],
+            [32, 12, 32, 4, 8, 19.52],
+            [32, 12, 32, 2, 16, 16.97],
+            [32, 8, 48, 2, 16, 14.94],
+            [32, 6, 64, 2, 16, 12.08],
+            [32, 48, 8, 4, 8, 8.65],
+            [32, 2, 192, 2, 16, 4.56],
+            [64, 24, 32, 8, 8, 21.52],
+            [64, 16, 48, 8, 8, 17.89],
+            [64, 12, 64, 4, 16, 15.07],
+            [64, 8, 96, 8, 8, 10.73],
+            [64, 12, 64, 2, 32, 7.78],
+            [64, 4, 192, 4, 16, 5.89],
+          ],
+        },
+        fig4: {
+          x: [26008, 32768, 41285, 52016, 65536, 82570, 104032, 131072, 165140, 208064, 262144, 330281, 416128, 524288],
+          baseline: [0.39, 0.51, 0.61, 0.76, 0.95, 1.09, 1.32, 1.55, 1.69, 1.89, 2.04, 2.16, 2.15, 1.71],
+          pipelined: [1.43, 2.53, 2.62, 2.98, 3.13, 2.99, 3.29, 3.5, 3.82, 3.99, 4.1, 4.18, 4.24, 4.13],
+          reordering: [1.83, 2.59, 4.1, 5.56, 5.93, 5.16, 4.88, 5.59, 5.87, 6.25, 6.12, 5.71, 5.1, 4.13],
+          async: [2.15, 3.95, 5.75, 6.66, 7.34, 6.72, 6.93, 7.6, 7.6, 7.75, 7.27, 6.14, 5.13, 4.13],
+        },
+        fig5: {
+          x: [128, 256, 512, 768, 1024, 2048],
+          peak: [7800, 7800, 7800, 7800, 7800, 7800],
+          baseline: [5440, 5698, 6047, 5785, 6031, 5953],
+          off512: [814, 1635, 3217, 4428, 5820, 6175],
+          off1K: [1034, 1966, 3875, 5637, 5909, 6346],
+          off2K: [1093, 2156, 4239, 5998, 6100, 6378],
+          off4K: [984, 2257, 4436, 5869, 6138, 6319],
+        },
+        fig7: {
+          x: [
+            16384, 20643, 26008, 32768, 41285, 52016, 65536, 82570, 104032, 131072, 165140, 208064, 262144, 330281, 416128, 524288, 660562, 832255,
+            1048576, 1321124, 1664511,
+          ],
+          baseline: [
+            0.0173, 0.0364, 0.05069, 0.07705, 0.12427, 0.15607, 0.22277, 0.26843, 0.35673, 0.446, 0.53687, 0.64586, 0.81615, 0.94786, 1.09079,
+            1.22168, 1.31207,
+          ],
+          pipelined: [
+            0.04486, 0.06214, 0.08244, 0.12881, 0.15735, 0.21304, 0.30504, 0.37412, 0.50768, 0.66178, 0.83397, 1.08734, 1.40819, 1.76204, 2.16781,
+            2.21676, 2.21676,
+          ],
+          async: [
+            0.01592, 0.02737, 0.05726, 0.13263, 0.24315, 0.35461, 0.49254, 0.56811, 0.73797, 1.02018, 1.28591, 1.65191, 1.95226, 2.07612, 2.18504,
+            2.21676, 2.21676,
+          ],
+          offload: [
+            0.01733, 0.02641, 0.03643, 0.05978, 0.06938, 0.10293, 0.16467, 0.19415, 0.24191, 0.35942, 0.40707, 0.51294, 0.67017, 0.72036, 0.89117,
+            1.00538, 1.11081, 1.28624, 1.34594, 1.41286, 1.67136,
+          ],
+        },
+        fig8: {
+          x: [16, 32, 64, 128, 256],
+          offload: [0.25, 0.4, 0.66, 0.73, 0.96],
+          baseline: [0.32, 0.47, 0.66, 0.85, 1.03],
+          pipelined: [0.55, 0.96, 1.6, 2.12, 2.98],
+          reordering: [0.55, 1.11, 1.78, 2.64, 3.17],
+          async: [0.51, 1.0, 1.97, 3.39, 4.74],
+          ideal: [0.623, 1.246, 2.492, 4.984, 9.968],
+        },
+        fig9: {
+          x: [16, 32, 64, 128, 256],
+          offload: [203, 230, 235, 271, 266],
+          baseline: [160, 179, 201, 211, 238],
+          pipelined: [92, 100, 93, 100, 101],
+          reordering: [93, 93, 98, 94, 104],
+          async: [100, 100, 101, 100, 105],
+        },
+      };
+      const seriesStyles = {
+        baseline: ["Baseline", "#525766", "●"],
+        pipelined: ["Pipelined", "#2266aa", "■"],
+        reordering: ["+Reordering", "#137b5d", "◆"],
+        async: ["+Async", "#c1410e", "▲"],
+        offload: ["Offload", "#8652ac", "✚"],
+        off512: ["512", "#2266aa", "■"],
+        off1K: ["1K", "#137b5d", "◆"],
+        off2K: ["2K", "#c1410e", "▲"],
+        off4K: ["4K", "#8652ac", "✚"],
+        peak: ["Peak", "#333", "┄"],
+        ideal: ["Ideal scaling", "#246f7e", "┄"],
+        balanced: ["Most balanced node grid", "#b43c0b", "●"],
+        other: ["Other node grids", "#2266aa", "◆"],
+      };
+      const chartOptions = {
+        3: { id: "fig3", metric: "GB/s per node", xTitle: "Summit nodes", ticks: [0, 5, 10, 15, 20, 25, 30, 35] },
+        4: { id: "fig4", metric: "GB/s per node", xTitle: "Vertices (log scale)", ticks: [0, 2, 4, 6, 8, 10], labels: [0, 3, 6, 9, 13] },
+        5: { id: "fig5", metric: "GFLOP/s", xTitle: "Block size (log scale)", ticks: [0, 2000, 4000, 6000, 8000] },
+        7: {
+          id: "fig7",
+          metric: "PFLOP/s · log scale",
+          xTitle: "Vertices (log scale)",
+          ticks: [1 / 64, 1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4],
+          labels: [0, 5, 10, 15, 20],
+        },
+        8: { id: "scaling", metric: "PFLOP/s", xTitle: "Summit nodes", ticks: [0, 2, 4, 6, 8, 10] },
+        9: { id: "scaling", metric: "Runtime (s)", xTitle: "Summit nodes", ticks: [0, 50, 100, 150, 200, 250, 300] },
+      };
+
+      function printValue(fig, value) {
+        if (value == null) return "—";
+        if (fig === 5) return (10 * Math.round(value / 10)).toLocaleString("en-US");
+        if (fig === 9) return String(value);
+        if (fig === 7) return String(Number(value.toPrecision(3)));
+        return value.toFixed(fig === 3 ? 1 : 2);
+      }
+
+      function renderBenchmark(fig) {
+        const data = paperCharts["fig" + fig];
+        const { id, metric, xTitle, ticks, labels } = chartOptions[fig];
+        const svg = document.getElementById(id + "-svg");
+        const bars = fig === 8 || fig === 9;
+        const width = bars ? Math.max(360, Math.min(900, svg.clientWidth)) : 460;
+        const height = bars ? 310 : 275;
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        const left = 58,
+          right = width - 34,
+          top = 29,
+          bottom = height - 54;
+        const x = (n) =>
+          left +
+          (right - left) * (bars ? (data.x.indexOf(n) + 0.5) / data.x.length : Math.log2(n / data.x[0]) / Math.log2(data.x.at(-1) / data.x[0]));
+        const scale = (v) => (fig === 7 ? Math.log2(v) : v);
+        const y = (v) => bottom - ((bottom - top) * (scale(v) - scale(ticks[0]))) / (scale(ticks.at(-1)) - scale(ticks[0]));
+        const text = (cx, cy, label, align = "middle") => `<text x="${cx}" y="${cy}" text-anchor="${align}" class="tick-label">${label}</text>`;
+        const line = (x1, y1, x2, y2, cls = "gridline") => `<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" class="${cls}"/>`;
+        let out = text(left, 15, metric, "start") + text((left + right) / 2, height - 6, xTitle);
+        ticks.forEach((v) => {
+          out += line(left, y(v), right, y(v)) + text(left - 9, y(v) + 4, v > 0 && v < 1 ? "1/" + 1 / v : v.toLocaleString("en-US"));
+        });
+        out += line(left, bottom, right, bottom, "baseline");
+        data.x.forEach((n, i) => {
+          if (labels && !labels.includes(i)) return;
+          let tick = String(n);
+          if (labels) tick = n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : Math.round(n / 1000) + "k";
+          out += text(x(n), bottom + 19, tick);
+        });
+        if (fig === 4 || fig === 5) {
+          const marker = fig === 4 ? 120000 : offloadBlockSize;
+          out += line(x(marker), top, x(marker), bottom, "threshold-line");
+          out += text(right, 15, fig === 4 ? "Estimate · 120k" : "Selected · " + marker, "end");
+        }
+        const series = fig === 3 ? ["balanced", "other"] : Object.keys(data).filter((k) => k !== "x");
+        if (fig === 7) series.push("peak");
+        const marker = (cx, cy, key, tip) => {
+          const [, color, symbol] = seriesStyles[key];
+          return `<g transform="translate(${cx} ${cy})"><title>${tip}</title><text fill="${color}" font-size="11" font-family="sans-serif" text-anchor="middle" y="3.6">${symbol}</text></g>`;
+        };
+        let headers, rows;
+        if (fig === 3) {
+          headers = ["Nodes", "Rank grid", "Node grid", "GB/s"];
+          rows = data.points.map(([n, pr, pc, kr, kc, v]) => {
+            const key = Math.max(kr, kc) <= 2 * Math.min(kr, kc) ? "balanced" : "other";
+            const row = [n, pr + " × " + pc, kr + " × " + kc, printValue(fig, v)];
+            out += marker(x(n), y(v), key, `${n} nodes · ${row[1]} ranks · ${row[2]} nodes · ${row[3]} GB/s`);
+            return row;
+          });
+        } else {
+          const values = (key) => (fig === 7 && key === "peak" ? data.x.map(() => 3) : data[key]);
+          headers = [xTitle.split(" (")[0], ...series.map((k) => seriesStyles[k][0])];
+          rows = data.x.map((n, i) => [n.toLocaleString("en-US"), ...series.map((k) => printValue(fig, values(k)[i]))]);
+          const step = (right - left) / data.x.length;
+          const barWidth = step * 0.14;
+          series.forEach((key, j) => {
+            const [name, color] = seriesStyles[key],
+              arr = values(key);
+            if (key === "ideal") {
+              const path = arr.map((v, i) => `${i ? "V" : "M" + left + " "}${y(v)} H${left + (i + 1) * step}`).join(" ");
+              out += `<path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5 3"/>`;
+              return;
+            }
+            if (!bars) {
+              const points = arr.map((v, i) => x(data.x[i]) + "," + y(v)).join(" ");
+              out += `<polyline fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="${
+                key === "peak" ? "6 4" : "none"
+              }" points="${points}"/>`;
+            }
+            if (key === "peak") return;
+            arr.forEach((v, i) => {
+              const cx = x(data.x[i]),
+                cy = y(v);
+              const tip = `${data.x[i].toLocaleString("en-US")} · ${name} ≈ ${printValue(fig, v)} ${metric}`;
+              out += bars
+                ? `<rect x="${cx + (j - 2.5) * barWidth}" y="${cy}" width="${barWidth - 1}" height="${
+                    bottom - cy
+                  }" fill="${color}"><title>${tip}</title></rect>`
+                : marker(cx, cy, key, tip);
+            });
+          });
+        }
+        svg.innerHTML = out;
+        document.getElementById(id + "-key").innerHTML = series
+          .map((k) => {
+            const [label, color, symbol] = seriesStyles[k];
+            return `<span><b aria-hidden="true" style="color:${color}">${bars && k !== "ideal" ? "■" : symbol}</b> ${label}</span>`;
+          })
+          .join("");
+        const details = document.getElementById(id + "-values");
+        details.querySelector("summary").textContent = "View approximate values · Figure " + fig;
+        details.querySelector(".matrix-wrap").innerHTML = `<table class="data-table">
+    <caption>Figure ${fig} · ${metric}${fig === 7 ? " · A dash means no point was plotted." : ""}</caption>
+    <thead><tr>${headers.map((t) => "<th scope='col'>" + t + "</th>").join("")}</tr></thead>
+    <tbody>${rows
+      .map((row) => "<tr>" + row.map((v, col) => (col ? "<td>" + v + "</td>" : "<th scope='row'>" + v + "</th>")).join("") + "</tr>")
+      .join("")}</tbody></table>`;
+      }
+
+      function renderFigure3SVG() {
+        renderBenchmark(3);
+      }
+      function renderFigure4SVG() {
+        renderBenchmark(4);
+      }
+      function renderFigure5SVG() {
+        renderBenchmark(5);
+      }
+      function renderFigure7SVG() {
+        renderBenchmark(7);
+      }
+      function setScalingView(mode) {
+        scalingView = mode;
+        renderScalingSVG();
+      }
+      function renderScalingSVG() {
+        const strong = scalingView === "strong";
+        setLabButton(document.getElementById("btn-strong-scale"), strong);
+        setLabButton(document.getElementById("btn-weak-scale"), !strong);
+        const title = strong ? "Figure 8 · Strong scaling" : "Figure 9 · Weak scaling";
+        const subtitle = strong
+          ? "Fixed graph of 300,000 vertices. Higher throughput is better."
+          : "Fixed work per node, starting at 300,000 vertices on 16 nodes. Shorter time is better.";
+        document.getElementById("scaling-title").textContent = title;
+        document.getElementById("scaling-sub").textContent = subtitle;
+        document.getElementById("scaling-svg").setAttribute("aria-label", title + ". " + subtitle);
+        const link = document.getElementById("scaling-link");
+        link.textContent = strong ? "Figure 8 (PDF)" : "Figure 9 (PDF)";
+        link.setAttribute("href", strong ? "paper.pdf#page=9" : "paper.pdf#page=10");
+        document.getElementById("scaling-note").textContent = strong
+          ? "The ideal guide doubles with each doubling of nodes, following the reference steps in Figure 8. It reaches about 9.97 PFLOP/s at 256 nodes."
+          : "The graph grows with the cube root of the node count, keeping the number of operations per node approximately constant (§5.5.2).";
+        renderBenchmark(strong ? 8 : 9);
+      }
+      if (typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(() => renderBenchmark(scalingView === "strong" ? 8 : 9));
+        observer.observe(document.getElementById("scaling-svg").parentElement);
+      }
+
+      /* ============================================================
+         BOOTSTRAPPING
+         ============================================================ */
+      document.addEventListener(`DOMContentLoaded`, () => {
+        if (typeof renderMathInElement === `function`) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: `$$`, right: `$$`, display: true },
+              { left: `$`, right: `$`, display: false },
+            ],
+            throwOnError: false,
+          });
+        }
+        setMinPlusMode("cell");
+        renderMinPlusLab();
+        renderBlockedGrid();
+        updateScaleModel();
+        renderRankLab();
+        renderTimelineSVG();
+        renderOffloadLab();
+        renderFigure3SVG();
+        renderFigure4SVG();
+        renderFigure7SVG();
+        renderScalingSVG();
+      });
+    </script>
+  </body>
+</html>
