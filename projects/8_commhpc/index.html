@@ -452,7 +452,9 @@
 
 <h2 id="exascale-mpi-optimization">Exascale MPI Optimization</h2>
 
-<p>Work on optimizing 2D grid-based MPI communication patterns at exascale (EuroMPI 2023), addressing bottlenecks in data exchange patterns common to both linear algebra and graph algorithms.</p>
+<p>I led the effort to scale the distributed all-pairs shortest paths (APSP) solver on Summit and Frontier for two ACM Gordon Bell Prize finalist projects. Ramakrishnan Kannan led the biomedical knowledge graph applications. The <a href="https://piyushsao.org/publications/parallelfw/#gordon-bell-heading">end-to-end APSP benchmarks</a> reached <strong>136 PFLOP/s on Summit</strong> (SC20) and <strong>1.004 EFLOP/s on Frontier</strong> (SC22).</p>
+
+<p>The distributed Floyd–Warshall method described in our ParallelFW paper arranges MPI processes in a two-dimensional grid. Each process can start broadcasting the next panels while GPUs finish computing the current update. Our EuroMPI 2023 paper examines how these communication techniques improve performance for both APSP and the mixed-precision dense solver <code class="language-plaintext highlighter-rouge">HPL-MxP</code>.</p>
 
 <h2 id="community-standards">Community Standards</h2>
 
@@ -462,6 +464,7 @@
 
 <ul>
   <li>P. Sao, R. Kannan, X.S. Li, R. Vuduc. <em>A communication-avoiding 3D sparse triangular solver.</em> ICS 2019 <a class="citation" href="#sao2019ics">(Sao et al., 2019)</a>.</li>
+  <li>P. Sao, H. Lu, R. Kannan, V. Thakkar, R. Vuduc, T. Potok. <em>Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters.</em> HPDC 2021 (<a href="https://piyushsao.org/publications/parallelfw/">Interactive page</a>) <a class="citation" href="#sao2020scalable">(Sao et al., 2021)</a>.</li>
   <li>Y. Liu, N. Ding, P. Sao, S. Williams, X.S. Li. <em>Unified Communication Optimization Strategies for Sparse Triangular Solver on CPU and GPU Clusters.</em> SC 2023 <a class="citation" href="#liu2023unified">(Liu et al., 2023)</a>.</li>
   <li>H. Lu, P. Sao, M. Matheson, R. Kannan, F. Wang, T. Potok. <em>Optimizing Communication in 2D Grid-Based MPI Applications at Exascale.</em> EuroMPI 2023 <a class="citation" href="#lu2023optimizing">(Lu et al., 2023)</a>.</li>
   <li>V. Thakkar, R. Kannan, P. Sao, et al. <em>Dense semiring linear algebra on modern CUDA hardware.</em> SIAM CSE 2021 <a class="citation" href="#thakkar2021dense">(Thakkar et al., 2021)</a>.</li>
@@ -804,7 +807,119 @@
 </li>
 </ol>
 <h2 class="bibliography">2021</h2>
-<ol class="bibliography"><li>
+<ol class="bibliography">
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  <div id="sao2020scalable" class="col-12">
+    <!-- Title -->
+    <div class="title">Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Piyush
+            Sao</em>, Hao
+            Lu, Ramakrishnan
+            Kannan, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = $(this);
+              element.attr('title', '');
+              var more_authors_text = element.text() == '3 more authors' ? 'Vijay Thakkar, Richard Vuduc, Thomas Potok' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.html(more_authors_text.substring(0, cursorPosition + 1));
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In Proceedings of the 30th International Symposium on High-Performance Parallel and Distributed Computing</em>,  2021
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1145/3431379.3460651" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters" rel="external nofollow noopener" target="_blank">DOI</a>
+      
+      
+      
+      
+        
+        
+        
+        
+        <a href="/publications/parallelfw/" class="btn btn-sm z-depth-0" role="button" aria-label="Interactive page: Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters">Interactive page</a>
+      
+      
+        
+        
+        
+        <a href="/assets/pdf/publications/sao2020hpdc-apsp.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="Paper: Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters">Paper</a>
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
 <div class="row">
   
   
@@ -905,7 +1020,8 @@
     
   </div>
 </div>
-</li></ol>
+</li>
+</ol>
 <h2 class="bibliography">2019</h2>
 <ol class="bibliography"><li>
 <div class="row">

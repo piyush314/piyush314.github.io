@@ -391,7 +391,9 @@
 
 <p>Biomedical literature doubles every few years. Hidden within millions of papers are connections that no single researcher could find: drug A treats disease X through pathway Y, but these facts span decades of publications across disciplines. <strong>Knowledge graph analytics makes these connections computable.</strong></p>
 
-<p>This research develops scalable graph algorithms—particularly all-pairs shortest paths (APSP)—that power relationship discovery across massive scholarly corpora.</p>
+<p>I led the development of the distributed all-pairs shortest paths (APSP) solver and the effort to scale it on Summit and Frontier. Ramakrishnan Kannan led the biomedical knowledge graph applications. Both projects were <strong>ACM Gordon Bell Prize finalists</strong>.</p>
+
+<p>The two teams used the distributed Floyd–Warshall method described in our <a href="https://piyushsao.org/publications/parallelfw/">ParallelFW paper</a>. We measured performance by timing the APSP computation end to end, including communication between nodes. We excluded initialization and input/output.</p>
 
 <h2 id="algorithm-evolution">Algorithm Evolution</h2>
 
@@ -402,9 +404,13 @@
         direction LR
         S1[SuperFW - PPoPP 2020]
         S2[DSNAPSHOT - SC 2020]
+        S2B[ParallelFW - HPDC 2021]
         S3[COAST - SC 2022]
+        S4[2D-Grid MPI - EuroMPI 2023]
         S1 --&gt;|scale out| S2
-        S2 --&gt;|exascale| S3
+        S2 --&gt; S2B
+        S2B --&gt;|exascale| S3
+        S3 --&gt; S4
     end
 
     subgraph Techniques[Sparse Solver Techniques]
@@ -433,13 +439,19 @@
 
 <p>Applies sparse Cholesky-style techniques to APSP. Vertices with similar adjacency structure are grouped into supernodes, enabling blocked operations that improve cache locality. Achieves <strong>50× speedup</strong> over baselines for several graph classes.</p>
 
-<h3 id="dsnapshot-136-petaflops-sc-2020">DSNAPSHOT: 136 Petaflop/s (SC 2020)</h3>
+<h3 id="dsnapshot-on-summit-sc20">DSNAPSHOT on Summit (SC20)</h3>
 
-<p>GPU-accelerated, distributed-memory Floyd-Warshall on Summit. Operating in the tropical semiring (min-plus algebra), achieved <strong>136 petaflop/s</strong> at 90% parallel efficiency on 4,096 nodes (24,576 GPUs).</p>
+<p>DSNAPSHOT used GPUs to compute shortest paths on a graph with 4.43 million vertices. The run took <strong>21.3 minutes on 4,096 Summit nodes</strong> (24,576 GPUs), sustaining <strong>136 PFLOP/s</strong> at 90% parallel efficiency. The team also used the solver to study connections in the biomedical literature.</p>
 
-<h3 id="coast-first-exaflop-graph-algorithm-sc-2022">COAST: First Exaflop Graph Algorithm (SC 2022)</h3>
+<h3 id="parallelfw-on-gpu-clusters-hpdc-2021">ParallelFW on GPU clusters (HPDC 2021)</h3>
 
-<p>Extended to Frontier’s AMD GPUs, achieving <strong>1.004 exaflop/s</strong>—the first graph AI algorithm to surpass one exaflop. <strong>Gordon Bell Prize Finalist.</strong></p>
+<p>Our <a href="https://piyushsao.org/publications/parallelfw/">interactive companion</a> shows how <code class="language-plaintext highlighter-rouge">Co-ParallelFW</code> overlaps communication with computation. On 256 Summit nodes, it reached <strong>8.1 PFLOP/s</strong> at 80% parallel efficiency. The memory-efficient version, <code class="language-plaintext highlighter-rouge">Me-ParallelFW</code>, streams tiles from host memory to the GPUs. It handled graphs 2.5 times as large as the baseline could process.</p>
+
+<h3 id="coast-on-frontier-sc22">COAST on Frontier (SC22)</h3>
+
+<p>We adapted the distributed solver to Frontier’s AMD GPUs. COAST computed shortest paths on a graph with 7.06 million vertices in <strong>11.7 minutes on 9,200 Frontier nodes</strong>, sustaining <strong>1.004 EFLOP/s</strong>. The team used the SPOKE biomedical knowledge graph to validate connections found in the literature.</p>
+
+<p>Our EuroMPI 2023 paper describes how we organized MPI processes in a two-dimensional grid and overlapped broadcasts with computation to keep GPUs busy.</p>
 
 <h2 id="biomedical-applications">Biomedical Applications</h2>
 
@@ -460,9 +472,11 @@
 <h2 id="key-publications">Key Publications</h2>
 
 <ul>
-  <li>P. Sao, R. Kannan, P. Gera, R. Vuduc. <em>A Supernodal All-Pairs Shortest Path Algorithm.</em> PPoPP 2020. <a class="citation" href="#sao2020supernodal">(Sao et al., 2020)</a>.</li>
+  <li>P. Sao, R. Kannan, P. Gera, R. Vuduc. <em>A Supernodal All-Pairs Shortest Path Algorithm.</em> PPoPP 2020 <a class="citation" href="#sao2020supernodal">(Sao et al., 2020)</a>.</li>
   <li>R. Kannan, P. Sao, H. Lu, et al. <em>Scalable Knowledge Graph Analytics at 136 Petaflop/s.</em> SC 2020. <strong>Gordon Bell Finalist</strong> <a class="citation" href="#kannan2020scalable">(Kannan et al., 2020)</a>.</li>
+  <li>P. Sao, H. Lu, R. Kannan, V. Thakkar, R. Vuduc, T. Potok. <em>Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters.</em> HPDC 2021 (<a href="https://piyushsao.org/publications/parallelfw/">Interactive page</a>) <a class="citation" href="#sao2020scalable">(Sao et al., 2021)</a>.</li>
   <li>R. Kannan, P. Sao, H. Lu, et al. <em>Exaflops Biomedical Knowledge Graph Analytics.</em> SC 2022. <strong>Gordon Bell Finalist</strong> <a class="citation" href="#kannan2022exaflops">(Kannan et al., 2022)</a>.</li>
+  <li>H. Lu, P. Sao, M. Matheson, R. Kannan, F. Wang, T. Potok. <em>Optimizing Communication in 2D Grid-Based MPI Applications at Exascale.</em> EuroMPI 2023 <a class="citation" href="#lu2023optimizing">(Lu et al., 2023)</a>.</li>
 </ul>
 
   </article>
@@ -470,7 +484,111 @@
   
     <h2>References</h2>
     <div class="publications">
-      <h2 class="bibliography">2022</h2>
+      <h2 class="bibliography">2023</h2>
+<ol class="bibliography"><li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  <div id="lu2023optimizing" class="col-12">
+    <!-- Title -->
+    <div class="title">Optimizing Communication in 2D Grid-Based MPI Applications at Exascale</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hao
+            Lu, <em>Piyush
+            Sao</em>, Michael
+            Matheson, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = $(this);
+              element.attr('title', '');
+              var more_authors_text = element.text() == '3 more authors' ? 'Ramakrishnan Kannan, Feiyi Wang, Thomas Potok' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.html(more_authors_text.substring(0, cursorPosition + 1));
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In Proceedings of the 30th European MPI Users’ Group Meeting</em>,  2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        <a href="/assets/pdf/publications/lu2023eurompi-comm.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Optimizing Communication in 2D Grid-Based MPI Applications at Exascale">PDF</a>
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2022</h2>
 <ol class="bibliography"><li>
 <div class="row">
   
@@ -540,6 +658,118 @@
         
         
         <a href="https://www.osti.gov/servlets/purl/1997807" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Exaflops biomedical knowledge graph analytics" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2021</h2>
+<ol class="bibliography"><li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  <div id="sao2020scalable" class="col-12">
+    <!-- Title -->
+    <div class="title">Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Piyush
+            Sao</em>, Hao
+            Lu, Ramakrishnan
+            Kannan, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = $(this);
+              element.attr('title', '');
+              var more_authors_text = element.text() == '3 more authors' ? 'Vijay Thakkar, Richard Vuduc, Thomas Potok' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.html(more_authors_text.substring(0, cursorPosition + 1));
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In Proceedings of the 30th International Symposium on High-Performance Parallel and Distributed Computing</em>,  2021
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1145/3431379.3460651" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters" rel="external nofollow noopener" target="_blank">DOI</a>
+      
+      
+      
+      
+        
+        
+        
+        
+        <a href="/publications/parallelfw/" class="btn btn-sm z-depth-0" role="button" aria-label="Interactive page: Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters">Interactive page</a>
+      
+      
+        
+        
+        
+        <a href="/assets/pdf/publications/sao2020hpdc-apsp.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="Paper: Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters">Paper</a>
       
       
       
