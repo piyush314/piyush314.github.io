@@ -86,7 +86,7 @@ jobs:
         with:
           fail: true
           args: >-
-            --verbose --no-progress --max-concurrency 6 --max-retries 3 --max-redirects 10
+            --verbose --no-progress --max-concurrency 6 --max-retries 3 --max-redirects 10 --timeout 45
             --exclude '^https://fonts[.](googleapis|gstatic)[.]com/$'
             --exclude-path vendor --exclude-path node_modules
             --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md
