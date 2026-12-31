@@ -8,14 +8,20 @@ nav: true
 nav_order: 2
 ---
 
-<!-- _pages/publications.md -->
-
-<!-- Bibsearch Feature -->
+{% capture bibliography_markup %}{% bibliography %}{% endcapture %}
+{% assign archive = bibliography_markup | publication_archive %}
 
 {% include bib_search.liquid %}
 
-<div class="publications">
-
-{% bibliography %}
-
+<div class="publication-archive">
+  <nav class="paper-years" aria-label="Jump to publication year">
+    <strong>Year</strong>
+    {% for year in archive.years %}
+      <a href="#year-{{ year }}">{{ year }}</a>
+    {% endfor %}
+    <a class="return-filters" href="#paper-filters" hidden>Filters ↑</a>
+  </nav>
+  <div class="publications" id="paper-list">
+    {{ archive.html }}
+  </div>
 </div>

@@ -986,13 +986,6 @@ paper:
       .sources-footer a:hover {
         color: var(--secondary);
       }
-      .paper-links .back-link {
-        text-decoration: none;
-        color: var(--secondary);
-      }
-      .paper-links .back-link:hover {
-        text-decoration: underline;
-      }
       .paper-links a:focus-visible {
         outline: 2px solid var(--secondary);
         outline-offset: 4px;
@@ -1067,13 +1060,16 @@ paper:
         }
       }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/paper-navigation.css' | relative_url | bust_file_cache }}" />
+    <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
   </head>
   <body>
+    {% include paper_navigation.liquid %}
     <main class="page-grid">
       <!-- HERO & HOOK -->
       <header class="section-block no-rule">
         <nav class="paper-links" aria-label="Paper and related resources">
-          <a class="back-link" href="/publications/">← Piyush K. Sao / Publications</a>
+          <span>Interactive paper</span>
           <div>
             <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Paper (PDF)</a>
             <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Poster (PDF)</a>
@@ -1854,7 +1850,7 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
 
       <footer class="sources-footer">
         <div>
-          <strong>Paper</strong> · {{ page.paper.authors | array_to_sentence_string | escape }},
+          <strong>Paper (PDF)</strong> · {{ page.paper.authors | array_to_sentence_string | escape }},
           <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}"><em>{{ page.paper.title | escape }}</em></a
           >, Oak Ridge National Laboratory (40th Conference on Neural Information Processing Systems, NeurIPS 2026).
         </div>
@@ -1865,7 +1861,8 @@ return x* = x, sigma_f^2* = q(x*) / n</pre>
           BoTorch (Balandat et al., 2020).
         </div>
         <div>
-          <a href="/publications/">All publications</a> · <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Download the poster</a> ·
+          <a href="/publications/">All publications</a> ·
+          <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Download the poster (PDF)</a> ·
           <a href="https://neurips.cc/virtual/2026/poster/148358">NeurIPS 2026</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
         </div>
       </footer>

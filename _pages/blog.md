@@ -111,7 +111,6 @@ pagination:
       {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
     {% endif %}
     {% assign year = post.date | date: "%Y" %}
-    {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
 
     <li>
@@ -145,14 +144,6 @@ pagination:
         <a href="{{ year | prepend: '/blog/' | relative_url }}/">
           <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
 
-          {% if tags != "" %}
-          &nbsp; &middot; &nbsp;
-            {% for tag in post.tags %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}/">
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a> &nbsp;
-              {% endfor %}
-          {% endif %}
-
           {% if categories != "" %}
           &nbsp; &middot; &nbsp;
             {% for category in post.categories %}
@@ -161,6 +152,7 @@ pagination:
               {% endfor %}
           {% endif %}
     </p>
+    {% include blog_topics.liquid post=post show_more=true %}
 
 {% if post.thumbnail %}
 

@@ -49,7 +49,14 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if has_badge %}col-sm-10{% else %}col-12{% endif %}">
+  {% assign topics = '' %}
+  {% for topic in site.data.publication_topics %}
+    {% if topic.papers contains entry.key %}
+      {% assign slug = topic.label | slugify %}
+      {% assign topics = topics | append: ' ' | append: slug %}
+    {% endif %}
+  {% endfor %}
+  <div id="{{ entry.key }}" data-topics="{{ topics | strip }}" class="{% if has_badge %}col-sm-10{% else %}col-12{% endif %}">
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
@@ -86,10 +93,10 @@
           {%- if forloop.last and author_array_limit == author_array_size %}and&nbsp;{% endif -%}
         {% endif %}
         {%- if author_is_self -%}
-          <em>
+          <strong>
             {{- author.first }}
             {{ author_last_html -}}
-          </em>
+          </strong>
         {%- else -%}
           {%- if coauthor_url -%}
             <a href="{{ coauthor_url }}">
@@ -104,38 +111,26 @@
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
-      {%- assign more_authors_hide = more_authors | append: ' more author' -%}
-      {% if more_authors > 0 %}
-        {%- if more_authors > 1 -%}
-          {% assign more_authors_hide = more_authors_hide | append: 's' %}
-        {%- endif -%}
-        {% assign more_authors_show = '' %}
-        {%- for author in entry.author_array offset: author_array_limit -%}
-          {% assign more_authors_show = more_authors_show | append: author.first | append: ' ' | append: author.last %}
-          {% unless forloop.last %}
-            {% assign more_authors_show = more_authors_show | append: ', ' %}
-          {% endunless %}
-        {%- endfor -%}
-        {%- assign more_authors_show = more_authors_show | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
-        , and
-        <span
-          class="more-authors"
-          title="click to view {{ more_authors_hide }}"
-          onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '{{ more_authors_hide }}' ? '{{ more_authors_show }}' : '{{ more_authors_hide }}';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '{{ site.more_authors_animation_delay }}');
-          "
-        >
-          {{- more_authors_hide -}}
+      {%- if more_authors > 0 -%}
+        ,
+        <span id="authors-{{ entry.key }}">
+          {%- for author in entry.author_array offset: author_array_limit -%}
+            {%- unless forloop.first %}, {% endunless -%}
+            {%- if forloop.last %}and&nbsp;{% endif -%}
+            {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+              <strong>
+                {{- author.first }}
+                {{ author.last -}}
+              </strong>
+            {%- else -%}
+              {{ author.first }}
+              {{ author.last }}
+            {%- endif -%}
+          {%- endfor -%}
         </span>
+        <button type="button" class="more-authors" aria-controls="authors-{{ entry.key }}" aria-expanded="false" hidden>
+          {{ more_authors }} more author{% if more_authors > 1 %}s{% endif %}
+        </button>
       {% endif %}
       {% if entry.annotation %}
         <i
@@ -200,12 +195,10 @@
         <a class="abstract btn btn-sm z-depth-0" role="button" aria-label="Abstract: {{ clean_entry_title }}">Abs</a>
       {% endif %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: {{ clean_entry_title }}">DOI</a>
+        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" aria-label="DOI: {{ clean_entry_title }}">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button" aria-label="arXiv: {{ clean_entry_title }}"
-          >arXiv</a
-        >
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" aria-label="arXiv: {{ clean_entry_title }}">arXiv</a>
       {% endif %}
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button" aria-label="BibTeX: {{ clean_entry_title }}">Bib</a>
@@ -219,8 +212,8 @@
           {% endunless %}
           {% assign html_url = html_url | relative_url %}
         {% endunless %}
-        {% assign resolved_html_label = entry.html_label | default: 'HTML' %}
-        <a href="{{ html_url }}" class="btn btn-sm z-depth-0" role="button" aria-label="{{ resolved_html_label | escape }}: {{ clean_entry_title }}">
+        {% assign resolved_html_label = entry.html_label | default: 'HTML' | replace: 'Interactive page', 'Interactive paper' %}
+        <a href="{{ html_url }}" class="btn btn-sm z-depth-0" aria-label="{{ resolved_html_label | escape }}: {{ clean_entry_title }}">
           {{- resolved_html_label -}}
         </a>
       {% endif %}
@@ -230,18 +223,20 @@
           {% assign pdf_url = pdf_url | prepend: '/assets/pdf/' | relative_url %}
         {% endunless %}
         {% assign resolved_pdf_label = entry.pdf_label | default: 'PDF' %}
-        <a href="{{ pdf_url }}" class="btn btn-sm z-depth-0" role="button" aria-label="{{ resolved_pdf_label | escape }}: {{ clean_entry_title }}">
+        {% unless resolved_pdf_label contains 'PDF' %}
+          {% assign resolved_pdf_label = resolved_pdf_label | append: ' (PDF)' %}
+        {% endunless %}
+        <a href="{{ pdf_url }}" class="btn btn-sm z-depth-0" aria-label="{{ resolved_pdf_label | escape }}: {{ clean_entry_title }}">
           {{- resolved_pdf_label -}}
         </a>
       {% endif %}
       {% if entry.supp %}
         {% if entry.supp contains '://' %}
-          <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button" aria-label="Supplement: {{ clean_entry_title }}">Supp</a>
+          <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" aria-label="Supplement: {{ clean_entry_title }}">Supp</a>
         {% else %}
           <a
             href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}"
             class="btn btn-sm z-depth-0"
-            role="button"
             aria-label="Supplement: {{ clean_entry_title }}"
             >Supp</a
           >
@@ -250,46 +245,35 @@
       {% if entry.video and site.enable_video_embedding %}
         <a class="abstract btn btn-sm z-depth-0" role="button" aria-label="Video: {{ clean_entry_title }}">Video</a>
       {% elsif entry.video %}
-        <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button" aria-label="Video: {{ clean_entry_title }}">Video</a>
+        <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" aria-label="Video: {{ clean_entry_title }}">Video</a>
       {% endif %}
       {% if entry.blog %}
-        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button" aria-label="Blog post: {{ clean_entry_title }}">Blog</a>
+        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" aria-label="Blog post: {{ clean_entry_title }}">Blog</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button" aria-label="Code: {{ clean_entry_title }}">Code</a>
+        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" aria-label="Code: {{ clean_entry_title }}">Code</a>
       {% endif %}
-      {% if entry.poster %}
-        {% if entry.poster contains '://' %}
-          <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button" aria-label="Poster: {{ clean_entry_title }}">Poster</a>
-        {% else %}
-          <a
-            href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}"
-            class="btn btn-sm z-depth-0"
-            role="button"
-            aria-label="Poster: {{ clean_entry_title }}"
-            >Poster</a
-          >
+      {% assign attachments = 'poster,slides' | split: ',' %}
+      {% for attachment in attachments %}
+        {% assign resource_url = entry[attachment] %}
+        {% if resource_url %}
+          {% unless resource_url contains '://' %}
+            {% assign resource_url = resource_url | prepend: '/assets/pdf/' | relative_url %}
+          {% endunless %}
+          {% assign resource_label = attachment | capitalize %}
+          {% if resource_url contains '.pdf' %}
+            {% assign resource_label = resource_label | append: ' (PDF)' %}
+          {% endif %}
+          <a href="{{ resource_url }}" class="btn btn-sm z-depth-0" aria-label="{{ resource_label }}: {{ clean_entry_title }}">
+            {{- resource_label -}}
+          </a>
         {% endif %}
-      {% endif %}
-      {% if entry.slides %}
-        {% if entry.slides contains '://' %}
-          <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button" aria-label="Slides: {{ clean_entry_title }}">Slides</a>
-        {% else %}
-          <a
-            href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}"
-            class="btn btn-sm z-depth-0"
-            role="button"
-            aria-label="Slides: {{ clean_entry_title }}"
-            >Slides</a
-          >
-        {% endif %}
-      {% endif %}
+      {% endfor %}
       {% if entry.website %}
         {% assign resolved_website_label = entry.website_label | default: 'Website' %}
         <a
           href="{{ entry.website }}"
           class="btn btn-sm z-depth-0"
-          role="button"
           aria-label="{{ resolved_website_label | escape }}: {{ clean_entry_title }}"
         >
           {{ resolved_website_label }}

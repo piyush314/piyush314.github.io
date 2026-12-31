@@ -1,0 +1,94 @@
+# Group by BibTeX key. Papers can appear under more than one topic.
+- label: Graph algorithms
+  papers:
+    - prokopenko2022single
+    - kannan2022exaflops
+    - sao2020scalable
+    - kannan2020scalable
+    - sao2020supernodal
+    - sao2019self
+    - sao2026integralsimilarity
+    - sao2016sccc
+    - gera2020traversing
+    - sao2024pandora
+    - thakkar2021dense
+    - kannan2025knowledge
+- label: Sparse linear algebra
+  papers:
+    - schuman2021sparse
+    - sao2019ics
+    - sao2018ipdps
+    - sao2015ipdps
+    - sao2014europar
+    - sao2013sscg
+    - li2022newly
+    - sao2019jpdc
+    - phdthesis
+    - li1999superlu-ug
+    - liu2023unified
+    - sao2023brief
+    - abdelfattah2024interface
+    - soh2024accelerated
+- label: Machine learning
+  keywords: ML
+  papers:
+    - schuman2021sparse
+    - sao2019multifrontal
+    - lee2014distributed
+    - graves2023funnl
+    - sao2024pandora
+    - sao2026amplitude
+    - sao2026rounding
+    - sao2026nuclearnorm
+    - sao2026contraction
+    - sao2026projections
+    - sao2026ghosts
+    - soh2024accelerated
+    - cobb2025fast
+- label: Numerical methods
+  papers:
+    - sao2019multifrontal
+    - mastersthesis
+    - graves2023funnl
+    - sao2026amplitude
+    - valerolara2026axpy
+    - sao2026rounding
+    - sao2026nuclearnorm
+    - sao2026projections
+    - sao2026secondmoment
+    - sao2026contraction
+    - sao2026neumann
+    - sao2026tracepowers
+    - soh2024accelerated
+    - cobb2025fast
+    - bellavita2025forward
+- label: Parallel computing
+  keywords: HPC
+  papers:
+    - prokopenko2022single
+    - kannan2022exaflops
+    - sao2020scalable
+    - kannan2020scalable
+    - sao2020supernodal
+    - sao2019ics
+    - sao2018ipdps
+    - sao2015ipdps
+    - sao2014europar
+    - li2022newly
+    - gera2020traversing
+    - sao2019jpdc
+    - lee2014distributed
+    - phdthesis
+    - li1999superlu-ug
+    - engelmann2022resilience
+    - sao2024pandora
+    - liu2023unified
+    - lu2023optimizing
+    - sao2023brief
+    - thakkar2021dense
+    - soh2024accelerated
+    - kannan2025knowledge
+- label: Resilience
+  papers: [sao2019self, sao2013sscg, sao2016sccc, phdthesis, engelmann2022resilience]
+- label: Mathematical physics
+  papers: [sao2026pairing, sao2026semidefinite, sao2026curvature, sao2026circle, sao2026monotonicity]

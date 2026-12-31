@@ -1,11 +1,11 @@
-/* Shared by the Jekyll layouts and the standalone NeurIPS article. */
+/* Shared by the main site and standalone paper pages. */
 #analytics-choice[hidden] {
   display: none;
 }
 #analytics-choice {
-  position: fixed;
-  z-index: 1040;
-  right: 1rem;
+  position: sticky;
+  z-index: 1020;
+  margin: 1rem 1rem 1rem auto;
   bottom: 1rem;
   width: min(25rem, calc(100% - 2rem));
   box-sizing: border-box;
@@ -63,6 +63,14 @@
   border: 0;
   cursor: pointer;
 }
+#analytics-options {
+  margin-block: 0.75rem 2rem;
+}
+#analytics-options #analytics-choice {
+  position: static;
+  width: min(100%, 32rem);
+  margin: 0.5rem 0 0;
+}
 #analytics-options #analytics-settings,
 footer.sources-footer #analytics-settings {
   margin-left: 0;
@@ -74,7 +82,7 @@ footer.sources-footer #analytics-settings {
 }
 @media (max-width: 480px) {
   #analytics-choice {
-    right: 0.65rem;
+    margin-right: 0.65rem;
     bottom: max(0.65rem, env(safe-area-inset-bottom));
     width: calc(100% - 1.3rem);
     padding: 0.85rem;

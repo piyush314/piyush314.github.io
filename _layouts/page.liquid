@@ -9,6 +9,11 @@ layout: default
 {% endif %}
 
 <div class="post">
+  {% if page.collection == 'projects' %}
+    <a class="back-to-index" href="{{ '/projects/' | relative_url }}">← Projects</a>
+  {% elsif page.url == '/news/' or page.url == '/privacy/' %}
+    <a class="back-to-index" href="{{ '/' | relative_url }}">← About</a>
+  {% endif %}
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-description">{{ page.description }}</p>

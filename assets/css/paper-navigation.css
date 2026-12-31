@@ -1,0 +1,103 @@
+/* The three interactive papers share the same palette and the site's theme preference. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #15191c;
+  --surface-container-low: #1c2226;
+  --surface-container: #252c32;
+  --surface-container-high: #303a42;
+  --on-surface: #eef3f5;
+  --on-surface-variant: #c0ccd3;
+  --outline: #8b9da7;
+  --outline-variant: #42505a;
+  --primary: #eaf2f8;
+  --on-primary: #10161b;
+  --primary-container: #394650;
+  --on-primary-container: #f5f9fa;
+  --secondary: #8fcaff;
+  --tertiary: #ffab79;
+  --error: #ff928d;
+  --on-error: #15191c;
+  --data-1: #ff9d60;
+  --data-2: #83baff;
+  --data-3: #61d9ba;
+  --data-4: #cc9bf1;
+  --data-context: #64747f;
+  --positive: #72dfbe;
+  --warning: #ffc570;
+  --focus: #edf4f8;
+  --global-bg-color: var(--background);
+  --global-text-color: var(--on-surface);
+  --global-divider-color: var(--outline-variant);
+}
+
+html {
+  scroll-padding-top: 3.3rem;
+}
+
+main.page-grid {
+  overflow: clip;
+  padding-top: var(--space-md);
+}
+
+.paper-navigation {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: var(--background);
+  border-bottom: var(--hairline);
+  font: 600 0.83rem/1.4 var(--font-headline);
+}
+
+.paper-navigation > div {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.2rem var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paper-navigation a {
+  color: var(--secondary);
+  text-underline-offset: 0.2em;
+}
+
+.paper-navigation #light-toggle {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--on-surface);
+  font:
+    1.25rem/1 system-ui,
+    sans-serif;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.paper-navigation :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.paper-links > span {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+
+.page-grid a[rel~="external"]::after {
+  content: "↗";
+  display: inline-block;
+  font:
+    0.85em/1 system-ui,
+    sans-serif;
+  margin-left: 0.15em;
+}
+
+@media (max-width: 640px) {
+  .paper-navigation > div {
+    padding-inline: var(--space-md);
+  }
+}

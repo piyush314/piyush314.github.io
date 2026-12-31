@@ -152,7 +152,8 @@
       "title": "R&D 100 Award Finalist",
       "date": "2021",
       "awarder": "",
-      "summary": ""
+      "summary": "For SNAPSHOT, a joint ORNL and Georgia Tech project that accelerates all-pairs shortest paths on large graphs.",
+      "url": "/projects/6_knowledgegraphs/#dsnapshot-on-summit-sc20"
     },
     {
       "title": "SC20 Gordon Bell Finalist",
@@ -186,6 +187,22 @@
       "url": "https://neurips.cc/virtual/2026/poster/148358"
     },
     {
+      "name": "Lee–Yang Structure Does Not Imply Thermal Monotonicity",
+      "publisher": "Zenodo preprint",
+      "releaseDate": "2026-09-23",
+      "authors": "Sao, Piyush",
+      "pages": "",
+      "url": "https://doi.org/10.5281/zenodo.22923019"
+    },
+    {
+      "name": "A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements",
+      "publisher": "Zenodo preprint",
+      "releaseDate": "2026-09-21",
+      "authors": "Sao, Piyush",
+      "pages": "",
+      "url": "https://doi.org/10.5281/zenodo.22883706"
+    },
+    {
       "name": "Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros",
       "publisher": "Zenodo preprint",
       "releaseDate": "2026-09-19",
@@ -202,6 +219,14 @@
       "url": "https://doi.org/10.1109/HPEC72120.2026.11802085"
     },
     {
+      "name": "Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature",
+      "publisher": "Zenodo preprint",
+      "releaseDate": "2026-09-16",
+      "authors": "Sao, Piyush",
+      "pages": "",
+      "url": "https://doi.org/10.5281/zenodo.22801773"
+    },
+    {
       "name": "A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems",
       "publisher": "Zenodo preprint",
       "releaseDate": "2026-09-15",
@@ -216,6 +241,14 @@
       "authors": "Sao, Piyush; Miniskar, Narasinga; Valero-Lara, Pedro; Teranishi, Keita; Seal, Sudip",
       "pages": "",
       "url": "https://arxiv.org/abs/2609.31641"
+    },
+    {
+      "name": "Deterministic Polynomial-Time Integral Similarity for Strongly Regular Graphs with Integer Eigenvalues",
+      "publisher": "Zenodo preprint",
+      "releaseDate": "2026-09-11",
+      "authors": "Sao, Piyush",
+      "pages": "",
+      "url": "https://doi.org/10.5281/zenodo.22699737"
     },
     {
       "name": "A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products",
@@ -632,6 +665,6 @@
   "meta": {
     "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-31T10:06:08Z"
+    "lastModified": "2026-12-31T10:19:51Z"
   }
 }

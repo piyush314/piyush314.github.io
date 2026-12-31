@@ -260,13 +260,6 @@ paper:
       .sources-footer a:hover {
         color: var(--secondary);
       }
-      .paper-links .back-link {
-        text-decoration: none;
-        color: var(--secondary);
-      }
-      .paper-links .back-link:hover {
-        text-decoration: underline;
-      }
       .paper-links a:focus-visible {
         outline: 2px solid var(--secondary);
         outline-offset: 4px;
@@ -1265,13 +1258,16 @@ paper:
         }
       }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/paper-navigation.css' | relative_url | bust_file_cache }}" />
+    <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
   </head>
   <body>
+    {% include paper_navigation.liquid %}
     <main class="page-grid">
       <!-- HEADER / OPENING HOOK -->
       <header>
         <nav class="paper-links" aria-label="Paper and related resources">
-          <a class="back-link" href="/publications/">← Piyush K. Sao / Publications</a>
+          <span>Interactive paper</span>
           <div>
             <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Paper (PDF)</a>
             <a href="https://doi.org/{{ page.paper.doi }}">DOI</a>
@@ -2799,19 +2795,19 @@ paper:
         },
       };
       const seriesStyles = {
-        baseline: ["Baseline", "#525766", "●"],
-        pipelined: ["Pipelined", "#2266aa", "■"],
-        reordering: ["+Reordering", "#137b5d", "◆"],
-        async: ["+Async", "#c1410e", "▲"],
-        offload: ["Offload", "#8652ac", "✚"],
-        off512: ["512", "#2266aa", "■"],
-        off1K: ["1K", "#137b5d", "◆"],
-        off2K: ["2K", "#c1410e", "▲"],
-        off4K: ["4K", "#8652ac", "✚"],
+        baseline: ["Baseline", "var(--on-surface-variant)", "●"],
+        pipelined: ["Pipelined", "var(--secondary)", "■"],
+        reordering: ["+Reordering", "var(--positive)", "◆"],
+        async: ["+Async", "var(--tertiary)", "▲"],
+        offload: ["Offload", "var(--data-4)", "✚"],
+        off512: ["512", "var(--secondary)", "■"],
+        off1K: ["1K", "var(--positive)", "◆"],
+        off2K: ["2K", "var(--tertiary)", "▲"],
+        off4K: ["4K", "var(--data-4)", "✚"],
         peak: ["Peak", "#333", "┄"],
-        ideal: ["Ideal scaling", "#246f7e", "┄"],
-        balanced: ["Most balanced node grid", "#b43c0b", "●"],
-        other: ["Other node grids", "#2266aa", "◆"],
+        ideal: ["Ideal scaling", "var(--positive)", "┄"],
+        balanced: ["Most balanced node grid", "var(--tertiary)", "●"],
+        other: ["Other node grids", "var(--secondary)", "◆"],
       };
       const chartOptions = {
         3: { id: "fig3", metric: "GB/s per node", xTitle: "Summit nodes", ticks: [0, 5, 10, 15, 20, 25, 30, 35] },

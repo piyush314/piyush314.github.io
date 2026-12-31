@@ -38,9 +38,19 @@
             {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
           {% endfor %}
 
-          <!-- About -->
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
+          <!-- News and privacy belong to the About section. -->
+          {% assign in_about = false %}
+          {% if page.permalink == '/' or page.url contains '/news/' or page.url == '/privacy/' %}
+            {% assign in_about = true %}
+          {% endif %}
+          <li class="nav-item {% if in_about %}active{% endif %}">
+            <a
+              class="nav-link"
+              href="{{ '/' | relative_url }}"
+              {% if in_about %}
+                aria-current="{% if page.permalink == '/' %}page{% else %}location{% endif %}"
+              {% endif %}
+            >
               {{- about_title }}
               {% if page.permalink == '/' %}
                 <span class="sr-only">(current)</span>
@@ -99,7 +109,13 @@
                   {%- else -%}
                     {%- assign url = p.url -%}
                   {%- endif %}
-                  <a class="nav-link" href="{{ url | relative_url }}">
+                  <a
+                    class="nav-link"
+                    href="{{ url | relative_url }}"
+                    {% if page.url contains parent_link %}
+                      aria-current="{% if page.url == parent_link %}page{% else %}location{% endif %}"
+                    {% endif %}
+                  >
                     {{- p.title }}
                     {% if page.url contains p.url %}
                       <span class="sr-only">(current)</span>

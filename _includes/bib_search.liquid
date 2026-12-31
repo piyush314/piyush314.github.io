@@ -1,4 +1,19 @@
-{% if site.bib_search %}
-  <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter">
-{% endif %}
+<div class="paper-filters" id="paper-filters" tabindex="-1" role="search" aria-label="Filter publications" hidden>
+  <label for="bibsearch">
+    Search publications
+    <input type="search" id="bibsearch" placeholder="Title, author, venue or year" autocomplete="off" aria-controls="paper-list">
+  </label>
+  <label for="paper-topic">
+    Topic
+    <select id="paper-topic" aria-controls="paper-list">
+      <option value="">All topics</option>
+      {% for topic in site.data.publication_topics %}
+        <option value="{{ topic.label | slugify }}" data-keywords="{{ topic.keywords | escape }}">{{ topic.label | escape }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="button" id="paper-clear" disabled>Clear</button>
+  <p role="status" id="paper-count" aria-live="polite" aria-atomic="true"></p>
+  <p id="paper-benchmark" hidden>Looking for the Graph500 benchmark? {% include frontier_links.liquid %}</p>
+</div>
+<script type="module" src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}"></script>

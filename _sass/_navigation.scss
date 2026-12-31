@@ -1,0 +1,255 @@
+// Keep inline links visible without applying text decorations to cards or buttons.
+.post .clearfix p a,
+.about-page .desc a,
+.post article p a:not(.btn),
+.post article li a:not(.btn, .post-title, .projects a),
+.post .archive a,
+.blog-index .post-list .post-tags a,
+.blog-index .tag-category-list a,
+.back-to-index,
+.archive-heading a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+
+.post a strong,
+.archive-heading a span {
+  color: inherit;
+}
+
+.post a[rel~="external"]:not(:has(img, svg, i), .social a)::after {
+  content: "↗";
+  display: inline-block;
+  font:
+    0.84em/1 system-ui,
+    sans-serif;
+  margin-left: 0.17em;
+}
+
+// The production CSS scan splits encoded mail links at the colon.
+/*! purgecss ignore current */
+.post a[href^="mailto:"]:not(.social a)::before {
+  content: "✉";
+  display: inline-block;
+  margin-right: 0.24em;
+}
+
+.archive-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 2rem;
+  gap: 0.25rem 1rem;
+
+  h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin: 0;
+  }
+
+  a {
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+}
+
+.about-page .archive-heading {
+  margin-bottom: 0.8rem;
+}
+
+.news-permalink {
+  display: block;
+  width: fit-content;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.back-to-index {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font:
+    600 0.95rem/1.5 var(--post-sans, "Open Sans"),
+    sans-serif;
+}
+
+.post-neighbors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--global-divider-color);
+  margin-top: 2.5rem;
+
+  a {
+    text-wrap: pretty;
+    font-weight: 600;
+  }
+
+  span {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--global-text-color-light);
+    font:
+      400 0.9rem/1.4 var(--post-sans, "Open Sans"),
+      sans-serif;
+  }
+
+  [rel="next"] {
+    text-align: right;
+    grid-column: 2;
+  }
+}
+
+// The bibliography and year jumps are useful even without JavaScript.
+#paper-filters,
+#paper-list [id] {
+  scroll-margin-top: 5rem;
+}
+
+.paper-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 35%) auto;
+  align-items: end;
+  gap: 0.65rem 0.85rem;
+  margin: 1.6rem 0 1.25rem;
+
+  label {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    min-width: 0;
+  }
+
+  input,
+  select,
+  button {
+    display: block;
+    width: 100%;
+    min-height: 2.65rem;
+    border: 1px solid var(--global-text-color-light);
+    border-radius: 0.3rem;
+    margin-top: 0.25rem;
+    background: var(--global-bg-color);
+    color: var(--global-text-color);
+    padding: 0.5rem 0.65rem;
+    font:
+      400 1rem/1.4 "Open Sans",
+      sans-serif;
+  }
+
+  input::placeholder {
+    color: var(--global-text-color-light);
+  }
+
+  select {
+    color-scheme: inherit;
+  }
+
+  button {
+    padding-inline: 1rem;
+    color: var(--global-theme-color);
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      color: var(--global-text-color-light);
+      border-color: var(--global-divider-color);
+      cursor: default;
+    }
+  }
+
+  p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--global-text-color-light);
+  }
+}
+
+.publication-archive {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1.5rem;
+
+  .publications {
+    margin: 0;
+    grid-column: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .publications h2.bibliography {
+    margin-top: 0;
+    color: var(--research-heading);
+    font-size: 1.55rem;
+  }
+}
+
+.paper-years {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--global-divider-color);
+  font-variant-numeric: tabular-nums;
+
+  strong,
+  a {
+    padding: 0.3rem 0.65rem;
+    line-height: 1.3;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--global-bg-color);
+    background: var(--global-theme-color);
+  }
+
+  .return-filters {
+    font-size: 0.87rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 655px) {
+  .paper-filters {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    label:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .publication-archive {
+    display: block;
+  }
+
+  .paper-years {
+    position: static;
+    flex-flow: row wrap;
+    margin-bottom: 1.25rem;
+    max-height: none;
+    border: 0;
+
+    a,
+    strong {
+      padding: 0.42rem 0.55rem;
+    }
+
+    .return-filters {
+      display: none;
+    }
+  }
+
+  .post-neighbors {
+    grid-template-columns: minmax(0, 1fr);
+
+    [rel="next"] {
+      text-align: left;
+      grid-column: 1;
+    }
+  }
+}

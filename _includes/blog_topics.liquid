@@ -1,0 +1,19 @@
+{% if include.post.tags.size > 0 %}
+  <ul class="research-topics" aria-label="Article topics">
+    {% for tag in include.post.tags limit: 5 %}
+      <li>
+        <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}/">{{ tag | replace: '-', ' ' }}</a>
+      </li>
+    {% endfor %}
+    {% if include.show_more and include.post.tags.size > 5 %}
+      <li>
+        <details class="more-topics">
+          <summary>{{ include.post.tags.size | minus: 5 }} more</summary>
+          {% for tag in include.post.tags offset: 5 %}
+            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}/">{{ tag | replace: '-', ' ' }}</a>
+          {% endfor %}
+        </details>
+      </li>
+    {% endif %}
+  </ul>
+{% endif %}

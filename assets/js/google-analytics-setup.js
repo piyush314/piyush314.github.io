@@ -70,9 +70,14 @@
   settings.id = "analytics-settings";
   settings.textContent = "Analytics preferences";
   settings.setAttribute("aria-controls", prompt.id);
-  const footer = document.querySelector("footer .container") || document.querySelector("footer");
-  (document.getElementById("analytics-options") || footer || document.body).appendChild(settings);
-  document.body.appendChild(prompt);
+  const options = document.getElementById("analytics-options");
+  const footer = document.querySelector("footer");
+  (options || footer?.querySelector(".container") || footer || document.body).appendChild(settings);
+  // In normal flow the sticky prompt stops before the footer. On the privacy
+  // page it opens directly below the control that requested it.
+  if (options) options.appendChild(prompt);
+  else if (footer) footer.before(prompt);
+  else document.body.appendChild(prompt);
 
   let choice = savedChoice();
   function show(open) {
@@ -85,7 +90,10 @@
 
   settings.addEventListener("click", () => {
     show(prompt.hidden);
-    if (!prompt.hidden) prompt.querySelector("button").focus();
+    if (!prompt.hidden) {
+      if (!options && footer) footer.scrollIntoView({ block: "end" });
+      prompt.querySelector("button").focus();
+    }
   });
   prompt.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
@@ -102,7 +110,9 @@
     } catch {
       // The current page can still respect the choice.
     }
+    const returnFocus = prompt.contains(document.activeElement) && (options || settings.getBoundingClientRect().top < innerHeight);
     show(false);
+    if (returnFocus) settings.focus({ preventScroll: true });
     if (choice) {
       start();
     } else {

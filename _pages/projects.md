@@ -15,9 +15,7 @@ horizontal: false
 {% if site.enable_project_categories and page.display_categories %}
   <!-- Display categorized projects -->
   {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
+  <h2 class="category" id="{{ category }}">{{ category }}</h2>
   {% assign categorized_projects = site.projects | where: "category", category %}
   {% assign sorted_projects = categorized_projects | sort: "importance" %}
   <!-- Generate cards for each project -->
@@ -33,11 +31,14 @@ horizontal: false
   <div class="grid">
     {% if category == 'research' %}
       <div class="grid-item">
-        <div class="card h-100">
+        <div class="card h-100 hoverable frontier-card">
           <div class="card-body">
             <h2 class="card-title">Graph500 on Frontier</h2>
             <p class="card-text">Frontier ranked first in the November 2026 breadth-first search benchmark.</p>
-            <p class="frontier-coverage mb-0">{% include frontier_links.liquid stacked=true %}</p>
+            <p class="frontier-coverage">
+              <a class="frontier-primary" href="{{ site.data.frontier.olcf }}">OLCF announcement</a>
+              <a href="{{ site.data.frontier.hpcwire }}">HPCwire</a>
+            </p>
           </div>
         </div>
       </div>

@@ -1,70 +1,79 @@
-import { highlightSearchTerm } from "./highlight-search-term.js";
+// Enhance the static archive. Keep URL fragments reserved for year and citation links.
+const filters = document.getElementById("paper-filters");
+const search = document.getElementById("bibsearch");
+const topic = document.getElementById("paper-topic");
+const clear = document.getElementById("paper-clear");
+const years = document.querySelector(".paper-years");
+const normalize = (text) =>
+  text
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
 
-document.addEventListener("DOMContentLoaded", function () {
-  // actual bibsearch logic
-  const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
-
-    // highlight-search-term
-    if (CSS.highlights) {
-      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" });
-      if (nonMatchingElements == null) {
-        return;
-      }
-      nonMatchingElements.forEach((element) => {
-        element.classList.add("unloaded");
-      });
-    } else {
-      // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
-        const text = element.innerText.toLowerCase();
-        if (text.indexOf(searchTerm) == -1) {
-          element.classList.add("unloaded");
-        }
-      });
-    }
-
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
-      let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
-      let hideFirstGroupingElement = true;
-      // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
-      while (iterator && iterator.tagName !== "H2") {
-        if (iterator.tagName === "OL") {
-          const ol = iterator;
-          const unloadedSiblings = ol.querySelectorAll(":scope > li.unloaded");
-          const totalSiblings = ol.querySelectorAll(":scope > li");
-
-          if (unloadedSiblings.length === totalSiblings.length) {
-            ol.previousElementSibling.classList.add("unloaded"); // Add the '.unloaded' class to the previous grouping element (e.g. year)
-            ol.classList.add("unloaded"); // Add the '.unloaded' class to the OL itself
-          } else {
-            hideFirstGroupingElement = false; // there is at least some visible entry, don't hide the first grouping element
-          }
-        }
-        iterator = iterator.nextElementSibling;
-      }
-      // Add unloaded class to first grouping element (e.g. year) if no item left in this group
-      if (hideFirstGroupingElement) {
-        element.classList.add("unloaded");
-      }
-    });
-  };
-
-  const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
-  };
-
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+const topics = new Map(Array.from(topic.options, (option) => [option.value, option.text + " " + (option.dataset.keywords || "")]));
+const groups = Array.from(document.querySelectorAll("#paper-list h2.bibliography"), (heading) => {
+  const list = heading.nextElementSibling;
+  const link = years.querySelector('a[href="#' + heading.id + '"]');
+  const papers = Array.from(list.children, (row) => {
+    const entry = row.querySelector("[data-topics]");
+    const tags = entry.dataset.topics.trim().split(/\s+/).filter(Boolean);
+    const fields = Array.from(row.querySelectorAll(".title,.author,.periodical,.links a"), (el) => el.textContent);
+    const urls = Array.from(row.querySelectorAll(".links a[href]"), (el) => el.getAttribute("href").replace(/^https?:\/\//, ""));
+    const text = normalize([heading.textContent, ...tags.map((tag) => topics.get(tag)), ...fields, ...urls].join(" "));
+    return { row, tags, text };
   });
-
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
-
-  updateInputField(); // Update filter when page loads
+  return { heading, list, link, papers };
 });
+const total = groups.reduce((sum, group) => sum + group.papers.length, 0);
+
+function filterPapers() {
+  const query = normalize(search.value);
+  const words = query ? query.split(" ") : [];
+  let count = 0;
+  for (const group of groups) {
+    const before = count;
+    for (const { row, tags, text } of group.papers) {
+      const matches = words.every((word) => {
+        // A paper's file name, DOI or cited venue may contain unrelated years.
+        if (/^(19|20)\d{2}$/.test(word)) return group.heading.textContent.trim() === word;
+        if (word.length === 2) return text.split(" ").includes(word);
+        return text.includes(word);
+      });
+      row.hidden = !matches || (topic.value !== "" && !tags.includes(topic.value));
+      if (!row.hidden) count++;
+    }
+    group.link.hidden = group.list.hidden = group.heading.hidden = before === count;
+  }
+  years.hidden = count === 0;
+  clear.disabled = !topic.value && !search.value;
+  document.getElementById("paper-count").textContent = count
+    ? count === total
+      ? total + " publications"
+      : "Showing " + count + " of " + total + " publications"
+    : "No matching publications. Try another keyword or clear the filters.";
+  document.getElementById("paper-benchmark").hidden = !/\b(graph ?500|frontier)\b/.test(query);
+}
+
+function resetPapers() {
+  search.value = topic.value = "";
+  filterPapers();
+}
+
+search.addEventListener("input", filterPapers);
+topic.addEventListener("change", filterPapers);
+clear.addEventListener("click", () => {
+  resetPapers();
+  search.focus();
+});
+window.addEventListener("hashchange", () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.closest("#paper-list") && target.closest("[hidden]")) {
+    resetPapers();
+    target.scrollIntoView();
+  }
+});
+filters.hidden = false;
+years.querySelector(".return-filters").hidden = false;
+filterPapers();

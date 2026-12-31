@@ -1,0 +1,16 @@
+{% if page.previous or page.next %}
+  <nav class="post-neighbors" aria-label="Adjacent posts">
+    {% if page.previous %}
+      <a rel="prev" href="{{ page.previous.url | relative_url }}">
+        <span>← Previous post</span>
+        {{ page.previous.title | escape }}
+      </a>
+    {% endif %}
+    {% if page.next %}
+      <a rel="next" href="{{ page.next.url | relative_url }}">
+        <span>Next post →</span>
+        {{ page.next.title | escape }}
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}

@@ -1,4 +1,17 @@
 $(document).ready(function () {
+  // Leave author names visible without JavaScript, including for search engines.
+  document.querySelectorAll("button.more-authors").forEach((button) => {
+    const names = document.getElementById(button.getAttribute("aria-controls"));
+    const label = button.textContent.trim();
+    names.hidden = true;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      names.hidden = !names.hidden;
+      button.setAttribute("aria-expanded", String(!names.hidden));
+      button.textContent = names.hidden ? label : "Show fewer authors";
+    });
+  });
+
   // add toggle functionality to abstract and bibtex buttons
   $("a.abstract").click(function () {
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");

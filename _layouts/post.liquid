@@ -18,6 +18,11 @@ layout: default
   {% assign url_beginning = page.url | slice: 0, 6 %}
 
   <div class="post">
+    {% if page.collection == 'news' %}
+      <a class="back-to-index" href="{{ '/news/' | relative_url }}">← News</a>
+    {% else %}
+      <a class="back-to-index" href="{{ '/blog/' | relative_url }}">← Blog</a>
+    {% endif %}
     <header class="post-header">
       <h1 class="post-title">{{ page.title }}</h1>
       <p class="post-meta">
@@ -25,38 +30,40 @@ layout: default
         {% if page.author %}• {{ page.author }}{% endif %}
         {% if page.meta %}• {{ page.meta }}{% endif %}
       </p>
-      <p class="post-tags">
-        {% if url_beginning == '/blog/' %}
-          <a href="{{ year | prepend: '/blog/' | relative_url }}/"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-        {% else %}
-          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-        {% endif %}
-        {% if tags != '' %}
-          &nbsp; &middot; &nbsp;
-          {% for tag in page.tags %}
-            {% if url_beginning == '/blog/' %}
-              <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}/"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-              &nbsp;
-            {% else %}
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }} &nbsp;
-            {% endif %}
-          {% endfor %}
-        {% endif %}
+      {% unless page.collection == 'news' %}
+        <p class="post-tags">
+          {% if url_beginning == '/blog/' %}
+            <a href="{{ year | prepend: '/blog/' | relative_url }}/"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+          {% else %}
+            <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
+          {% endif %}
+          {% if tags != '' %}
+            &nbsp; &middot; &nbsp;
+            {% for tag in page.tags %}
+              {% if url_beginning == '/blog/' %}
+                <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}/"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+                &nbsp;
+              {% else %}
+                <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }} &nbsp;
+              {% endif %}
+            {% endfor %}
+          {% endif %}
 
-        {% if categories != '' %}
-          &nbsp; &middot; &nbsp;
-          {% for category in page.categories %}
-            {% if url_beginning == '/blog/' %}
-              <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}/">
-                <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}
-              </a>
-              &nbsp;
-            {% else %}
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category }} &nbsp;
-            {% endif %}
-          {% endfor %}
-        {% endif %}
-      </p>
+          {% if categories != '' %}
+            &nbsp; &middot; &nbsp;
+            {% for category in page.categories %}
+              {% if url_beginning == '/blog/' %}
+                <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}/">
+                  <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}
+                </a>
+                &nbsp;
+              {% else %}
+                <i class="fa-solid fa-tag fa-sm"></i> {{ category }} &nbsp;
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </p>
+      {% endunless %}
     </header>
 
     <article class="post-content">
@@ -71,6 +78,7 @@ layout: default
       </div>
     </article>
 
+    {% if page.collection == 'posts' %}{% include post_neighbors.liquid %}{% endif %}
     {% if page.related_publications %}
       <h2>References</h2>
       <div class="publications">

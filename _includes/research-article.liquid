@@ -20,6 +20,7 @@
   </aside>
 
   <div class="post research-post">
+    <a class="back-to-index" href="{{ '/blog/' | relative_url }}">← Blog</a>
     <header class="post-header research-hero">
       <div class="research-eyebrow">
         {% if article_category %}
@@ -50,15 +51,7 @@
           </svg>
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time>
         </p>
-        {% if page.tags.size > 0 %}
-          <ul class="research-topics" aria-label="Article topics">
-            {% for tag in page.tags limit: 5 %}
-              <li>
-                <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}/">{{ tag | replace: '-', ' ' }}</a>
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
+        {% include blog_topics.liquid post=page %}
       </div>
       {% if page.author or page.meta %}
         <p class="research-byline">
@@ -73,6 +66,7 @@
       <div id="markdown-content">{{ content }}</div>
     </article>
 
+    {% include post_neighbors.liquid %}
     {% if page.related_publications %}
       <h2>References</h2>
       <div class="publications">{% bibliography --cited_in_order %}</div>

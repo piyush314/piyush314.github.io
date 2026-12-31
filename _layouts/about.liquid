@@ -43,25 +43,28 @@ layout: default
 
     <!-- News -->
     {% if page.news and site.announcements and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
+      <div class="archive-heading">
+        <h2>news</h2>
+        <a href="{{ '/news/' | relative_url }}">View all news <span aria-hidden="true">→</span></a>
+      </div>
       {% include news.liquid limit=true %}
     {% endif %}
 
     <!-- Latest posts -->
     {% if site.latest_posts and site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
+      <div class="archive-heading">
+        <h2>latest posts</h2>
+        <a href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">→</span></a>
+      </div>
       {% include latest_posts.liquid %}
     {% endif %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
+      <div class="archive-heading">
+        <h2>selected publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+      </div>
       {% include selected_papers.liquid %}
     {% endif %}
 

@@ -444,7 +444,18 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+.navbar-nav .toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
 #light-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  min-height: 2.5rem;
+  cursor: pointer;
   padding: 0;
   border: 0;
   background-color: inherit;
@@ -653,6 +664,7 @@ footer.sticky-bottom {
   }
   .post-list .post-tags {
     line-height: 1.9;
+    margin: 0.2rem 0 0.65rem;
   }
 }
 
@@ -667,7 +679,7 @@ footer.sticky-bottom {
   margin-bottom: 40px;
   padding: 0;
 
-  li {
+  > li {
     border-bottom: 1px solid var(--global-divider-color);
     list-style: none;
     padding-top: 2rem;
@@ -820,10 +832,54 @@ footer.sticky-bottom {
     hyphens: none;
   }
 
+  .grid-item .card-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-action,
+  .frontier-coverage {
+    margin: auto 0 0;
+    padding-top: 0.8rem;
+    color: var(--global-theme-color);
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .project-action span {
+    color: inherit;
+  }
+
+  .grid-item > a:is(:hover, :focus-visible) .project-action,
   .frontier-coverage a {
-    display: block;
     text-decoration: underline;
     text-underline-offset: 0.16em;
+  }
+
+  .frontier-coverage a {
+    display: block;
+    width: fit-content;
+  }
+
+  // The primary link covers the card, leaving the second source independently usable.
+  .frontier-card {
+    position: relative;
+  }
+
+  .frontier-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .frontier-coverage a + a {
+    position: relative;
+  }
+
+  .grid-item > a:focus-visible,
+  .frontier-primary:focus-visible::before {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 3px;
   }
 
   .card .card-text {
@@ -923,12 +979,15 @@ footer.sticky-bottom {
           }
         }
 
-        > em {
-          border-bottom: 1px solid;
-          font-style: normal;
+        > strong {
+          font-weight: 700;
         }
 
-        > span.more-authors {
+        button.more-authors {
+          background: transparent;
+          font: inherit;
+          padding: 0;
+          border: 0;
           color: var(--global-text-color-light);
           border-bottom: 1px dashed var(--global-text-color-light);
           cursor: pointer;
@@ -1042,16 +1101,7 @@ code {
   padding: 3px 3px;
 }
 
-// Transitioning Themes
-html.transition,
-html.transition *,
-html.transition *:before,
-html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
-}
-
-// Extra Markdown style (post Customization)
+// Post metadata
 .post {
   .post-meta {
     color: var(--global-text-color-light);
