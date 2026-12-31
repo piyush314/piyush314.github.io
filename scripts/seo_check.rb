@@ -45,7 +45,9 @@ errors = []
 errors << 'Missing or duplicate sitemap URLs' if urls.empty? || urls.uniq != urls
 robots = File.read(File.join(root, 'robots.txt')).lines.map { |line| line.split('#', 2).first.to_s.strip }
 errors << 'robots.txt blocks crawling' if robots.any? { |line| line.match?(/\ADisallow:\s*\S/i) }
-errors << 'robots.txt must advertise the sitemap' unless robots.include?("Sitemap: #{ORIGIN}/sitemap.xml")
+["#{ORIGIN}/", *PROJECT_PAGES].each do |base|
+  errors << "robots.txt must list #{base}sitemap.xml once" unless robots.count("Sitemap: #{base}sitemap.xml") == 1
+end
 
 docs = {}
 Dir.glob('**/*.html', base: root).each do |file|
@@ -153,13 +155,29 @@ COMPANIONS.each do |path, (author_count, filename)|
 end
 
 if check_projects
-  PROJECT_PAGES.each do |url|
-    code, status = Open3.capture2('curl', '--silent', '--show-error', '--max-time', '20', '--retry', '2',
-                                '--output', File::NULL, '--write-out', '%{http_code}', url)
-    if !status.success?
-      errors << "Failed to fetch project page #{url}"
-    elsif code != '200'
-      errors << "Project page #{url} returned HTTP #{code}"
+  PROJECT_PAGES.each do |base|
+    [base, "#{base}sitemap.xml"].each do |url|
+      response, status = Open3.capture2('curl', '--silent', '--show-error', '--max-time', '20', '--retry', '2',
+                                       '--write-out', "\n%{http_code}", url)
+      body, _, code = response.rpartition("\n")
+      unless status.success? && code == '200'
+        errors << "Expected HTTP 200 from #{url}, got #{code}"
+        next
+      end
+      if url == base
+        page = Nokogiri::HTML5.parse(body)
+        errors << "#{base} wrong canonical" unless page.css('link[rel=canonical]').map { |n| n['href'] } == [base]
+        errors << "#{base} wrong og:url" unless meta(page, 'og:url') == [base]
+      else
+        xml = Nokogiri::XML(body) { |cfg| cfg.strict.nonet }
+        locations = xml.remove_namespaces!.xpath('/urlset/url/loc').map { |n| n.text.strip }
+        errors << "#{url} missing homepage or duplicate URLs" unless locations.include?(base) && locations.uniq == locations
+        locations.each do |loc|
+          errors << "#{url} unexpected URL #{loc}" unless loc.start_with?(base) && !loc.end_with?('/index.html')
+        end
+      end
+    rescue Nokogiri::XML::SyntaxError => e
+      errors << "Invalid sitemap #{url} (#{e.message})"
     end
   end
 end

@@ -5,3 +5,7 @@ User-agent: *
 Disallow:
 
 Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml
+Sitemap: {{ '/gauge-floors/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/ghosts-of-softmax/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/neumanOpt/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/random-projection-geometry/sitemap.xml' | absolute_url }}
