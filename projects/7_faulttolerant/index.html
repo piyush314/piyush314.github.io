@@ -130,8 +130,8 @@
 
 
 
-  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?249af309b65c2b5bccecb87784077401">
-  <script defer src="/assets/js/google-analytics-setup.js?fcd560c4eb0fe55b8d61b88fc6274095" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?4eb4208284584d8a1e902b1beb679343">
+  <script defer src="/assets/js/google-analytics-setup.js?6cfad05288e100fb49776f9879542052" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
 
 
 
@@ -158,7 +158,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?1c8931d3c3e020758aaea2f190212ef2">
+<link rel="stylesheet" href="/assets/css/main.css?e6aea801b128b4b59c52e39ac83fcd47">
 
 
 <link rel="canonical" href="https://piyushsao.org/projects/7_faulttolerant/">
@@ -167,7 +167,7 @@
 
   <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
 
-<script src="/assets/js/theme.js?14648a0c3986d9d6d0f4c538af269903"></script>
+<script src="/assets/js/theme.js?6b798b83a1e97561b8ef6c62b02793e2"></script>
 
 
 
@@ -207,7 +207,9 @@
         <ul class="navbar-nav ml-auto flex-nowrap">
           
 
-          <!-- About -->
+          <!-- News and privacy belong to the About section. -->
+          
+          
           <li class="nav-item ">
             <a class="nav-link" href="/">about
               
@@ -333,7 +335,7 @@
               
                 
                 <li class="nav-item active">
-                  <a class="nav-link" href="/projects/">projects
+                  <a class="nav-link" href="/projects/" aria-current="location">projects
                     
                       <span class="sr-only">(current)</span>
                     
@@ -383,6 +385,9 @@
         
 
 <div class="post">
+  
+    <a class="back-to-index" href="/projects/">← Projects</a>
+  
   <header class="post-header">
     <h1 class="post-title">Fault-Tolerant Algorithms</h1>
     <p class="post-description">Self-Stabilizing Algorithms for Resilient HPC</p>
@@ -497,7 +502,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="engelmann2022resilience" class="col-12">
+  
+  
+  <div id="engelmann2022resilience" data-topics="parallel-computing resilience" class="col-12">
     <!-- Title -->
     <div class="title">Resilience Design Patterns: A Structured Approach to Resilience at Extreme Scale (Version 2.0)</div>
     <!-- Author -->
@@ -508,19 +515,13 @@
       Christian
             Engelmann, Rizwan
             Ashraf, Saurabh
-            Hukerikar, and
-        <span class="more-authors" title="click to view 2 more authors" onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '2 more authors' ? 'Mohit Kumar, Piyush Sao' : '2 more authors';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '10');
-          ">2 more authors</span>
+            Hukerikar,
+        <span id="authors-engelmann2022resilience">Mohit
+              Kumar, and <strong>Piyush
+                Sao</strong></span>
+        <button type="button" class="more-authors" aria-controls="authors-engelmann2022resilience" aria-expanded="false" hidden>
+          2 more authors
+        </button>
       
       
     </div>
@@ -551,7 +552,7 @@
       
       
       
-        <a href="https://doi.org/10.2172/1922296" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: Resilience Design Patterns: A Structured Approach to Resilience at Extreme Scale (Version 2.0)" rel="external nofollow noopener" target="_blank">DOI</a>
+        <a href="https://doi.org/10.2172/1922296" class="btn btn-sm z-depth-0" aria-label="DOI: Resilience Design Patterns: A Structured Approach to Resilience at Extreme Scale (Version 2.0)" rel="external nofollow noopener" target="_blank">DOI</a>
       
       
       
@@ -560,13 +561,20 @@
         
         
         
-        <a href="https://info.ornl.gov/sites/publications/Files/Pub189180.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Resilience Design Patterns: A Structured Approach to Resilience at Extreme Scale (Version 2.0)" rel="external nofollow noopener" target="_blank">PDF</a>
+        
+        <a href="https://info.ornl.gov/sites/publications/Files/Pub189180.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: Resilience Design Patterns: A Structured Approach to Resilience at Extreme Scale (Version 2.0)" rel="external nofollow noopener" target="_blank">PDF</a>
       
       
       
       
       
       
+      
+        
+        
+      
+        
+        
       
       
     </div>
@@ -603,7 +611,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="sao2019self" class="col-12">
+  
+  
+  <div id="sao2019self" data-topics="graph-algorithms resilience" class="col-12">
     <!-- Title -->
     <div class="title">Self-stabilizing Connected Components</div>
     <!-- Author -->
@@ -611,22 +621,16 @@
       
 
       
-      <em>Piyush
-            Sao</em>, Christian
+      <strong>Piyush
+            Sao</strong>, Christian
             Engelmann, Srinivas
-            Eswar, and
-        <span class="more-authors" title="click to view 2 more authors" onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '2 more authors' ? 'Oded Green, Richard Vuduc' : '2 more authors';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '10');
-          ">2 more authors</span>
+            Eswar,
+        <span id="authors-sao2019self">Oded
+              Green, and Richard
+              Vuduc</span>
+        <button type="button" class="more-authors" aria-controls="authors-sao2019self" aria-expanded="false" hidden>
+          2 more authors
+        </button>
       
       
     </div>
@@ -664,7 +668,8 @@
         
         
         
-        <a href="https://christian-engelmann.info/publications/sao19self-stabilizing.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Self-stabilizing Connected Components" rel="external nofollow noopener" target="_blank">PDF</a>
+        
+        <a href="https://christian-engelmann.info/publications/sao19self-stabilizing.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: Self-stabilizing Connected Components" rel="external nofollow noopener" target="_blank">PDF</a>
       
       
       
@@ -673,7 +678,14 @@
       
       
         
-          <a href="https://christian-engelmann.info/publications/sao19self-stabilizing.ppt.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="Slides: Self-stabilizing Connected Components" rel="external nofollow noopener" target="_blank">Slides</a>
+        
+      
+        
+        
+          
+          
+          
+          <a href="https://christian-engelmann.info/publications/sao19self-stabilizing.ppt.pdf" class="btn btn-sm z-depth-0" aria-label="Slides (PDF): Self-stabilizing Connected Components" rel="external nofollow noopener" target="_blank">Slides (PDF)</a>
         
       
       
@@ -711,7 +723,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="sao2016sccc" class="col-12">
+  
+  
+  <div id="sao2016sccc" data-topics="graph-algorithms resilience" class="col-12">
     <!-- Title -->
     <div class="title">A Self-Correcting Connected Components Algorithm</div>
     <!-- Author -->
@@ -719,22 +733,15 @@
       
 
       
-      <em>Piyush
-            Sao</em>, Oded
+      <strong>Piyush
+            Sao</strong>, Oded
             Green, Chirag
-            Jain, and
-        <span class="more-authors" title="click to view 1 more author" onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '1 more author' ? 'Richard Vuduc' : '1 more author';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '10');
-          ">1 more author</span>
+            Jain,
+        <span id="authors-sao2016sccc">and Richard
+              Vuduc</span>
+        <button type="button" class="more-authors" aria-controls="authors-sao2016sccc" aria-expanded="false" hidden>
+          1 more author
+        </button>
       
       
     </div>
@@ -772,7 +779,8 @@
         
         
         
-        <a href="https://dl.acm.org/doi/pdf/10.1145/2909428.2909435" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: A Self-Correcting Connected Components Algorithm" rel="external nofollow noopener" target="_blank">PDF</a>
+        
+        <a href="https://dl.acm.org/doi/pdf/10.1145/2909428.2909435" class="btn btn-sm z-depth-0" aria-label="PDF: A Self-Correcting Connected Components Algorithm" rel="external nofollow noopener" target="_blank">PDF</a>
       
       
       
@@ -781,7 +789,14 @@
       
       
         
-          <a href="https://drive.google.com/file/d/11BGzNOdLtxFehVymvfs__Vwie_LYK0ni/view?usp=sharing" class="btn btn-sm z-depth-0" role="button" aria-label="Slides: A Self-Correcting Connected Components Algorithm" rel="external nofollow noopener" target="_blank">Slides</a>
+        
+      
+        
+        
+          
+          
+          
+          <a href="https://drive.google.com/file/d/11BGzNOdLtxFehVymvfs__Vwie_LYK0ni/view?usp=sharing" class="btn btn-sm z-depth-0" aria-label="Slides: A Self-Correcting Connected Components Algorithm" rel="external nofollow noopener" target="_blank">Slides</a>
         
       
       
@@ -819,7 +834,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="sao2013sscg" class="col-12">
+  
+  
+  <div id="sao2013sscg" data-topics="sparse-linear-algebra resilience" class="col-12">
     <!-- Title -->
     <div class="title">Self-stabilizing iterative solvers</div>
     <!-- Author -->
@@ -827,8 +844,8 @@
       
 
       
-      <em>Piyush
-            Sao</em>, and Richard
+      <strong>Piyush
+            Sao</strong>, and Richard
             Vuduc
       
     </div>
@@ -866,7 +883,8 @@
         
         
         
-        <a href="https://dl.acm.org/doi/pdf/10.1145/2530268.2530272" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Self-stabilizing iterative solvers" rel="external nofollow noopener" target="_blank">PDF</a>
+        
+        <a href="https://dl.acm.org/doi/pdf/10.1145/2530268.2530272" class="btn btn-sm z-depth-0" aria-label="PDF: Self-stabilizing iterative solvers" rel="external nofollow noopener" target="_blank">PDF</a>
       
       
       
@@ -875,7 +893,14 @@
       
       
         
-          <a href="https://hpcgarage.org/pp14/sao-slides.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="Slides: Self-stabilizing iterative solvers" rel="external nofollow noopener" target="_blank">Slides</a>
+        
+      
+        
+        
+          
+          
+          
+          <a href="https://hpcgarage.org/pp14/sao-slides.pdf" class="btn btn-sm z-depth-0" aria-label="Slides (PDF): Self-stabilizing iterative solvers" rel="external nofollow noopener" target="_blank">Slides (PDF)</a>
         
       
       
@@ -978,7 +1003,7 @@
 
 <!-- Load Common JS -->
 <script src="/assets/js/no_defer.js?2930004b8d7fcd0a8e00fdcfc8fc9f24"></script>
-<script defer src="/assets/js/common.js?da39b660470d1ba6e6b8bf5f37070b6e"></script>
+<script defer src="/assets/js/common.js?8138ece8549f1ca4c2161135d4779e19"></script>
 <script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
 
 <!-- Jupyter Open External Links New Tab -->

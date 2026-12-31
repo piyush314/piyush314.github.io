@@ -80,8 +80,8 @@
       }
     </script>
     
-  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?249af309b65c2b5bccecb87784077401">
-  <script defer src="/assets/js/google-analytics-setup.js?fcd560c4eb0fe55b8d61b88fc6274095" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?4eb4208284584d8a1e902b1beb679343">
+  <script defer src="/assets/js/google-analytics-setup.js?6cfad05288e100fb49776f9879542052" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
 
 
     <title>SuperFW: A Supernodal All-Pairs Shortest Path Algorithm | Piyush K. Sao</title>
@@ -244,13 +244,6 @@
       .paper-links a:hover,
       .sources-footer a:hover {
         color: var(--secondary);
-      }
-      .paper-links .back-link {
-        text-decoration: none;
-        color: var(--secondary);
-      }
-      .paper-links .back-link:hover {
-        text-decoration: underline;
       }
       .paper-links a:focus-visible {
         outline: 2px solid var(--secondary);
@@ -1023,13 +1016,22 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/assets/css/paper-navigation.css?6968a82c05d5011d3fc02c9b6ca9c660">
+    <script src="/assets/js/theme.js?6b798b83a1e97561b8ef6c62b02793e2"></script>
   </head>
   <body>
+    <nav class="paper-navigation" aria-label="Site navigation">
+  <div>
+    <a href="/publications/">← Piyush K. Sao / Publications</a>
+    <button type="button" id="light-toggle" title="Change theme" aria-label="Change theme"><span aria-hidden="true">◐</span></button>
+  </div>
+</nav>
+
     <main class="page-grid">
       <!-- HEADER / OPENING HOOK -->
       <header>
         <nav class="paper-links" aria-label="Paper and related resources">
-          <a class="back-link" href="/publications/">← Piyush K. Sao / Publications</a>
+          <span>Interactive paper</span>
           <div>
             <a href="/publications/superfw/paper.pdf">Paper (PDF)</a>
             <a href="https://doi.org/10.1145/3332466.3374533" rel="external nofollow noopener" target="_blank">DOI</a>
@@ -2147,8 +2149,8 @@
                 stroke = "var(--data-3)";
                 txt = "var(--positive)";
               } else if (sn.id === 6) {
-                fill = "#fef3c7";
-                stroke = "#b45309";
+                fill = "var(--tint-1)";
+                stroke = "var(--warning)";
               }
             } else {
               if (sn.id === pair[0] || SUPERNODES[pair[0]].descendants.includes(sn.id)) {
@@ -2198,8 +2200,8 @@
             let fill = "var(--background)";
 
             if (ndMode === "structure") {
-              if (ND_ADJ[i][j]) fill = "#334155";
-              else if (ND_CHOL[i][j]) fill = "#cbd5e1";
+              if (ND_ADJ[i][j]) fill = "var(--on-surface)";
+              else if (ND_CHOL[i][j]) fill = "var(--data-context)";
 
               const cur = SUPERNODES[activeSnId];
               const isCurI = sni === activeSnId;
@@ -2427,10 +2429,10 @@
         small: {
           refName: "BlockedFW",
           series: [
-            { key: "blockedfw", label: "BlockedFW (ref)", color: "#525766" },
-            { key: "superbfs", label: "SuperBFS (no ND)", color: "#2f6db5" },
-            { key: "superfw", label: "SuperFW (ND + eTree)", color: "#e8590c" },
-            { key: "dijkstra", label: "Dijkstra (CSR)", color: "#1b8a6b" },
+            { key: "blockedfw", label: "BlockedFW (ref)", color: "var(--on-surface-variant)" },
+            { key: "superbfs", label: "SuperBFS (no ND)", color: "var(--data-2)" },
+            { key: "superfw", label: "SuperFW (ND + eTree)", color: "var(--data-1)" },
+            { key: "dijkstra", label: "Dijkstra (CSR)", color: "var(--data-3)" },
           ],
           rows: [
             { g: "EB_16384_64", blockedfw: 1.0, superbfs: 1.08, superfw: 1.17, dijkstra: 3.91 },
@@ -2451,10 +2453,10 @@
         large: {
           refName: "Dijkstra",
           series: [
-            { key: "dijkstra", label: "Dijkstra (CSR ref)", color: "#1b8a6b" },
-            { key: "superfw", label: "SuperFW", color: "#e8590c" },
-            { key: "bgl", label: "BoostDijkstra (BGL)", color: "#2f6db5" },
-            { key: "delta", label: "Δ-Step", color: "#8e5bb5" },
+            { key: "dijkstra", label: "Dijkstra (CSR ref)", color: "var(--data-3)" },
+            { key: "superfw", label: "SuperFW", color: "var(--data-1)" },
+            { key: "bgl", label: "BoostDijkstra (BGL)", color: "var(--data-2)" },
+            { key: "delta", label: "Δ-Step", color: "var(--data-4)" },
           ],
           rows: [
             { g: "c-69", dijkstra: 1.0, superfw: 1.01, bgl: 0.58, delta: 0.23 },
@@ -2674,10 +2676,10 @@
 
         const threads = [1, 2, 4, 8, 16, 32, 64];
         const series = [
-          { key: "bgl", label: "BoostDijkstra (BGL)", color: "#2f6db5", sym: "▲" },
-          { key: "dijkstra", label: "Dijkstra (CSR)", color: "#1b8a6b", sym: "◆" },
-          { key: "delta", label: "Δ-Step", color: "#8e5bb5", sym: "■" },
-          { key: "superfw", label: "SuperFW", color: "#e8590c", sym: "●" },
+          { key: "bgl", label: "BoostDijkstra (BGL)", color: "var(--data-2)", sym: "▲" },
+          { key: "dijkstra", label: "Dijkstra (CSR)", color: "var(--data-3)", sym: "◆" },
+          { key: "delta", label: "Δ-Step", color: "var(--data-4)", sym: "■" },
+          { key: "superfw", label: "SuperFW", color: "var(--data-1)", sym: "●" },
         ];
 
         const svg = document.getElementById("fig7-svg");
@@ -2769,21 +2771,23 @@
         out += `<text x="${right - 4}" y="${
           y(32) - 4
         }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface)">32 physical cores</text>`;
-        out += `<line x1="${left}" y1="${y(27.1)}" x2="${right}" y2="${y(27.1)}" stroke="#1b8a6b" stroke-width="1.2" stroke-dasharray="4 3" />`;
+        out += `<line x1="${left}" y1="${y(27.1)}" x2="${right}" y2="${y(27.1)}" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="4 3" />`;
         out += `<text x="${right - 4}" y="${
           y(27.1) - 3
         }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="var(--positive)">Max Dijkstra (27.1×)</text>`;
-        out += `<line x1="${left}" y1="${y(24.1)}" x2="${right}" y2="${y(24.1)}" stroke="#525766" stroke-width="1.2" stroke-dasharray="4 3" />`;
+        out += `<line x1="${left}" y1="${y(24.1)}" x2="${right}" y2="${y(
+          24.1
+        )}" stroke="var(--on-surface-variant)" stroke-width="1.2" stroke-dasharray="4 3" />`;
         out += `<text x="${right - 4}" y="${
           y(24.1) - 4
-        }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="#525766">Max BlockedFW (24.1×)</text>`;
+        }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">Max BlockedFW (24.1×)</text>`;
 
         const groupW = (right - left) / FIG8_DATA.length;
         const barW = groupW * 0.34;
         FIG8_DATA.forEach((d, gi) => {
           const gx = left + gi * groupW + groupW * 0.14;
           [
-            { val: d.baseOmp, col: "#2f6db5", lbl: "Baseline OpenMP" },
+            { val: d.baseOmp, col: "var(--data-2)", lbl: "Baseline OpenMP" },
             { val: d.etree, col: "var(--data-1)", lbl: "+eTree Parallelism" },
           ].forEach((b, bi) => {
             const bx = gx + bi * (barW + 2);
@@ -2807,7 +2811,7 @@
 
         svg.innerHTML = out;
         document.getElementById("fig8-key").innerHTML =
-          `<span><b aria-hidden="true" style="color:#2f6db5">■</b> Baseline OpenMP (loop parallelism only)</span>` +
+          `<span><b aria-hidden="true" style="color:var(--data-2)">■</b> Baseline OpenMP (loop parallelism only)</span>` +
           `<span><b aria-hidden="true" style="color:var(--data-1)">■</b> +eTree cousin parallelism</span>`;
 
         document.getElementById("fig8-values").querySelector(".matrix-wrap").innerHTML = `<table class="data-table">

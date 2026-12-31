@@ -88,8 +88,8 @@
       }
     </script>
     
-  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?249af309b65c2b5bccecb87784077401">
-  <script defer src="/assets/js/google-analytics-setup.js?fcd560c4eb0fe55b8d61b88fc6274095" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?4eb4208284584d8a1e902b1beb679343">
+  <script defer src="/assets/js/google-analytics-setup.js?6cfad05288e100fb49776f9879542052" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
 
 
     <title>ParallelFW: Scalable All-Pairs Shortest Paths on Multi-GPU Clusters | Piyush K. Sao</title>
@@ -255,13 +255,6 @@
       .paper-links a:hover,
       .sources-footer a:hover {
         color: var(--secondary);
-      }
-      .paper-links .back-link {
-        text-decoration: none;
-        color: var(--secondary);
-      }
-      .paper-links .back-link:hover {
-        text-decoration: underline;
       }
       .paper-links a:focus-visible {
         outline: 2px solid var(--secondary);
@@ -1261,13 +1254,22 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/assets/css/paper-navigation.css?6968a82c05d5011d3fc02c9b6ca9c660">
+    <script src="/assets/js/theme.js?6b798b83a1e97561b8ef6c62b02793e2"></script>
   </head>
   <body>
+    <nav class="paper-navigation" aria-label="Site navigation">
+  <div>
+    <a href="/publications/">← Piyush K. Sao / Publications</a>
+    <button type="button" id="light-toggle" title="Change theme" aria-label="Change theme"><span aria-hidden="true">◐</span></button>
+  </div>
+</nav>
+
     <main class="page-grid">
       <!-- HEADER / OPENING HOOK -->
       <header>
         <nav class="paper-links" aria-label="Paper and related resources">
-          <a class="back-link" href="/publications/">← Piyush K. Sao / Publications</a>
+          <span>Interactive paper</span>
           <div>
             <a href="/publications/parallelfw/paper.pdf">Paper (PDF)</a>
             <a href="https://doi.org/10.1145/3431379.3460651" rel="external nofollow noopener" target="_blank">DOI</a>
@@ -2752,19 +2754,19 @@
         },
       };
       const seriesStyles = {
-        baseline: ["Baseline", "#525766", "●"],
-        pipelined: ["Pipelined", "#2266aa", "■"],
-        reordering: ["+Reordering", "#137b5d", "◆"],
-        async: ["+Async", "#c1410e", "▲"],
-        offload: ["Offload", "#8652ac", "✚"],
-        off512: ["512", "#2266aa", "■"],
-        off1K: ["1K", "#137b5d", "◆"],
-        off2K: ["2K", "#c1410e", "▲"],
-        off4K: ["4K", "#8652ac", "✚"],
+        baseline: ["Baseline", "var(--on-surface-variant)", "●"],
+        pipelined: ["Pipelined", "var(--secondary)", "■"],
+        reordering: ["+Reordering", "var(--positive)", "◆"],
+        async: ["+Async", "var(--tertiary)", "▲"],
+        offload: ["Offload", "var(--data-4)", "✚"],
+        off512: ["512", "var(--secondary)", "■"],
+        off1K: ["1K", "var(--positive)", "◆"],
+        off2K: ["2K", "var(--tertiary)", "▲"],
+        off4K: ["4K", "var(--data-4)", "✚"],
         peak: ["Peak", "#333", "┄"],
-        ideal: ["Ideal scaling", "#246f7e", "┄"],
-        balanced: ["Most balanced node grid", "#b43c0b", "●"],
-        other: ["Other node grids", "#2266aa", "◆"],
+        ideal: ["Ideal scaling", "var(--positive)", "┄"],
+        balanced: ["Most balanced node grid", "var(--tertiary)", "●"],
+        other: ["Other node grids", "var(--secondary)", "◆"],
       };
       const chartOptions = {
         3: { id: "fig3", metric: "GB/s per node", xTitle: "Summit nodes", ticks: [0, 5, 10, 15, 20, 25, 30, 35] },

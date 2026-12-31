@@ -130,8 +130,8 @@
 
 
 
-  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?249af309b65c2b5bccecb87784077401">
-  <script defer src="/assets/js/google-analytics-setup.js?fcd560c4eb0fe55b8d61b88fc6274095" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?4eb4208284584d8a1e902b1beb679343">
+  <script defer src="/assets/js/google-analytics-setup.js?6cfad05288e100fb49776f9879542052" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
 
 
 
@@ -158,7 +158,7 @@
 
   <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;">
 
-<link rel="stylesheet" href="/assets/css/main.css?1c8931d3c3e020758aaea2f190212ef2">
+<link rel="stylesheet" href="/assets/css/main.css?e6aea801b128b4b59c52e39ac83fcd47">
 
 
 <link rel="canonical" href="https://piyushsao.org/projects/4_tensor/">
@@ -167,7 +167,7 @@
 
   <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
 
-<script src="/assets/js/theme.js?14648a0c3986d9d6d0f4c538af269903"></script>
+<script src="/assets/js/theme.js?6b798b83a1e97561b8ef6c62b02793e2"></script>
 
 
 
@@ -207,7 +207,9 @@
         <ul class="navbar-nav ml-auto flex-nowrap">
           
 
-          <!-- About -->
+          <!-- News and privacy belong to the About section. -->
+          
+          
           <li class="nav-item ">
             <a class="nav-link" href="/">about
               
@@ -333,7 +335,7 @@
               
                 
                 <li class="nav-item active">
-                  <a class="nav-link" href="/projects/">projects
+                  <a class="nav-link" href="/projects/" aria-current="location">projects
                     
                       <span class="sr-only">(current)</span>
                     
@@ -383,6 +385,9 @@
         
 
 <div class="post">
+  
+    <a class="back-to-index" href="/projects/">← Projects</a>
+  
   <header class="post-header">
     <h1 class="post-title">Tensor Factorization &amp; NMF</h1>
     <p class="post-description">Scalable Non-negative and Constrained Tensor Decomposition</p>
@@ -481,7 +486,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="cobb2025fast" class="col-12">
+  
+  
+  <div id="cobb2025fast" data-topics="machine-learning numerical-methods" class="col-12">
     <!-- Title -->
     <div class="title">Fast Active-Set Thresholding Method for Nonnegative Least Squares</div>
     <!-- Author -->
@@ -492,19 +499,16 @@
       Benjamin
             Cobb, Ramakrishnan
             Kannan, Konstantin
-            Pieper, and
-        <span class="more-authors" title="click to view 5 more authors" onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '5 more authors' ? 'Piyush Sao, Yongseok Soh, Jee W Choi, Richard Vuduc, Haesun Park' : '5 more authors';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '10');
-          ">5 more authors</span>
+            Pieper,
+        <span id="authors-cobb2025fast"><strong>Piyush
+                Sao</strong>, Yongseok
+              Soh, Jee W
+              Choi, Richard
+              Vuduc, and Haesun
+              Park</span>
+        <button type="button" class="more-authors" aria-controls="authors-cobb2025fast" aria-expanded="false" hidden>
+          5 more authors
+        </button>
       
       
     </div>
@@ -542,8 +546,8 @@
         
         
         
-        <a href="https://www.ben-cobb.com/assets/pdf/Fast_Active-Set_Thresholding_Method_for_Nonnegative_Least_Squares.pdf" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Fast Active-Set Thresholding Method for Nonnegative Least Squares" rel="external nofollow noopener" target="_blank">PDF</a>
-      
+        
+        <a href="https://www.ben-cobb.com/assets/pdf/Fast_Active-Set_Thresholding_Method_for_Nonnegative_Least_Squares.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: Fast Active-Set Thresholding Method for Nonnegative Least Squares" rel="external nofollow noopener" target="_blank">PDF</a>
       
       
       
@@ -552,7 +556,14 @@
       
       
         
-        <a href="https://ieeexplore.ieee.org/abstract/document/11402623/" class="btn btn-sm z-depth-0" role="button" aria-label="IEEE: Fast Active-Set Thresholding Method for Nonnegative Least Squares" rel="external nofollow noopener" target="_blank">
+        
+      
+        
+        
+      
+      
+        
+        <a href="https://ieeexplore.ieee.org/abstract/document/11402623/" class="btn btn-sm z-depth-0" aria-label="IEEE: Fast Active-Set Thresholding Method for Nonnegative Least Squares" rel="external nofollow noopener" target="_blank">
           IEEE
         </a>
       
@@ -590,7 +601,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="soh2024accelerated" class="col-12">
+  
+  
+  <div id="soh2024accelerated" data-topics="sparse-linear-algebra machine-learning numerical-methods parallel-computing" class="col-12">
     <!-- Title -->
     <div class="title">Accelerated Constrained Sparse Tensor Factorization on Massively Parallel Architectures</div>
     <!-- Author -->
@@ -600,20 +613,13 @@
       
       Yongseok
             Soh, Ramakrishnan
-            Kannan, <em>Piyush
-            Sao</em>, and
-        <span class="more-authors" title="click to view 1 more author" onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '1 more author' ? 'Jee Choi' : '1 more author';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '10');
-          ">1 more author</span>
+            Kannan, <strong>Piyush
+            Sao</strong>,
+        <span id="authors-soh2024accelerated">and Jee
+              Choi</span>
+        <button type="button" class="more-authors" aria-controls="authors-soh2024accelerated" aria-expanded="false" hidden>
+          1 more author
+        </button>
       
       
     </div>
@@ -644,7 +650,7 @@
       
       
       
-        <a href="https://doi.org/10.1145/3673038.3673128" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: Accelerated Constrained Sparse Tensor Factorization on Massively Parallel Architectures" rel="external nofollow noopener" target="_blank">DOI</a>
+        <a href="https://doi.org/10.1145/3673038.3673128" class="btn btn-sm z-depth-0" aria-label="DOI: Accelerated Constrained Sparse Tensor Factorization on Massively Parallel Architectures" rel="external nofollow noopener" target="_blank">DOI</a>
       
       
       
@@ -653,13 +659,20 @@
         
         
         
-        <a href="https://www.osti.gov/servlets/purl/2438687" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Accelerated Constrained Sparse Tensor Factorization on Massively Parallel Architectures" rel="external nofollow noopener" target="_blank">PDF</a>
+        
+        <a href="https://www.osti.gov/servlets/purl/2438687" class="btn btn-sm z-depth-0" aria-label="PDF: Accelerated Constrained Sparse Tensor Factorization on Massively Parallel Architectures" rel="external nofollow noopener" target="_blank">PDF</a>
       
       
       
       
       
       
+      
+        
+        
+      
+        
+        
       
       
     </div>
@@ -696,7 +709,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="graves2023funnl" class="col-12">
+  
+  
+  <div id="graves2023funnl" data-topics="machine-learning numerical-methods" class="col-12">
     <!-- Title -->
     <div class="title">FUNNL: Fast Nonlinear Nonnegative Unmixing for Alternate Energy Systems</div>
     <!-- Author -->
@@ -706,20 +721,14 @@
       
       Jeffrey A
             Graves, Thomas F
-            Blum, <em>Piyush
-            Sao</em>, and
-        <span class="more-authors" title="click to view 2 more authors" onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '2 more authors' ? 'Miaofang Chi, Ramakrishnan Kannan' : '2 more authors';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '10');
-          ">2 more authors</span>
+            Blum, <strong>Piyush
+            Sao</strong>,
+        <span id="authors-graves2023funnl">Miaofang
+              Chi, and Ramakrishnan
+              Kannan</span>
+        <button type="button" class="more-authors" aria-controls="authors-graves2023funnl" aria-expanded="false" hidden>
+          2 more authors
+        </button>
       
       
     </div>
@@ -750,7 +759,7 @@
       
       
       
-        <a href="https://doi.org/10.1201/9781003143376-11" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: FUNNL: Fast Nonlinear Nonnegative Unmixing for Alternate Energy Systems" rel="external nofollow noopener" target="_blank">DOI</a>
+        <a href="https://doi.org/10.1201/9781003143376-11" class="btn btn-sm z-depth-0" aria-label="DOI: FUNNL: Fast Nonlinear Nonnegative Unmixing for Alternate Energy Systems" rel="external nofollow noopener" target="_blank">DOI</a>
       
       
       
@@ -761,6 +770,12 @@
       
       
       
+      
+        
+        
+      
+        
+        
       
       
     </div>
@@ -797,7 +812,9 @@
   
 
   <!-- Entry bib key -->
-  <div id="sao2019multifrontal" class="col-12">
+  
+  
+  <div id="sao2019multifrontal" data-topics="machine-learning numerical-methods" class="col-12">
     <!-- Title -->
     <div class="title">Multifrontal Non-negative Matrix Factorization</div>
     <!-- Author -->
@@ -805,8 +822,8 @@
       
 
       
-      <em>Piyush
-            Sao</em>, and Ramakrishnan
+      <strong>Piyush
+            Sao</strong>, and Ramakrishnan
             Kannan
       
     </div>
@@ -837,7 +854,7 @@
       
       
       
-        <a href="https://doi.org/10.1007/978-3-030-43229-4_46" class="btn btn-sm z-depth-0" role="button" aria-label="DOI: Multifrontal Non-negative Matrix Factorization" rel="external nofollow noopener" target="_blank">DOI</a>
+        <a href="https://doi.org/10.1007/978-3-030-43229-4_46" class="btn btn-sm z-depth-0" aria-label="DOI: Multifrontal Non-negative Matrix Factorization" rel="external nofollow noopener" target="_blank">DOI</a>
       
       
       
@@ -848,6 +865,12 @@
       
       
       
+      
+        
+        
+      
+        
+        
       
       
     </div>
@@ -944,7 +967,7 @@
 
 <!-- Load Common JS -->
 <script src="/assets/js/no_defer.js?2930004b8d7fcd0a8e00fdcfc8fc9f24"></script>
-<script defer src="/assets/js/common.js?da39b660470d1ba6e6b8bf5f37070b6e"></script>
+<script defer src="/assets/js/common.js?8138ece8549f1ca4c2161135d4779e19"></script>
 <script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
 
 <!-- Jupyter Open External Links New Tab -->
