@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Amplitude Decoupling in Gaussian Process Training at NeurIPS 2026
+description: Read the NeurIPS 2026 paper, view the poster and explore how solving for amplitude analytically can speed up Gaussian process training.
 date: 2026-12-09 10:00:00-0500
 inline: true
 related_posts: false

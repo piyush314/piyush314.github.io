@@ -20,7 +20,16 @@
 {% else %}
   {% capture title %}{{ site.title | strip }}{% endcapture %}
 {% endif %}
-{% if page.url == '/' %}
+{% if page.layout == 'archive-year' %}
+  {% capture archive_title %}Posts from {{ page.date | date: '%Y' }}{% endcapture %}
+{% elsif page.layout == 'archive-tag' %}
+  {% capture archive_title %}Posts tagged “{{ page.title | replace: '-', ' ' }}”{% endcapture %}
+{% elsif page.layout == 'archive-category' %}
+  {% capture archive_title %}Posts in the {{ page.title | replace: '-', ' ' }} category{% endcapture %}
+{% endif %}
+{% if archive_title %}
+  {% capture full_page_title %}{{ archive_title }} | {{ title }}{% endcapture %}
+{% elsif page.url == '/' %}
   {% capture full_page_title %}{{ site.seo_title | default: title | strip }}{% endcapture %}
 {% elsif page.url == '/blog/index.html' %}
   {% capture full_page_title %}{{ site.blog_name | default: page.title | strip }} — Blog | {{ title }}{% endcapture %}
@@ -33,7 +42,11 @@
 {% else %}
   {% capture full_page_title %}{{ title }}{% endcapture %}
 {% endif %}
-{% assign meta_description = page.description | default: site.description | strip %}
+{% if archive_title %}
+  {% capture meta_description %}{{ archive_title }} on {{ author_name | strip }}’s blog. Read “{{ page.posts.first.title }}”{% endcapture %}
+{% else %}
+  {% assign meta_description = page.description | default: site.description | strip %}
+{% endif %}
 
 <!-- Standard metadata -->
 <meta charset="utf-8">
@@ -42,9 +55,6 @@
 <title>{{ full_page_title | escape }}</title>
 <meta name="author" content="{{ author_name | strip | escape }}">
 <meta name="description" content="{{ meta_description | escape }}">
-{% if page.noindex %}
-  <meta name="robots" content="noindex, follow">
-{% endif %}
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{{ page.keywords | default: site.keywords | escape }}">
 {% endif %}
@@ -227,6 +237,8 @@
     {% capture schema_headline %}{{ full_page_title }}{% endcapture %}
   {% elsif page.url == '/blog/index.html' %}
     {% capture schema_headline %}{{ site.blog_name | default: page.title | strip }}{% endcapture %}
+  {% elsif archive_title %}
+    {% assign schema_headline = archive_title %}
   {% elsif page.title %}
     {% capture schema_headline %}{{ page.title | strip }}{% endcapture %}
   {% else %}

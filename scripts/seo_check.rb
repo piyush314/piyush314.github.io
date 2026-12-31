@@ -8,7 +8,6 @@ require 'fileutils'
 
 ORIGIN = 'https://piyushsao.org'
 HOST = URI(ORIGIN).host
-ARCHIVE = %r{\A/blog/(?:\d{4}|(?:tag|category)/[^/]+)/\z}
 NEWS = '/news/'
 PREPRINT = '/news/announcement_4/'
 COMPANIONS = {
@@ -44,43 +43,52 @@ map = Nokogiri::XML(File.read("#{root}/sitemap.xml")) { |cfg| cfg.strict.nonet }
 urls = map.remove_namespaces!.xpath('/urlset/url/loc').map { |node| node.text.strip }
 errors = []
 errors << 'Missing or duplicate sitemap URLs' if urls.empty? || urls.uniq != urls
+robots = File.read(File.join(root, 'robots.txt')).lines.map { |line| line.split('#', 2).first.to_s.strip }
+errors << 'robots.txt blocks crawling' if robots.any? { |line| line.match?(/\ADisallow:\s*\S/i) }
+errors << 'robots.txt must advertise the sitemap' unless robots.include?("Sitemap: #{ORIGIN}/sitemap.xml")
+
 docs = {}
 Dir.glob('**/*.html', base: root).each do |file|
-  next if file.start_with?('assets/')
-
   path = "/#{file}".sub(%r{/index\.html\z}, '/')
-  docs[path] = Nokogiri::HTML5.parse(File.read(File.join(root, file)))
+  doc = Nokogiri::HTML5.parse(File.read(File.join(root, file)))
+  doc.css('meta[name]').each do |tag|
+    next unless %w[robots googlebot].include?(tag['name'].downcase)
+
+    errors << "#{path} blocks indexing" if tag['content'].to_s.match?(/\b(?:noindex|none)\b/i)
+  end
+  docs[path] = doc unless file.start_with?('assets/')
 end
 ['/', NEWS, PREPRINT, *COMPANIONS.keys, '/404.html'].each { |path| abort "Missing #{path}" unless docs.key?(path) }
 (urls - docs.keys.map { |path| ORIGIN + path }).each { |url| errors << "Unexpected sitemap URL #{url}" }
 
-# Full news posts have internal title links in the archive. Inline blurbs do not.
-posts = docs[NEWS].css('.news a.news-title').map { |a| a['href'] }
+archive_links = docs.flat_map do |path, doc|
+  next [] unless path == NEWS || path.match?(%r{\A/blog/(?:page/\d+/)?\z})
+
+  doc.css('a[href]').map { |a| a['href'] }
+end
 unique = {}
 docs.each do |path, doc|
   url = ORIGIN + path
   canonicals = doc.css('link[rel=canonical]').map { |link| link['href'] }
   errors << "#{path} canonical must equal #{url}" unless canonicals == [url]
   errors << "#{path} og:url differs from canonical" unless meta(doc, 'og:url') == [url]
-  noindex = meta(doc, 'robots').any? { |content| content.match?(/\bnoindex\b/i) }
-  inline = path.start_with?(NEWS) && path != NEWS && !posts.include?(path)
-  excluded = inline || path == '/404.html' || path.match?(ARCHIVE)
-  errors << "#{path} unexpected robots directive" unless noindex == excluded
-  errors << "#{path} sitemap and indexing disagree" if urls.include?(url) == noindex
+  # jekyll-sitemap omits the error template. Every content page belongs in the sitemap.
+  errors << "#{path} missing from sitemap" unless path == '/404.html' || urls.include?(url)
+  if path.match?(%r{\A(?:/news/.+|/blog/(?:\d{4}|(?:tag|category)/[^/]+)/)\z}) && !archive_links.include?(path)
+    errors << "#{path} missing a canonical link from the news or blog index"
+  end
 
-  unless noindex
-    errors << "#{path} needs one H1" unless doc.css('h1').size == 1
-    desc = meta(doc, 'description')
-    errors << "#{path} inconsistent social descriptions" unless %w[og:description twitter:description].all? { |tag| meta(doc, tag) == desc }
-    { 'title' => doc.css('head title').map { |n| n.text.strip }, 'description' => meta(doc, 'description') }.each do |key, values|
-      if values.length != 1 || values.first.empty?
-        errors << "#{path} needs one nonempty #{key}"
-        next
-      end
-      id = [key, values.first.downcase.gsub(/\s+/, ' ')]
-      errors << "#{path} duplicate #{key} with #{unique[id]}" if unique.key?(id)
-      unique[id] = path
+  errors << "#{path} needs one H1" unless doc.css('h1').size == 1
+  desc = meta(doc, 'description')
+  errors << "#{path} inconsistent social descriptions" unless %w[og:description twitter:description].all? { |tag| meta(doc, tag) == desc }
+  { 'title' => doc.css('head title').map { |n| n.text.strip }, 'description' => meta(doc, 'description') }.each do |key, values|
+    if values.length != 1 || values.first.empty?
+      errors << "#{path} needs one nonempty #{key}"
+      next
     end
+    id = [key, values.first.downcase.gsub(/\s+/, ' ')]
+    errors << "#{path} duplicate #{key} with #{unique[id]}" if unique.key?(id)
+    unique[id] = path
   end
 
   blocks = doc.css('script[type="application/ld+json"]')

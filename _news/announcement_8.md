@@ -1,5 +1,7 @@
 ---
 layout: post
+title: What Trace Powers Reveal About Log-Determinants
+description: Piyush Sao’s preprint studies closed-form log-determinant estimators based on trace powers, their certificates and their failure modes.
 date: 2026-01-18 18:04:17-0500
 inline: true
 related_posts: false

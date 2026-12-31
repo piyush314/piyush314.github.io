@@ -16,7 +16,15 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr>
-            <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
+            <th scope="row" style="width: 20%">
+              {% if item.inline and include.limit != true %}
+                <a href="{{ item.url | relative_url }}" aria-label="{{ item.date | date: '%b %d, %Y' }} — {{ item.title | escape }}">
+                  {{ item.date | date: '%b %d, %Y' }}
+                </a>
+              {% else %}
+                {{ item.date | date: '%b %d, %Y' }}
+              {% endif %}
+            </th>
             <td>
               {% if item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
