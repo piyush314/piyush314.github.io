@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+  <!-- Website verification -->
+  
+    <meta name="google-site-verification" content="d99e9RnX6PI1cBnCJL4x7qpYvo2MRsXj_wZcD9FSGtA">
+  
+  
+  <!--
+    Avoid warning on Google Chrome Error with Permissions-Policy header:
+    Origin trial controlled feature not enabled: 'interest-cohort'.
+    see https://stackoverflow.com/a/75119417
+  -->
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+
+
+
+
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>FORSEE — Formalized Matrix Arithmetic in Lean 4 | Piyush K. Sao</title>
+<meta name="author" content="Piyush K. Sao">
+<meta name="description" content="1,809 Lean 4 Theorems for Quantized Matrix Multiplication and Reduction Trees">
+
+  <meta name="keywords" content="high-performance computing, scientific computing, sparse linear algebra, graph algorithms, machine learning, ORNL, Piyush Sao">
+
+
+
+
+
+
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="Piyush K. Sao">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FORSEE — Formalized Matrix Arithmetic in Lean 4 | Piyush K. Sao">
+  <meta property="og:url" content="https://piyushsao.org/projects/9_forsee/">
+  <meta property="og:description" content="1,809 Lean 4 Theorems for Quantized Matrix Multiplication and Reduction Trees">
+  
+    <meta property="og:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
+  
+  <meta property="og:locale" content="en">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FORSEE — Formalized Matrix Arithmetic in Lean 4 | Piyush K. Sao">
+  <meta name="twitter:description" content="1,809 Lean 4 Theorems for Quantized Matrix Multiplication and Reduction Trees">
+  
+    <meta name="twitter:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
+  
+  
+    <meta name="twitter:site" content="@piyusch">
+    <meta name="twitter:creator" content="@piyusch">
+  
+
+
+
+  <!-- Schema.org -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "FORSEE",
+        "headline": "FORSEE",
+        "description": "1,809 Lean 4 Theorems for Quantized Matrix Multiplication and Reduction Trees",
+        "url": "https://piyushsao.org/projects/9_forsee/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://piyushsao.org/#person",
+          "name": "Piyush K. Sao",
+          "url": "https://piyushsao.org/"
+        },
+        "isPartOf": { "@id": "https://piyushsao.org/#website" }
+      }
+    </script>
+  
+
+
+
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?249af309b65c2b5bccecb87784077401">
+  <script defer src="/assets/js/google-analytics-setup.js?fcd560c4eb0fe55b8d61b88fc6274095" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;">
+
+<link rel="stylesheet" href="/assets/css/main.css?1c8931d3c3e020758aaea2f190212ef2">
+
+
+<link rel="canonical" href="https://piyushsao.org/projects/9_forsee/">
+
+<!-- Dark Mode -->
+
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+
+<script src="/assets/js/theme.js?14648a0c3986d9d6d0f4c538af269903"></script>
+
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav sticky-bottom-footer">
+    <!-- Header -->
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            <span class="font-weight-bold">Piyush</span>
+            K.
+            Sao
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/blog/">blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item active">
+                  <a class="nav-link" href="/projects/">projects
+                    
+                      <span class="sr-only">(current)</span>
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/cv/">cv
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change theme">
+                <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <main class="container mt-5">
+      
+        
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">FORSEE</h1>
+    <p class="post-description">1,809 Lean 4 Theorems for Quantized Matrix Multiplication and Reduction Trees</p>
+  </header>
+
+  <article>
+    <h2 id="machine-checked-low-precision-linear-algebra">Machine-Checked Low-Precision Linear Algebra</h2>
+
+<p>Low-precision matrix multiplication and floating-point reduction trees rely on delicate algebraic invariants: gauge transformations that preserve <code class="language-plaintext highlighter-rouge">AB</code> while reshaping quantization error, SVD witnesses for representation-independent error floors, tree ancestor kernels separating variance from coherent drift, and finite-precision rounding or diagonalization budgets. Pen-and-paper arguments often leave boundary regimes—such as zero-variance leaves, singular factors, tied eigenspaces, or intermediate rational bit growth—implicit.</p>
+
+<p><strong>FORSEE</strong> (<em>Formalized Matrix Arithmetic in Lean 4</em>) is a Lean 4.19.0 and Mathlib v4.19.0 formalization of four manuscripts by Piyush Sao, Narasinga Miniskar, Pedro Valero-Lara, Keita Teranishi, and Sudip Seal. It comprises <strong>1,809 theorems</strong> (2,891 mapped declarations) across <strong>146 Lean modules</strong>, audited with <code class="language-plaintext highlighter-rouge">#print axioms</code> so that every theorem depends only on Lean’s standard foundations (<code class="language-plaintext highlighter-rouge">propext</code>, <code class="language-plaintext highlighter-rouge">Classical.choice</code>, <code class="language-plaintext highlighter-rouge">Quot.sound</code>) with zero <code class="language-plaintext highlighter-rouge">sorry</code>, <code class="language-plaintext highlighter-rouge">admit</code>, <code class="language-plaintext highlighter-rouge">native_decide</code>, or custom axioms.</p>
+
+<ul>
+  <li>
+<strong>Interactive project site &amp; proof explorer:</strong> <a href="https://piyushsao.org/forsee/">piyushsao.org/forsee</a>
+</li>
+  <li>
+<strong>Lean 4 source &amp; 35-cell SymPy notebook:</strong> <a href="https://github.com/piyush314/forsee" rel="external nofollow noopener" target="_blank">github.com/piyush314/forsee</a>
+</li>
+</ul>
+
+<h2 id="coverage-across-four-manuscripts">Coverage Across Four Manuscripts</h2>
+
+<div class="table-responsive" role="region" tabindex="0" aria-label="FORSEE coverage by manuscript">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Manuscript</th>
+        <th style="text-align: right">Lean Modules</th>
+        <th style="text-align: right">Theorems</th>
+        <th style="text-align: right">Proved Entries</th>
+        <th style="text-align: right">Definitions</th>
+        <th style="text-align: right">Open Questions</th>
+        <th style="text-align: right">Counterexamples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Product-preserving preconditioning</td>
+        <td style="text-align: right">48</td>
+        <td style="text-align: right">452</td>
+        <td style="text-align: right">33</td>
+        <td style="text-align: right">1</td>
+        <td style="text-align: right">0</td>
+        <td style="text-align: right">0</td>
+      </tr>
+      <tr>
+        <td>Nuclear-norm quantization floor</td>
+        <td style="text-align: right">3</td>
+        <td style="text-align: right">121</td>
+        <td style="text-align: right">15</td>
+        <td style="text-align: right">1</td>
+        <td style="text-align: right">4</td>
+        <td style="text-align: right">0</td>
+      </tr>
+      <tr>
+        <td>Floating-point reduction trees</td>
+        <td style="text-align: right">2</td>
+        <td style="text-align: right">93</td>
+        <td style="text-align: right">13</td>
+        <td style="text-align: right">2</td>
+        <td style="text-align: right">0</td>
+        <td style="text-align: right">1</td>
+      </tr>
+      <tr>
+        <td>Product-aware deterministic rounding</td>
+        <td style="text-align: right">93</td>
+        <td style="text-align: right">1,143</td>
+        <td style="text-align: right">20</td>
+        <td style="text-align: right">2</td>
+        <td style="text-align: right">3</td>
+        <td style="text-align: right">0</td>
+      </tr>
+      <tr>
+        <td><strong>Total</strong></td>
+        <td style="text-align: right"><strong>146</strong></td>
+        <td style="text-align: right"><strong>1,809</strong></td>
+        <td style="text-align: right"><strong>81</strong></td>
+        <td style="text-align: right"><strong>6</strong></td>
+        <td style="text-align: right"><strong>7</strong></td>
+        <td style="text-align: right"><strong>1</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<h2 id="what-formalization-surfaced">What Formalization Surfaced</h2>
+
+<ol>
+  <li>
+<strong>Zero-weight Huffman entropy boundary (Reduction Trees, Prop. 4.4):</strong> When a zero-variance leaf must be retained for weights <code class="language-plaintext highlighter-rouge">(1, 0)</code>, every full two-leaf binary tree places both leaves at depth <code class="language-plaintext highlighter-rouge">1</code>, giving weighted cost <code class="language-plaintext highlighter-rouge">1</code> at zero entropy and refuting the unqualified strict upper bound (<code class="language-plaintext highlighter-rouge">Atlas.Trees.zero_weight_obstruction</code>). <code class="language-plaintext highlighter-rouge">Atlas.Trees.Code.huffman_entropy</code> proves Huffman optimality allowing zero weights and establishes the strict entropy upper bound under strictly positive weights.</li>
+  <li>
+<strong>Certified rational Jacobi convergence vs. fixed-precision stagnation:</strong> For any fixed rational angle precision <code class="language-plaintext highlighter-rouge">b</code>, <code class="language-plaintext highlighter-rouge">JacobiStagnation</code> constructs a symmetric <code class="language-plaintext highlighter-rouge">2 × 2</code> matrix whose squared off-diagonal residual stays at <code class="language-plaintext highlighter-rouge">8</code> for every plane budget. <code class="language-plaintext highlighter-rouge">JacobiSolve.solveTolerance</code> computes input-dependent bit-length caps <code class="language-plaintext highlighter-rouge">(b, F)</code> from <code class="language-plaintext highlighter-rouge">(M, ε)</code> that guarantee residual norm and sorted eigenvalue errors at most <code class="language-plaintext highlighter-rouge">ε</code>, together with eigenspace projector convergence across repeated eigenvalues.</li>
+  <li>
+<strong>End-to-end Boolean gate accounting over 24 scalar networks:</strong> <code class="language-plaintext highlighter-rouge">BitCostScalar</code> proves exact output correctness and Boolean gate counts (charging one gate per <code class="language-plaintext highlighter-rouge">AND</code>, <code class="language-plaintext highlighter-rouge">OR</code>, <code class="language-plaintext highlighter-rouge">XOR</code>, and <code class="language-plaintext highlighter-rouge">NOT</code>) across 24 natural, Euclidean, integer-root, and canonical rational opcodes. <code class="language-plaintext highlighter-rouge">ExecEndToEnd</code> instruments the rational ellipsoid and heavy-row solvers directly, deriving polynomial gate guarantees from the input bit payload alone without external intermediate-operand promises.</li>
+  <li>
+<strong>Tape-machine vs. certificate-verifier equivalence:</strong> <code class="language-plaintext highlighter-rouge">VerifierEquivalence</code> proves <code class="language-plaintext highlighter-rouge">MachineNP L ↔ StreamNP L</code> on binary strings and <code class="language-plaintext highlighter-rouge">EncodedVerifier</code> extends equivalence to typed <code class="language-plaintext highlighter-rouge">Fast</code> encoders, while <code class="language-plaintext highlighter-rouge">WireDiagonal</code> and <code class="language-plaintext highlighter-rouge">WireBoundary</code> prove by diagonalization that unrestricted compilation fails when quantifying over arbitrary prefix-free <code class="language-plaintext highlighter-rouge">Wire</code> encodings (<code class="language-plaintext highlighter-rouge">unrestricted_equivalence_false</code>).</li>
+</ol>
+
+<h2 id="formalized-manuscripts">Formalized Manuscripts</h2>
+
+<ul>
+  <li>P. Sao, N. Miniskar, P. Valero-Lara, K. Teranishi, S. Seal. <em>Product-Aware Deterministic Rounding for Quantized Matrix Multiplication.</em> arXiv:2609.31641, 2026 <a class="citation" href="#sao2026rounding">(Sao et al., 2026)</a>.</li>
+  <li>P. Sao, N. Miniskar, P. Valero-Lara, K. Teranishi, S. Seal. <em>A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products.</em> arXiv:2609.05641, 2026 <a class="citation" href="#sao2026nuclearnorm">(Sao et al., 2026)</a>.</li>
+  <li>P. Sao, N. Miniskar, P. Valero-Lara, K. Teranishi, S. Seal. <em>A Second-Moment Theory for Floating-Point Reduction Trees.</em> arXiv:2607.18758, 2026 <a class="citation" href="#sao2026secondmoment">(Sao et al., 2026)</a>.</li>
+  <li>P. Sao, N. Miniskar, P. Valero-Lara, K. Teranishi, S. Seal. <em>Contraction-Gauge Preconditioning for Quantized Matrix Multiplication.</em> arXiv:2607.18745, 2026 <a class="citation" href="#sao2026contraction">(Sao et al., 2026)</a>.</li>
+</ul>
+
+  </article>
+
+  
+    <h2>References</h2>
+    <div class="publications">
+      <h2 class="bibliography">2026</h2>
+<ol class="bibliography">
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  <div id="sao2026rounding" class="col-12">
+    <!-- Title -->
+    <div class="title">Product-Aware Deterministic Rounding for Quantized Matrix Multiplication</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Piyush
+            Sao</em>, Narasinga
+            Miniskar, Pedro
+            Valero-Lara, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = $(this);
+              element.attr('title', '');
+              var more_authors_text = element.text() == '2 more authors' ? 'Keita Teranishi, Sudip Seal' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.html(more_authors_text.substring(0, cursorPosition + 1));
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>arXiv preprint arXiv:2609.31641</em>,  Sep 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+      
+        <a href="https://arxiv.org/abs/2609.31641" class="btn btn-sm z-depth-0" role="button" aria-label="arXiv: Product-Aware Deterministic Rounding for Quantized Matrix Multiplication" rel="external nofollow noopener" target="_blank">arXiv</a>
+      
+      
+      
+        
+        
+        
+        
+        <a href="https://piyushsao.org/forsee/" class="btn btn-sm z-depth-0" role="button" aria-label="FORSEE (Lean 4): Product-Aware Deterministic Rounding for Quantized Matrix Multiplication">FORSEE (Lean 4)</a>
+      
+      
+        
+        
+        
+        <a href="https://arxiv.org/pdf/2609.31641" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Product-Aware Deterministic Rounding for Quantized Matrix Multiplication" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/gauge-floors" class="btn btn-sm z-depth-0" role="button" aria-label="Code: Product-Aware Deterministic Rounding for Quantized Matrix Multiplication" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+      
+        
+        <a href="https://piyushsao.org/gauge-floors/" class="btn btn-sm z-depth-0" role="button" aria-label="Project page: Product-Aware Deterministic Rounding for Quantized Matrix Multiplication">
+          Project page
+        </a>
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  <div id="sao2026nuclearnorm" class="col-12">
+    <!-- Title -->
+    <div class="title">A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Piyush
+            Sao</em>, Narasinga
+            Miniskar, Pedro
+            Valero-Lara, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = $(this);
+              element.attr('title', '');
+              var more_authors_text = element.text() == '2 more authors' ? 'Keita Teranishi, Sudip Seal' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.html(more_authors_text.substring(0, cursorPosition + 1));
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>arXiv preprint arXiv:2609.05641</em>,  Sep 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+      
+        <a href="https://arxiv.org/abs/2609.05641" class="btn btn-sm z-depth-0" role="button" aria-label="arXiv: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products" rel="external nofollow noopener" target="_blank">arXiv</a>
+      
+      
+      
+        
+        
+        
+        
+        <a href="https://piyushsao.org/forsee/" class="btn btn-sm z-depth-0" role="button" aria-label="FORSEE (Lean 4): A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products">FORSEE (Lean 4)</a>
+      
+      
+        
+        
+        
+        <a href="https://arxiv.org/pdf/2609.05641" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/gauge-floors" class="btn btn-sm z-depth-0" role="button" aria-label="Code: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+      
+        
+        <a href="https://piyushsao.org/gauge-floors/" class="btn btn-sm z-depth-0" role="button" aria-label="Project page: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products">
+          Project page
+        </a>
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  <div id="sao2026secondmoment" class="col-12">
+    <!-- Title -->
+    <div class="title">A Second-Moment Theory for Floating-Point Reduction Trees</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Piyush
+            Sao</em>, Narasinga
+            Miniskar, Pedro
+            Valero-Lara, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = $(this);
+              element.attr('title', '');
+              var more_authors_text = element.text() == '2 more authors' ? 'Keita Teranishi, Sudip Seal' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.html(more_authors_text.substring(0, cursorPosition + 1));
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>arXiv preprint arXiv:2607.18758</em>,  Jul 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+      
+        <a href="https://arxiv.org/abs/2607.18758" class="btn btn-sm z-depth-0" role="button" aria-label="arXiv: A Second-Moment Theory for Floating-Point Reduction Trees" rel="external nofollow noopener" target="_blank">arXiv</a>
+      
+      
+      
+      
+        
+        
+        
+        <a href="https://arxiv.org/pdf/2607.18758" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: A Second-Moment Theory for Floating-Point Reduction Trees" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/forsee" class="btn btn-sm z-depth-0" role="button" aria-label="Code: A Second-Moment Theory for Floating-Point Reduction Trees" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+      
+        
+        <a href="https://piyushsao.org/forsee/" class="btn btn-sm z-depth-0" role="button" aria-label="FORSEE (Lean 4): A Second-Moment Theory for Floating-Point Reduction Trees">
+          FORSEE (Lean 4)
+        </a>
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  <div id="sao2026contraction" class="col-12">
+    <!-- Title -->
+    <div class="title">Contraction-Gauge Preconditioning for Quantized Matrix Multiplication</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Piyush
+            Sao</em>, Narasinga
+            Miniskar, Pedro
+            Valero-Lara, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = $(this);
+              element.attr('title', '');
+              var more_authors_text = element.text() == '2 more authors' ? 'Keita Teranishi, Sudip Seal' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.html(more_authors_text.substring(0, cursorPosition + 1));
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>arXiv preprint arXiv:2607.18745</em>,  Jul 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+      
+        <a href="https://arxiv.org/abs/2607.18745" class="btn btn-sm z-depth-0" role="button" aria-label="arXiv: Contraction-Gauge Preconditioning for Quantized Matrix Multiplication" rel="external nofollow noopener" target="_blank">arXiv</a>
+      
+      
+      
+      
+        
+        
+        
+        <a href="https://arxiv.org/pdf/2607.18745" class="btn btn-sm z-depth-0" role="button" aria-label="PDF: Contraction-Gauge Preconditioning for Quantized Matrix Multiplication" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/forsee" class="btn btn-sm z-depth-0" role="button" aria-label="Code: Contraction-Gauge Preconditioning for Quantized Matrix Multiplication" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+      
+        
+        <a href="https://piyushsao.org/forsee/" class="btn btn-sm z-depth-0" role="button" aria-label="FORSEE (Lean 4): Contraction-Gauge Preconditioning for Quantized Matrix Multiplication">
+          FORSEE (Lean 4)
+        </a>
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+</ol>
+    </div>
+  
+
+  
+</div>
+
+      
+    </main>
+
+    <!-- Footer -->
+    
+  <footer class="sticky-bottom mt-5" role="contentinfo">
+    
+
+    <div class="container">
+      © Copyright 2026
+      Piyush
+      K.
+      Sao. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+      <a href="/privacy/">Privacy</a>
+      
+      
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+<!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2930004b8d7fcd0a8e00fdcfc8fc9f24"></script>
+<script defer src="/assets/js/common.js?da39b660470d1ba6e6b8bf5f37070b6e"></script>
+<script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+  
+    <!-- MathJax -->
+    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+    
+      <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script>
+      <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+    
+  
+
+
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
