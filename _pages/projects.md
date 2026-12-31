@@ -35,10 +35,7 @@ horizontal: false
           <div class="card-body">
             <h2 class="card-title">Graph500 on Frontier</h2>
             <p class="card-text">Frontier ranked first in the November 2026 breadth-first search benchmark.</p>
-            <p class="frontier-coverage">
-              <a class="frontier-primary" href="{{ site.data.frontier.olcf }}">OLCF announcement</a>
-              <a href="{{ site.data.frontier.hpcwire }}">HPCwire</a>
-            </p>
+            <p class="frontier-coverage">{% include frontier_links.liquid stacked=true %}</p>
           </div>
         </div>
       </div>

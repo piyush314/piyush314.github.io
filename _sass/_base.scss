@@ -866,7 +866,7 @@ footer.sticky-bottom {
     position: relative;
   }
 
-  .frontier-primary::before {
+  .frontier-coverage > a:first-child::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -877,7 +877,7 @@ footer.sticky-bottom {
   }
 
   .grid-item > a:focus-visible,
-  .frontier-primary:focus-visible::before {
+  .frontier-coverage > a:first-child:focus-visible::before {
     outline: 2px solid var(--global-theme-color);
     outline-offset: 3px;
   }
