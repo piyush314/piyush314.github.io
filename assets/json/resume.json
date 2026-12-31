@@ -410,6 +410,14 @@
       "url": ""
     },
     {
+      "name": "A supernodal all-pairs shortest path algorithm",
+      "publisher": "Proceedings of the 25th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
+      "releaseDate": "2020-02-19",
+      "authors": "Sao, Piyush; Kannan, Ramakrishnan; Gera, Prasun; Vuduc, Richard",
+      "pages": "250–261",
+      "url": "https://doi.org/10.1145/3332466.3374533"
+    },
+    {
       "name": "Traversing large graphs on GPUs with unified memory",
       "publisher": "Proceedings of the VLDB Endowment",
       "releaseDate": "2020-01-01",
@@ -424,14 +432,6 @@
       "authors": "Kannan, Ramakrishnan; Sao, Piyush; Lu, Hao; Herrmannova, Drahomira; Thakkar, Vijay; Patton, Robert; Vuduc, Richard; Potok, Thomas",
       "pages": "1–13",
       "url": "https://www.osti.gov/servlets/purl/1798621"
-    },
-    {
-      "name": "A supernodal all-pairs shortest path algorithm",
-      "publisher": "Proceedings of the 25th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
-      "releaseDate": "2020-01-01",
-      "authors": "Sao, Piyush; Kannan, Ramakrishnan; Gera, Prasun; Vuduc, Richard",
-      "pages": "250–261",
-      "url": "/assets/pdf/publications/sao2020ppopp-apsp.pdf"
     },
     {
       "name": "A Communication-avoiding 3D Sparse Triangular Solve Algorithm",
@@ -632,6 +632,6 @@
   "meta": {
     "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-30T19:51:34Z"
+    "lastModified": "2026-12-31T10:06:08Z"
   }
 }

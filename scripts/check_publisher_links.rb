@@ -13,12 +13,14 @@ def fetch(url, *options)
 end
 
 # The chapter's DOI resolver and the article's landing page share a publisher.
-acm_doi = '10.1145/3431379.3460651'
-citations = {
-  "https://doi.org/#{acm_doi}" => acm_doi,
+acm_dois = %w[
+  10.1145/3431379.3460651
+  10.1145/3332466.3374533
+]
+citations = acm_dois.to_h { |doi| ["https://doi.org/#{doi}", doi] }.merge(
   'https://doi.org/10.1007/978-3-030-43229-4_46' => '10.1007/978-3-030-43229-4_46',
   'https://www.nature.com/articles/d41586-024-04028-3' => '10.1038/d41586-024-04028-3'
-}
+)
 
 pages = Dir.glob('_site/**/*.html').map { |file| File.read(file) }
 citations.each do |url, doi|
@@ -28,7 +30,7 @@ citations.each do |url, doi|
   code, destination = result.split(' ', 2)
   next if code&.start_with?('2')
   # Only accept ACM's bot challenge after a successful redirect to the exact paper.
-  acm = doi == acm_doi
+  acm = acm_dois.include?(doi)
   if acm
     abort "Unexpected response for #{url}" unless code == '403' && destination == "https://dl.acm.org/doi/#{doi}"
   else

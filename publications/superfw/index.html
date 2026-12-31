@@ -1,0 +1,2927 @@
+---
+layout: none
+permalink: /publications/superfw/
+last_modified_at: 2026-12-31
+title: "SuperFW: A Supernodal All-Pairs Shortest Path Algorithm"
+description: "Explore SuperFW with interactive nested-dissection labs and charts from the PPoPP 2020 paper on exploiting sparse direct solver structure in Floyd-Warshall."
+citation_pdf: /assets/pdf/publications/sao2020ppopp-apsp.pdf
+paper:
+  title: "A Supernodal All-Pairs Shortest Path Algorithm"
+  authors:
+    - Piyush Sao
+    - Ramakrishnan Kannan
+    - Prasun Gera
+    - Richard Vuduc
+  conference: "Proceedings of the 25th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP '20)"
+  published: "2020-02-19"
+  doi: "10.1145/3332466.3374533"
+  abstract: >-
+    SuperFW exploits input graph sparsity in the Floyd-Warshall all-pairs shortest path algorithm by importing
+    nested-dissection ordering, symbolic analysis, supernodal block-sparse traversal, and elimination-tree parallelism
+    from sparse Cholesky factorization. Reordering reduces asymptotic work from O(n^3) to O(n^2|S|) for top-level vertex
+    separator S while running dense min-plus matrix-multiply kernels on supernodes. On a 32-core dual-socket Intel Haswell
+    system, SuperFW runs up to 123x faster than multithreaded blocked Floyd-Warshall and up to 52x faster than multithreaded Dijkstra.
+---
+
+{% assign companion_url = page.url | replace: 'index.html', '' | absolute_url %} {% assign paper_url = companion_url | append: 'paper.pdf' %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta name="author" content="{{ page.paper.authors | join: ', ' | escape }}" />
+    <meta name="citation_title" content="{{ page.paper.title | escape }}" />
+    {% for author in page.paper.authors %}
+    <meta name="citation_author" content="{{ author | escape }}" />
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.paper.published | replace: '-', '/' }}" />
+    <meta name="citation_conference_title" content="{{ page.paper.conference | escape }}" />
+    <meta name="citation_doi" content="{{ page.paper.doi | escape }}" />
+    <meta name="citation_pdf_url" content="{{ paper_url | escape }}" />
+    {% if site.enable_google_verification %}
+    <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}" />
+    {% endif %}
+    <link rel="canonical" href="{{ companion_url | escape }}" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:site_name" content="{{ site.title | escape }}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{{ page.title | escape }} | {{ site.title | escape }}" />
+    <meta property="og:description" content="{{ page.description | escape }}" />
+    <meta property="og:url" content="{{ companion_url | escape }}" />
+    <meta property="og:image" content="{{ site.og_image | absolute_url | escape }}" />
+    <meta property="og:locale" content="{{ site.lang | escape }}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{ page.title | escape }}" />
+    <meta name="twitter:description" content="{{ page.description | escape }}" />
+    <meta name="twitter:image" content="{{ site.og_image | absolute_url | escape }}" />
+    {% if site.x_username %}
+    <meta name="twitter:site" content="@{{ site.x_username | escape }}" />
+    <meta name="twitter:creator" content="@{{ site.x_username | escape }}" />
+    {% endif %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": {{ page.title | jsonify }},
+        "headline": {{ page.paper.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "url": {{ companion_url | jsonify }},
+        "isPartOf": { "@id": {{ '/#website' | absolute_url | jsonify }} },
+        "mainEntity": {
+          "@type": "ScholarlyArticle",
+          "@id": {{ companion_url | append: '#paper' | jsonify }},
+          "headline": {{ page.paper.title | jsonify }},
+          "abstract": {{ page.paper.abstract | jsonify }},
+          "datePublished": {{ page.paper.published | jsonify }},
+          "author": [
+            {% for author in page.paper.authors %}
+              { "@type": "Person", "name": {{ author | jsonify }}{% if forloop.first %}, "@id": {{ '/#person' | absolute_url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ],
+          "isPartOf": {
+            "@type": "CreativeWork",
+            "name": {{ page.paper.conference | jsonify }}
+          },
+          "sameAs": ["https://doi.org/{{ page.paper.doi }}"],
+          "encoding": {
+            "@type": "MediaObject",
+            "encodingFormat": "application/pdf",
+            "contentUrl": {{ paper_url | jsonify }}
+          }
+        }
+      }
+    </script>
+    {% include scripts/google-analytics.liquid %}
+    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/libs/katex-0.18.2/katex.min.css" />
+    <script defer src="/assets/libs/katex-0.18.2/katex.min.js"></script>
+    <script defer src="/assets/libs/katex-0.18.2/contrib/auto-render.min.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+
+        /* Page and surfaces */
+        --background: #ffffff;
+        --surface-container-low: #f7f7f7;
+        --surface-container: #f2f2f2;
+        --surface-container-high: #ececec;
+
+        /* Ink */
+        --on-surface: #121212;
+        --on-surface-variant: #5f5f5f;
+
+        /* Rules */
+        --outline: #8a8a8a;
+        --outline-variant: #e3e3e3;
+
+        /* Accents */
+        --primary: #121212;
+        --on-primary: #ffffff;
+        --primary-container: #e8e8e8;
+        --on-primary-container: #121212;
+        --secondary: #1f5fa8;
+        --tertiary: #b43c0b;
+        --error: #b42318;
+        --on-error: #ffffff;
+
+        /* Data series, in order of use */
+        --data-1: #bd480a;
+        --data-2: #2f6db5;
+        --data-3: #12644e;
+        --data-4: #8e5bb5;
+        --data-context: #c4c4c4;
+
+        /* Fonts */
+        --font-headline: "Schibsted Grotesk", sans-serif;
+        --font-body: "Newsreader", serif;
+        --font-label: "Roboto Mono", monospace;
+
+        /* Shape */
+        --rounded: 0.25rem;
+        --rounded-lg: 0;
+        --rounded-full: 0.25rem;
+
+        /* Style effects */
+        --ink-rule: 1px solid var(--on-surface);
+        --hairline: 1px solid var(--outline-variant);
+        --grid-dash: 2 3;
+        --story-stroke: 3px;
+        --compare-stroke: 2px;
+        --context-stroke: 1.4px;
+        --bar-height: 6px;
+        --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+        --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+        /* Semantic & derived tints */
+        --positive: var(--data-3);
+        --warning: #b45309;
+        --focus: var(--primary);
+        --tint-1: color-mix(in srgb, var(--data-1) 12%, var(--background));
+        --tint-2: color-mix(in srgb, var(--data-2) 12%, var(--background));
+        --tint-3: color-mix(in srgb, var(--data-3) 12%, var(--background));
+        --tint-4: color-mix(in srgb, var(--data-4) 12%, var(--background));
+        --tint-error: color-mix(in srgb, var(--error) 10%, var(--background));
+        --hover-ink: color-mix(in srgb, var(--primary) 86%, var(--background));
+
+        /* Narrative type scale */
+        --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.75rem);
+        --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+        --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+        --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+        --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+        /* Spacing scale (4pt base) */
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2.5rem;
+        --space-2xl: 4rem;
+        --space-3xl: 5.5rem;
+
+        /* Motion */
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+        --dur-micro: 120ms;
+        --dur-short: 220ms;
+        --dur-long: 420ms;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        overflow-x: clip;
+        margin: 0;
+        padding: 0;
+        background: var(--background);
+        color: var(--on-surface);
+        font-family: var(--font-body);
+        font-size: var(--body-size);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        position: static !important;
+      }
+
+      .page-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+        padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+        max-width: 1120px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .page-grid * {
+        min-width: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .paper-links {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.75rem;
+        border-bottom: var(--ink-rule);
+        font: 600 0.83rem/1.4 var(--font-headline);
+      }
+      .paper-links div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.15rem;
+      }
+      .paper-links a,
+      .sources-footer a {
+        color: var(--on-surface);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.23em;
+      }
+      .paper-links a:hover,
+      .sources-footer a:hover {
+        color: var(--secondary);
+      }
+      .paper-links .back-link {
+        text-decoration: none;
+        color: var(--secondary);
+      }
+      .paper-links .back-link:hover {
+        text-decoration: underline;
+      }
+      .paper-links a:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 4px;
+      }
+
+      .prose-col {
+        max-width: 65ch;
+      }
+      .prose-col a,
+      .impact-callout a {
+        color: var(--secondary);
+        text-underline-offset: 0.18em;
+      }
+
+      .kicker {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tertiary);
+        margin: 0 0 var(--space-sm) 0;
+      }
+
+      .act-kicker {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--on-surface-variant);
+        padding-top: var(--space-md);
+        border-top: var(--ink-rule);
+        margin: var(--space-2xl) 0 var(--space-sm) 0;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+      }
+
+      .act-tag {
+        color: var(--tertiary);
+        font-weight: 500;
+      }
+
+      h1,
+      h2 {
+        text-wrap: balance;
+      }
+
+      h1 {
+        font-family: var(--font-headline);
+        font-weight: 800;
+        font-size: var(--display-size);
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        margin: 0 0 var(--space-md) 0;
+        color: var(--on-surface);
+      }
+
+      h1 .paper-subtitle {
+        display: block;
+        font-size: var(--subhead-size);
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        max-width: 48ch;
+        margin-top: var(--space-md);
+        color: var(--on-surface-variant);
+      }
+
+      h2 {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        font-size: var(--headline-size);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin: 0 0 var(--space-md) 0;
+        color: var(--on-surface);
+      }
+
+      h3 {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--subhead-size);
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        margin: var(--space-xl) 0 var(--space-sm) 0;
+        color: var(--on-surface);
+      }
+
+      .deck {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-weight: 400;
+        font-size: calc(var(--body-size) * 1.08);
+        line-height: 1.48;
+        color: var(--on-surface-variant);
+        margin: 0 0 var(--space-md) 0;
+        max-width: 62ch;
+      }
+
+      .byline {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        padding-top: var(--space-md);
+        border-top: var(--hairline);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm) var(--space-lg);
+        margin-bottom: var(--space-lg);
+      }
+
+      p {
+        margin: 0 0 var(--space-md) 0;
+        max-width: 65ch;
+      }
+
+      code {
+        font-family: var(--font-label);
+        font-size: 0.88em;
+      }
+
+      .impact-callout {
+        background: var(--surface-container-low);
+        border-top: var(--ink-rule);
+        border-bottom: var(--hairline);
+        border-left: 3px solid var(--tertiary);
+        padding: var(--space-lg);
+        margin: var(--space-xl) 0;
+        max-width: 78ch;
+      }
+      .impact-callout .kicker {
+        margin-bottom: var(--space-xs);
+      }
+      .impact-callout h3 {
+        margin: 0 0 var(--space-sm) 0;
+      }
+      .impact-callout ul {
+        margin: var(--space-sm) 0 var(--space-md);
+        padding-left: 1.3em;
+      }
+      .impact-callout li + li {
+        margin-top: var(--space-sm);
+      }
+      .impact-callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      .ocar-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+        gap: var(--space-md);
+        border-top: var(--hairline);
+        border-bottom: var(--hairline);
+        padding: var(--space-md) 0;
+        margin: var(--space-lg) 0 0;
+      }
+
+      .ocar-link {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        text-decoration: none;
+        color: var(--on-surface);
+        padding: var(--space-xs) var(--space-sm) var(--space-xs) 0;
+        min-height: 44px;
+        transition: opacity var(--dur-micro) var(--ease-out);
+      }
+      .ocar-link:hover {
+        opacity: 0.72;
+      }
+      .ocar-step {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 500;
+      }
+      .ocar-title {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: 0.95rem;
+        line-height: 1.25;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+        gap: var(--space-lg);
+        margin: var(--space-lg) 0;
+      }
+      .stat {
+        border-top: var(--ink-rule);
+        padding-top: var(--space-sm);
+        border-radius: var(--rounded-lg);
+        display: flex;
+        flex-direction: column;
+      }
+      .stat-label {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--on-surface-variant);
+        margin-bottom: var(--space-xs);
+      }
+      .figure-value {
+        font-family: var(--font-label);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        font-size: clamp(1.55rem, 1.25rem + 1.15vw, 2.2rem);
+        line-height: 1.1;
+        color: var(--on-surface);
+      }
+      .stat-delta {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--tertiary);
+        margin-top: var(--space-xs);
+        line-height: 1.35;
+      }
+      .stat-delta.compare {
+        color: var(--secondary);
+      }
+      .stat-delta.neutral {
+        color: var(--on-surface-variant);
+      }
+      .stat-bar {
+        height: var(--bar-height);
+        background: var(--surface-container-high);
+        margin-top: auto;
+        padding-top: 0;
+        overflow: hidden;
+      }
+      .stat-bar > span {
+        display: block;
+        height: 100%;
+        background: var(--data-1);
+        transition: width var(--dur-long) var(--ease-out);
+      }
+      .stat-bar > span.compare {
+        background: var(--data-2);
+      }
+      .stat-bar > span.positive {
+        background: var(--positive);
+      }
+
+      .figure-block {
+        margin: var(--space-lg) 0 var(--space-xl);
+        padding-top: var(--space-md);
+        border-top: var(--hairline);
+        container-type: inline-size;
+      }
+
+      .figure-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        margin-bottom: var(--space-md);
+      }
+
+      .chart-title {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: var(--subhead-size);
+        line-height: 1.2;
+        margin: 0 0 var(--space-xs) 0;
+        color: var(--on-surface);
+      }
+
+      .chart-sub,
+      .source {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        margin: 0;
+      }
+
+      .source {
+        margin-top: var(--space-sm);
+        line-height: 1.45;
+      }
+
+      .controls-panel {
+        background: var(--surface-container-low);
+        padding: var(--space-md);
+        margin-bottom: var(--space-md);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        align-items: flex-end;
+        border-top: var(--hairline);
+        border-bottom: var(--hairline);
+      }
+
+      .vertex-controls {
+        flex: 1 1 280px;
+      }
+
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+
+      .control-label {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 500;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        align-items: center;
+      }
+
+      button,
+      .tab-btn {
+        font-family: var(--font-headline);
+        font-weight: 600;
+        font-size: 0.875rem;
+        min-height: 44px;
+        padding: 0 var(--space-md);
+        border-radius: var(--rounded);
+        cursor: pointer;
+        border: 1px solid var(--outline);
+        background: var(--background);
+        color: var(--on-surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-xs);
+        max-width: 100%;
+        transition:
+          background-color var(--dur-micro) var(--ease-out),
+          color var(--dur-micro) var(--ease-out);
+      }
+
+      button:hover:not(:disabled):not(.active) {
+        background: var(--surface-container);
+      }
+
+      button.primary {
+        background: var(--primary);
+        color: var(--on-primary);
+        border-color: var(--primary);
+      }
+      button.primary:hover:not(:disabled) {
+        background: var(--hover-ink);
+      }
+
+      button.active,
+      .tab-btn[aria-pressed="true"] {
+        background: var(--primary);
+        color: var(--on-primary);
+        border-color: var(--primary);
+      }
+      button.active:hover:not(:disabled) {
+        background: var(--hover-ink);
+        color: var(--on-primary);
+      }
+
+      button:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      select,
+      input[type="search"] {
+        font-family: var(--font-label);
+        font-size: 0.875rem;
+        min-height: 44px;
+        padding: var(--space-xs) var(--space-md);
+        border: 1px solid var(--outline);
+        border-radius: var(--rounded);
+        background: var(--background);
+        color: var(--on-surface);
+        font-variant-numeric: tabular-nums;
+        max-width: 100%;
+      }
+
+      input[type="range"] {
+        min-height: 44px;
+        accent-color: var(--data-1);
+        cursor: pointer;
+        min-width: 180px;
+      }
+
+      .mono-chip {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        background: var(--surface-container);
+        color: var(--on-surface-variant);
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--rounded-full);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        font-variant-numeric: tabular-nums;
+      }
+      .mono-chip.story {
+        background: var(--tint-1);
+        color: var(--tertiary);
+      }
+      .mono-chip.compare {
+        background: var(--tint-2);
+        color: var(--secondary);
+      }
+      .mono-chip.good {
+        background: var(--tint-3);
+        color: var(--positive);
+      }
+
+      .split-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+        gap: var(--space-xl);
+        align-items: start;
+      }
+
+      .triple-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-lg);
+        align-items: start;
+      }
+
+      @container (max-width: 860px) {
+        .triple-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @container (max-width: 760px) {
+        .split-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .matrix-wrap {
+        overflow-x: auto;
+      }
+
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var(--font-label);
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      table.data-table th {
+        text-align: left;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        padding: var(--space-sm);
+        border-bottom: var(--ink-rule);
+      }
+
+      table.data-table td {
+        padding: var(--space-sm);
+        border-bottom: var(--hairline);
+        color: var(--on-surface);
+      }
+
+      table.data-table th.num,
+      table.data-table td.num {
+        text-align: right;
+      }
+
+      .dist-matrix {
+        border-collapse: collapse;
+        font-family: var(--font-label);
+        font-variant-numeric: tabular-nums;
+        width: 100%;
+        max-width: 480px;
+      }
+      .dist-matrix th,
+      .dist-matrix td {
+        text-align: center;
+        border: 1px solid var(--outline-variant);
+        padding: 0;
+      }
+      .dist-matrix th {
+        background: var(--surface-container-low);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        padding: var(--space-xs);
+        font-weight: 500;
+      }
+      .dist-matrix th.k-active {
+        background: var(--tint-1);
+        color: var(--tertiary);
+        font-weight: 700;
+      }
+      .cell-btn {
+        width: 100%;
+        min-height: 44px;
+        border: none;
+        border-radius: 0;
+        background: var(--background);
+        font-family: var(--font-label);
+        font-size: 0.84rem;
+        font-weight: 400;
+        padding: 2px;
+        color: var(--on-surface);
+      }
+      .cell-btn:hover {
+        background: var(--surface-container-low);
+      }
+      .cell-btn.inf-cell {
+        color: var(--on-surface-variant);
+        background: var(--surface-container-low);
+      }
+      .cell-btn.fillin-cell {
+        background: var(--tint-2);
+        color: var(--secondary);
+      }
+      .cell-btn.row-k,
+      .cell-btn.col-k {
+        background: var(--tint-1);
+      }
+      .cell-btn.selected {
+        box-shadow: inset 0 0 0 2px var(--primary);
+        font-weight: 700;
+      }
+      .cell-btn.updated {
+        background: var(--tint-1);
+        color: var(--tertiary);
+        font-weight: 700;
+      }
+
+      .formula-callout {
+        background: var(--surface-container-low);
+        border-left: 3px solid var(--primary);
+        padding: var(--space-md);
+        margin-top: var(--space-md);
+        font-family: var(--font-label);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .formula-callout.story {
+        border-left-color: var(--data-1);
+      }
+      .formula-callout.compare {
+        border-left-color: var(--data-2);
+      }
+      .formula-callout.good {
+        border-left-color: var(--positive);
+      }
+
+      .chart-container {
+        width: 100%;
+        position: relative;
+        overflow-x: auto;
+        margin: var(--space-sm) 0;
+        scrollbar-width: thin;
+      }
+      .chart-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: hidden;
+      }
+      #fig6-svg {
+        min-width: 680px;
+      }
+
+      .label-story {
+        fill: var(--tertiary);
+        font-family: var(--font-label);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .label-compare {
+        fill: var(--secondary);
+        font-family: var(--font-label);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .tick-label {
+        fill: var(--on-surface-variant);
+        font-family: var(--font-label);
+        font-size: 12px;
+      }
+      .gridline {
+        stroke: var(--outline-variant);
+        stroke-width: 1;
+        stroke-dasharray: var(--grid-dash);
+      }
+      .baseline {
+        stroke: var(--on-surface);
+        stroke-width: 1;
+      }
+      .threshold-line {
+        stroke: var(--on-surface-variant);
+        stroke-width: 1.25;
+        stroke-dasharray: 4 4;
+      }
+
+      .spec-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: var(--space-md);
+        background: var(--surface-container-low);
+        padding: var(--space-md);
+        border-top: var(--ink-rule);
+        border-bottom: var(--hairline);
+        margin: var(--space-lg) 0;
+      }
+      .spec-item-label {
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--on-surface-variant);
+      }
+      .spec-item-val {
+        font-family: var(--font-label);
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--on-surface);
+        margin-top: var(--space-xs);
+        font-variant-numeric: tabular-nums;
+      }
+      .spec-item-sub {
+        font-family: var(--font-label);
+        font-size: 0.75rem;
+        color: var(--on-surface-variant);
+      }
+
+      .chart-key {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1em;
+        row-gap: 0.25em;
+        margin: 0.45rem 0;
+        font: 0.8rem/1.45 var(--font-label);
+      }
+      .chart-key b {
+        font: 1em sans-serif;
+      }
+      .chart-values summary {
+        cursor: pointer;
+        color: var(--secondary);
+        font: 0.82rem/1.4 var(--font-label);
+        padding: 0.55rem 0;
+      }
+      .chart-values table {
+        font-size: 0.8rem;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      .chart-values caption {
+        text-align: left;
+        font-family: var(--font-label);
+        padding-bottom: 0.45rem;
+        line-height: 1.4;
+      }
+      .chart-values th,
+      .chart-values td {
+        white-space: nowrap;
+        text-align: right;
+      }
+      .chart-values table th {
+        text-transform: none;
+        letter-spacing: normal;
+      }
+      .chart-values th[scope="row"] {
+        font-weight: 500;
+        text-align: left;
+      }
+      .chart-values .matrix-wrap {
+        max-height: 22rem;
+      }
+
+      .heat-peak {
+        background: var(--tint-1);
+        color: var(--tertiary);
+        font-weight: 600;
+      }
+      .heat-good {
+        background: var(--tint-3);
+        color: var(--positive);
+        font-weight: 600;
+      }
+      .heat-warn {
+        background: var(--surface-container);
+        color: var(--on-surface-variant);
+      }
+
+      .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0.35em 0;
+      }
+
+      footer.sources-footer {
+        border-top: var(--ink-rule);
+        padding-top: var(--space-lg);
+        margin-top: var(--space-2xl);
+        font-family: var(--font-label);
+        font-size: var(--label-size);
+        color: var(--on-surface-variant);
+        line-height: 1.6;
+        display: grid;
+        gap: var(--space-sm);
+      }
+
+      @media (max-width: 640px) {
+        .page-grid {
+          padding: var(--space-md);
+          gap: var(--space-lg);
+        }
+        .paper-links {
+          font-size: 0.78rem;
+          margin-bottom: 1.25rem;
+        }
+        .paper-links div {
+          gap: 0.65rem 0.85rem;
+        }
+        .ocar-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.7rem;
+        }
+        .ocar-title {
+          font-size: 0.9rem;
+        }
+        .ocar-link {
+          padding: 0;
+        }
+        .figure-header {
+          align-items: flex-start;
+        }
+        .controls-panel {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .vertex-controls {
+          flex: auto;
+        }
+        input[type="range"] {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-grid">
+      <!-- HEADER / OPENING HOOK -->
+      <header>
+        <nav class="paper-links" aria-label="Paper and related resources">
+          <a class="back-link" href="/publications/">← Piyush K. Sao / Publications</a>
+          <div>
+            <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Paper (PDF)</a>
+            <a href="https://doi.org/{{ page.paper.doi }}">DOI</a>
+            <a href="/publications/parallelfw/">ParallelFW (HPDC ’21)</a>
+            <a href="/projects/6_knowledgegraphs/">Knowledge Graphs</a>
+          </div>
+        </nav>
+
+        <p class="kicker">PPoPP ’20 · Sparse graph algorithms on multicore CPUs</p>
+        <h1>SuperFW <span class="paper-subtitle">Importing sparse Cholesky machinery into all-pairs shortest paths</span></h1>
+        <p class="deck">
+          Classic Floyd–Warshall runs at dense matrix-multiply speed, yet wastes cubic work on sparse graphs. Repeated Dijkstra saves work, yet
+          starves SIMD vector units inside priority queues. What happens when you reorder and block a graph like a sparse linear system?
+        </p>
+        <div class="byline">
+          <span>{{ page.paper.authors | array_to_sentence_string | escape }}</span>
+          <span>Oak Ridge National Laboratory &amp; Georgia Institute of Technology</span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Vs. Blocked Floyd–Warshall</div>
+            <div class="figure-value">Up to 123×</div>
+            <div class="stat-delta neutral">On <code>OPF_6000</code> by cutting work from $O(n^3)$ to $O(n^2|S|)$ via nested dissection.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Vs. Multithreaded Dijkstra</div>
+            <div class="figure-value">Up to 52×</div>
+            <div class="stat-delta neutral">On <code>net4-1</code> using cache-blocked <code>SemiringGemm</code> on 32 cores.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">32-Core Strong Scaling</div>
+            <div class="figure-value">2.1× from eTree</div>
+            <div class="stat-delta neutral">
+              On <code>USpowerGrid</code>, elimination-tree parallelism raises the 32-core speedup from 3.8× to 8.0×.
+            </div>
+          </div>
+        </div>
+
+        <nav class="ocar-nav" aria-label="In this article">
+          <a class="ocar-link" href="#opening"><span class="ocar-step">01</span><span class="ocar-title">Why vertex order controls fill-in</span></a>
+          <a class="ocar-link" href="#challenge"
+            ><span class="ocar-step">02</span><span class="ocar-title">Nested dissection &amp; supernodes</span></a
+          >
+          <a class="ocar-link" href="#action"><span class="ocar-step">03</span><span class="ocar-title">eTree parallelism &amp; complexity</span></a>
+          <a class="ocar-link" href="#resolution"><span class="ocar-step">04</span><span class="ocar-title">Results across 24 sparse graphs</span></a>
+        </nav>
+      </header>
+
+      <!-- ============================================================
+           ACT I — OPENING: FILL-IN IN TROPICAL SEMIRING
+           ============================================================ -->
+      <section id="opening">
+        <div class="act-kicker"><span class="act-tag">01 · The fill-in trap</span></div>
+        <div class="prose-col">
+          <h2>In shortest paths, $\infty$ is the sparse solver’s zero</h2>
+          <p>
+            Over the tropical min-plus semiring—where scalar addition is $x \oplus y = \min(x, y)$ and scalar multiplication is $x \otimes y = x +
+            y$—the Floyd–Warshall update $d_{ij} \gets d_{ij} \oplus (d_{ik} \otimes d_{kj})$ has the same loop and block structure as Gaussian
+            elimination. An undiscovered path ($d_{ij} = \infty$) acts just like a zero entry in sparse linear algebra: whenever either leg $d_{ik}$
+            or $d_{kj}$ is $\infty$, $d_{ik} + d_{kj} = \infty$ and no relaxation can change $d_{ij}$.
+          </p>
+          <p>
+            Yet naive Floyd–Warshall destroys that sparsity almost immediately. In Figure 1 of the paper, eliminating the two central bridge vertices
+            first connects every leaf to every other leaf after just <strong>two iterations</strong>—turning all 36 matrix entries finite and forcing
+            dense updates for the remaining steps.
+          </p>
+          <p>
+            Reverse that order—eliminating leaf subtrees first and saving the small bridge separator for last—and
+            <strong>zero new finite entries</strong>
+            appear during the first four iterations. Step through Figure 1’s exact six-vertex graph below under both orderings.
+          </p>
+        </div>
+
+        <!-- Lab 1: Figure 1 Ordering & Fill-in Explorer -->
+        <div class="figure-block" id="tool-ordering">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 1 · Watch fill-in explode—or wait until the separator</h3>
+              <p class="chart-sub">Exact 6-vertex graph from Figure 1. Compare hub-first elimination against leaf-first (separator-last) ordering.</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Vertex elimination ordering">
+              <button type="button" id="ord-hub-btn" class="active" onclick="setOrderingMode('hub')">Hub-first order (Figure 1: 1,2,3,4,5,6)</button>
+              <button type="button" id="ord-nd-btn" onclick="setOrderingMode('nd')">Separator-last order (3,4,5,6,1,2)</button>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="control-group">
+              <span class="control-label">Elimination Step (k = 0..6)</span>
+              <div class="btn-row">
+                <button type="button" onclick="stepOrderLab(-1)">Prev k</button>
+                <span class="mono-chip story" id="ord-step-badge">k = 2 · Eliminated v1, v2</span>
+                <button type="button" class="primary" onclick="stepOrderLab(1)">Next k</button>
+                <button type="button" onclick="setOrderStep(2)">Jump to k = 2</button>
+                <button type="button" onclick="setOrderStep(0)">Reset (k = 0)</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Sparsity &amp; Operation Readout</span>
+              <div class="btn-row">
+                <span class="mono-chip compare" id="ord-density-chip">Finite cells: 36 / 36 (100%)</span>
+                <span class="mono-chip good" id="ord-ops-chip">Cumulative finite relaxations: 26</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)" id="ord-graph-caption">
+                Graph G — solid lines are original edges; dashed curves are fill-in shortcuts discovered so far
+              </p>
+              <div class="chart-container">
+                <svg
+                  id="ord-graph-svg"
+                  class="chart-svg"
+                  viewBox="0 0 430 270"
+                  role="img"
+                  aria-label="Six-vertex weighted graph from Figure 1 showing original edges and discovered fill-in shortcuts"
+                ></svg>
+              </div>
+              <div class="formula-callout" id="ord-summary-box" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)">
+                Permuted <code>Dist</code> matrix — click any cell <code>(i, j)</code> to inspect its tropical update:
+              </p>
+              <div class="matrix-wrap">
+                <table class="dist-matrix" id="ord-matrix-table" aria-label="Six-by-six shortest-path distance matrix"></table>
+              </div>
+              <div class="formula-callout story" id="ord-cell-box" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="source">
+            Exact edge weights from <a href="paper.pdf#page=2">Figure 1 (PDF, p. 2)</a>: $w_{1,2}=0.3$, $w_{2,3}=w_{2,4}=0.2$, and
+            $w_{1,5}=w_{1,6}=0.6$. At $k=2$, hub-first order reproduces the paper’s dense matrix verbatim.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACT II — NESTED DISSECTION & SUPERNODAL EXTRACTION
+           ============================================================ -->
+      <section id="challenge">
+        <div class="act-kicker"><span class="act-tag">02 · Sparse direct solver machinery</span></div>
+        <div class="prose-col">
+          <h2>Turn a sparse graph into dense cache-resident tiles</h2>
+          <p>
+            Deferring fill-in is only half the battle. A scalar sparse matrix scatters updates across irregular indices, forfeiting the cache reuse
+            and vectorization that make dense Floyd–Warshall fast. SuperFW borrows three steps directly from supernodal sparse Cholesky factorization
+            (§§3.2–3.3):
+          </p>
+          <p>
+            <strong>1. Nested dissection (ND).</strong> Partition vertices into $V = C_1 \cup S \cup C_2$ where no edge crosses directly between $C_1$
+            and $C_2$, label the small vertex separator $S$ last, and recurse on $C_1$ and $C_2$. The permuted matrix forms a recursive block-arrow
+            pattern whose off-diagonal blocks stay $\infty$ until their ancestor separator is reached.
+          </p>
+          <p>
+            <strong>2. Symbolic analysis &amp; supernodes.</strong> Because tropical fill-in has the exact nonzero pattern of Cholesky factor $L +
+            L^T$, symbolic factorization predicts every finite block ahead of time and contracts adjacent vertices with matching fill structure into
+            <strong>supernodes</strong>—enabling preallocated block-sparse storage and level-3 <code>SemiringGemm</code> calls.
+          </p>
+          <p>
+            <strong>3. Elimination tree (eTree) &amp; four-quadrant updates.</strong> Unlike Cholesky—which only updates the trailing ancestor block
+            $A(v) \times A(v)$—eliminating supernode $v$ in SuperFW updates four regions around $v$: descendants $D(v)\times D(v)$, cross-terms
+            $D(v)\times A(v)$ and $A(v)\times D(v)$, and ancestors $A(v)\times A(v)$ (Algorithm 3, Figure 5).
+          </p>
+        </div>
+
+        <!-- Lab 2: Interactive Figure 4 & Figure 5 (5x5 Grid Nested Dissection, Supernodes & Cousin eTree) -->
+        <div class="figure-block" id="tool-nd">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 2 · Dissect a 5 × 5 grid into supernodes and cousin updates</h3>
+              <p class="chart-sub">
+                Interactive Figures 4 and 5: inspect the 7 supernodes of a 25-vertex grid, their block-arrow fill pattern, and parallel cousin
+                regions.
+              </p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Supernode inspection mode">
+              <button type="button" id="nd-view-structure" class="active" onclick="setNdMode('structure')">Figure 4 · ND &amp; Supernodes</button>
+              <button type="button" id="nd-view-cousins" onclick="setNdMode('cousins')">Figure 5 · Parallel Cousin Updates</button>
+            </div>
+          </div>
+
+          <div class="controls-panel" id="nd-controls-bar">
+            <div class="control-group">
+              <span class="control-label">Select Supernode or Parallel Pair</span>
+              <div class="btn-row" id="nd-node-btns">
+                <button type="button" onclick="selectSupernode(0)">S1 (Leaf · 4v)</button>
+                <button type="button" onclick="selectSupernode(1)">S2 (Leaf · 4v)</button>
+                <button type="button" onclick="selectSupernode(2)" class="active">S3 (Left Sep · 2v)</button>
+                <button type="button" onclick="selectSupernode(3)">S4 (Leaf · 4v)</button>
+                <button type="button" onclick="selectSupernode(4)">S5 (Leaf · 4v)</button>
+                <button type="button" onclick="selectSupernode(5)">S6 (Right Sep · 2v)</button>
+                <button type="button" onclick="selectSupernode(6)">S7 (Top Sep · 5v)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="triple-grid">
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)">1. 5 × 5 Grid Partition ($C_1 \cup S \cup C_2$)</p>
+              <div class="chart-container">
+                <svg
+                  id="nd-grid-svg"
+                  class="chart-svg"
+                  viewBox="0 0 280 280"
+                  role="img"
+                  aria-label="5 by 5 grid graph partitioned by nested dissection into 7 supernodes"
+                ></svg>
+              </div>
+            </div>
+
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)" id="nd-mat-caption">2. Permuted 25 × 25 Supernodal Matrix</p>
+              <div class="chart-container">
+                <svg
+                  id="nd-matrix-svg"
+                  class="chart-svg"
+                  viewBox="0 0 295 295"
+                  role="img"
+                  aria-label="25 by 25 block-arrow supernodal matrix showing nonzero blocks, fill-in, and OuterUpdate quadrants"
+                ></svg>
+              </div>
+            </div>
+
+            <div>
+              <p class="chart-sub" style="margin-bottom: var(--space-sm)">3. Supernodal Elimination Tree (eTree)</p>
+              <div class="chart-container">
+                <svg
+                  id="nd-etree-svg"
+                  class="chart-svg"
+                  viewBox="0 0 290 280"
+                  role="img"
+                  aria-label="Three-level supernodal elimination tree with 4 leaves, 2 level-1 separators, and 1 root separator"
+                ></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-callout compare" id="nd-explain-box" aria-live="polite"></div>
+          <p class="source">
+            This lab rotates the grid from <a href="paper.pdf#page=4">Figure 4 (PDF, p. 4)</a> and uses it to illustrate the cousin updates from
+            <a href="paper.pdf#page=6">Figure 5 (PDF, p. 6)</a>. In cousin mode, supernodes $u$ and $v$ satisfy $D(u) \cap D(v) = \emptyset$, so
+            $D\times D$, $D\times A$, and $A\times D$ updates are disjoint and execute in parallel; only shared ancestor tiles in $A(u)\times A(u)
+            \cap A(v)\times A(v)$ synchronize.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACT III — WORK-DEPTH COMPLEXITY & CONCURRENCY
+           ============================================================ -->
+      <section id="action">
+        <div class="act-kicker"><span class="act-tag">03 · Asymptotic work, depth &amp; concurrency</span></div>
+        <div class="prose-col">
+          <h2>When can $O(n^2|S|)$ beat $O(n^2 \log n + nm)$?</h2>
+          <p>
+            At level $i$ of a balanced separator tree, $2^i$ subproblems each cost about $(n/2^i)^2 S(n/2^i)$ in outer-product work. Summing over all
+            levels gives the work bound below. The other two bounds describe depth and concurrency (Equations 3–5).
+          </p>
+          <p>
+            $$W(n) = O\!\left(n^2 |S|\right), \qquad D(n) = O\!\left(|S| \log^2 n\right), \qquad C(n) = \frac{W(n)}{D(n)} = O\!\left(\frac{n^2}{\log^2
+            n}\right)$$
+          </p>
+          <p>
+            Compare that against running Dijkstra from every vertex (Table 2). Dijkstra performs fewer asymptotic operations on very sparse graphs,
+            $O(n^2 \log n + nm)$, but exposes only $O(n)$ concurrency and spends its time chasing heap pointers. SuperFW exposes $O(n^2 / \log^2 n)$
+            concurrency and streams packed supernodal blocks using SIMD vector instructions at <strong>7.6–9.4 GFLOP/s per core</strong>.
+          </p>
+          <p>
+            Whenever the separator ratio $n / |S|$ is large—as in planar road networks ($|S| = O(\sqrt{n})$), power grids, finite-element meshes, and
+            KKT optimization matrices—SuperFW trims orders of magnitude of cubic work while keeping matrix-multiply hardware efficiency. On
+            <strong>expander graphs</strong> ($|S| = \Theta(n)$, such as dense Barabási–Albert graphs), reordering cannot shrink $|S|$, exposing an
+            honest adversarial regime.
+          </p>
+        </div>
+
+        <!-- Lab 3: Asymptotic Work-Depth & Memory Calculator + Table 2 -->
+        <div class="figure-block" id="tool-complexity">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Lab 3 · Explore the separator work–depth tradeoff</h3>
+              <p class="chart-sub">
+                Vary vertex count $n$ and separator scaling $|S|$ to compare modeled operations, concurrency, and FP64 distance-matrix memory.
+              </p>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="control-group vertex-controls">
+              <label class="control-label" for="cplx-n-slider"
+                >Graph Vertices (n): <span id="cplx-n-readout" style="color: var(--tertiary)">74,752</span></label
+              >
+              <input type="range" id="cplx-n-slider" min="4096" max="120000" step="1" value="74752" oninput="updateComplexityLab()" />
+              <div class="btn-row" style="margin-top: var(--space-xs)">
+                <button type="button" onclick="setComplexityPreset(4941, 'power')">4.9k (USpowerGrid)</button>
+                <button type="button" onclick="setComplexityPreset(16384, 'planar')">16.4k (delaunay_n14)</button>
+                <button type="button" onclick="setComplexityPreset(74752, 'power')">74.8k (finan512)</button>
+                <button type="button" onclick="setComplexityPreset(88343, 'power')">88.3k (net4-1)</button>
+                <button type="button" onclick="setComplexityPreset(114599, 'planar')">114.6k (luxembourg_osm)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Graph Topology / Separator Class</span>
+              <div class="btn-row" id="cplx-family-btns">
+                <button type="button" class="active" onclick="setComplexityFamily('power')">Power / KKT (|S| ≈ 0.4√n)</button>
+                <button type="button" onclick="setComplexityFamily('planar')">Planar 2D (|S| ≈ 1.6√n)</button>
+                <button type="button" onclick="setComplexityFamily('mesh3d')">3D Mesh (|S| ≈ 1.4n²ᐟ³)</button>
+                <button type="button" onclick="setComplexityFamily('expander')">Expander (|S| ≈ 0.38n)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-label">Top Separator |S| &amp; Work Reduction</div>
+              <div class="figure-value" id="cplx-sep-val">|S| ≈ 109 · 686× less work</div>
+              <div class="stat-delta" id="cplx-work-delta">SuperFW: 1.22 TFLOP vs. BlockedFW: 835 TFLOP</div>
+              <div class="stat-bar" title="SuperFW work as a share of BlockedFW work"><span id="cplx-work-bar" style="width: 0.15%"></span></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">SuperFW vs. Dijkstra Concurrency</div>
+              <div class="figure-value" id="cplx-conc-val">21.5M vs. 74.8k</div>
+              <div class="stat-delta compare" id="cplx-conc-delta">n² / log₂² n vs. O(n) independent SSSP sources</div>
+              <div class="stat-bar" title="Concurrency relative to the largest graph on this slider">
+                <span class="compare" id="cplx-conc-bar" style="width: 42%"></span>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Dense Distance Matrix (8n² FP64)</div>
+              <div class="figure-value" id="cplx-mem-val">44.70 GB</div>
+              <div class="stat-delta neutral" id="cplx-mem-delta">34.9% of the Haswell testbed’s 128 GB RAM</div>
+              <div class="stat-bar"><span class="positive" id="cplx-mem-bar" style="width: 35%"></span></div>
+            </div>
+          </div>
+
+          <div class="matrix-wrap" style="margin-top: var(--space-md)" tabindex="0" role="region" aria-label="Table 2 algorithm comparison">
+            <table class="data-table" aria-label="Table 2 asymptotic work, depth, and concurrency comparison">
+              <thead>
+                <tr>
+                  <th>Algorithm (Table 2)</th>
+                  <th>Asymptotic Work $W(n)$</th>
+                  <th>Critical-Path Depth $D(n)$</th>
+                  <th>Concurrency $C(n) = W/D$</th>
+                  <th>Hardware Execution Pattern</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BlockedFW</strong></td>
+                  <td>$O(n^3)$</td>
+                  <td>$O(n)$</td>
+                  <td>$O(n^2)$</td>
+                  <td>Dense <code>SemiringGemm</code> (244 GFLOP/s on 32 cores), ignores sparsity</td>
+                </tr>
+                <tr class="heat-peak">
+                  <td><strong>SuperFW (this paper)</strong></td>
+                  <td>$O(n^2 |S|)$</td>
+                  <td>$O(|S| \log^2 n)$</td>
+                  <td>$O(n^2 / \log^2 n)$</td>
+                  <td>Block-sparse <code>SemiringGemm</code> (7.6–9.4 GFLOP/s/core) + eTree tasks</td>
+                </tr>
+                <tr>
+                  <td><strong>Dijkstra (all-pairs / Johnson core)</strong></td>
+                  <td>$O(n^2 \log n + nm)$</td>
+                  <td>$O(n \log n + m)$</td>
+                  <td>$O(n)$</td>
+                  <td>Pointer-based priority queue; latency-bound, relies on hyperthreading</td>
+                </tr>
+                <tr>
+                  <td><strong>PathDoubling</strong></td>
+                  <td>$O(n^3)$</td>
+                  <td>$O(\log n)$</td>
+                  <td>$O(n^3 / \log n)$</td>
+                  <td>Repeated dense squaring; cubic work on sparse inputs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source">
+            Formulas from <a href="paper.pdf#page=6">Table 2 and §§4.1–4.3 (PDF, pp. 6–8)</a>. Memory uses $8n^2$ decimal bytes (FP64), matching the
+            paper’s 105 GB figure for <code>luxembourg_osm</code> ($n \approx 114.6\text{k}$).
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ACT IV — EMPIRICAL RESULTS ON 32 HASWELL CORES
+           ============================================================ -->
+      <section id="resolution">
+        <div class="act-kicker"><span class="act-tag">04 · Empirical evaluation</span></div>
+        <div class="prose-col">
+          <h2>Orders of magnitude faster than dense FW—and up to 52× faster than Dijkstra</h2>
+          <p>
+            The authors evaluated OpenMP prototypes on a dual-socket Intel Xeon E5-2698 v3 (“Haswell”) server. Serial METIS nested-dissection
+            preprocessing cost at most <strong>18%</strong> of the multithreaded SuperFW runtime (§5.1.4). The reported runtimes and speedups exclude
+            preprocessing.
+          </p>
+
+          <div class="spec-strip" aria-label="Intel Haswell shared-memory testbed specifications">
+            <div>
+              <div class="spec-item-label">Processors</div>
+              <div class="spec-item-val">2 × Xeon E5-2698 v3</div>
+              <div class="spec-item-sub">32 physical cores · 64 hyperthreads</div>
+            </div>
+            <div>
+              <div class="spec-item-label">Cache &amp; Memory</div>
+              <div class="spec-item-val">2 × 40 MB L3</div>
+              <div class="spec-item-sub">128 GB DDR4-2133 (8 × 16 GB DIMMs)</div>
+            </div>
+            <div>
+              <div class="spec-item-label">SemiringGemm Kernel</div>
+              <div class="spec-item-val">10.2 GFLOP/s/core</div>
+              <div class="spec-item-sub">244 GFLOP/s peak BlockedFW on 32 cores</div>
+            </div>
+            <div>
+              <div class="spec-item-label">Largest Solved Matrix</div>
+              <div class="spec-item-val">114.6k Vertices</div>
+              <div class="spec-item-sub"><code>luxembourg_osm</code> · 105 GB FP64 output</div>
+            </div>
+          </div>
+
+          <p>
+            Figure 6a compares the algorithms on <strong>small graphs</strong> against <code>BlockedFW</code>. <code>SuperBFS</code> uses supernodes
+            with breadth-first ordering and reaches about <strong>3.8×</strong> on <code>G67</code>. On <code>hypercube_14</code>, SuperBFS reaches
+            <strong>2.53×</strong> and SuperFW reaches <strong>4.11×</strong>. Combining nested dissection and elimination-tree parallelism in
+            <strong>SuperFW</strong> pushes speedups to <strong>123×</strong> on <code>OPF_6000</code>, <strong>97×</strong> on
+            <code>delaunay_n14</code>, and <strong>65×</strong> on <code>fe_sphere</code>.
+          </p>
+          <p>
+            On <strong>large graphs</strong> (Figure 6b, where $O(n^3)$ <code>BlockedFW</code> is omitted and times are normalized to CSR
+            <code>Dijkstra</code>), SuperFW beats multithreaded Dijkstra by <strong>52×</strong> on <code>net4-1</code>, <strong>7.2×</strong> on
+            <code>finan512</code>, and <strong>5.1×</strong> on <code>oilpan</code>, while still edging out Dijkstra (<strong>1.16×</strong>) on the
+            114k-vertex <code>luxembourg_osm</code> road network. On the scale-free <code>email-Enron</code> social graph ($n/|S| = 52$), Dijkstra
+            wins (SuperFW is <strong>0.25×</strong>).
+          </p>
+        </div>
+
+        <!-- Figure 6a & 6b Interactive Chart -->
+        <div class="figure-block">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title" id="fig6-title" aria-live="polite">Figure 6a · Small-graph speedup over BlockedFW</h3>
+              <p class="chart-sub" id="fig6-sub">Bar heights show speedups on a log₂ scale. Higher is faster.</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Figure 6 benchmark subset">
+              <button type="button" id="btn-fig6a" class="active" onclick="setFig6View('small')">Figure 6a · Small graphs (vs. BlockedFW)</button>
+              <button type="button" id="btn-fig6b" onclick="setFig6View('large')">Figure 6b · Large graphs (vs. Dijkstra)</button>
+            </div>
+          </div>
+
+          <div class="chart-container" tabindex="0" role="region" aria-label="Figure 6 speedup chart">
+            <svg
+              id="fig6-svg"
+              class="chart-svg"
+              viewBox="0 0 920 335"
+              role="img"
+              aria-label="Multithreaded APSP speedup comparison across 12 small graphs and 12 large graphs from Figure 6"
+            ></svg>
+          </div>
+          <div id="fig6-key" class="chart-key"></div>
+          <details class="chart-values" id="fig6-values">
+            <summary>View digitized values · Figure 6a</summary>
+            <div class="matrix-wrap" tabindex="0" role="region" aria-label="Figure 6 data table"></div>
+          </details>
+          <p class="source">
+            Speedups are approximate, digitized from the bars in <a id="fig6-link" href="paper.pdf#page=9">Figure 6 (PDF, p. 9)</a>. The table
+            estimates normalized time as the reciprocal of each displayed speedup.
+          </p>
+        </div>
+
+        <div class="prose-col">
+          <h2>Strong scaling and the role of elimination-tree parallelism</h2>
+          <p>
+            The paper reports <strong>74% parallel efficiency</strong> on 32 physical cores (§5.2.3). Efficiency varies by graph. In Figure 7,
+            <code>finan512</code> drops from 94.9 seconds on one thread to 4.25 seconds on 32 threads (about 70% efficiency). For <code>net4-1</code>,
+            the time drops from 60.5 to 2.93 seconds (about 65%). Moving to 64 threads on the same cores offers little benefit to SuperFW. The
+            priority queues in <code>Dijkstra</code> and <code>BoostDijkstra</code> can benefit from hyperthreading when it hides memory latency.
+          </p>
+          <p>
+            On smaller graphs with tiny leaf blocks, loop parallelism inside a single supernode isn’t enough to feed 32 cores. Adding concurrent
+            cousin scheduling across the elimination tree (Figure 8) more than doubles 32-core speedup on <code>USpowerGrid</code> (<strong
+              >3.8× → 8.0×</strong
+            >) and lifts <code>delaunay_n14</code> from <strong>11.9× → 18.6×</strong>.
+          </p>
+        </div>
+
+        <!-- Figures 7 & 8 Side-by-Side -->
+        <div class="figure-block">
+          <div class="split-grid">
+            <div>
+              <div class="figure-header" style="margin-bottom: var(--space-sm)">
+                <div>
+                  <h3 class="chart-title" id="fig7-title">Figure 7a · Shared-memory scaling (finan512)</h3>
+                  <p class="chart-sub">Log–log runtime in seconds from 1 to 64 threads (lower is faster). Shaded >32t = hyperthreading.</p>
+                </div>
+              </div>
+              <div class="btn-row" role="group" aria-label="Figure 7 graph panel" style="margin-bottom: var(--space-sm)">
+                <button type="button" id="btn-f7-finan512" class="active" onclick="setFig7Panel('finan512')">finan512</button>
+                <button type="button" id="btn-f7-net4_1" onclick="setFig7Panel('net4_1')">net4-1</button>
+                <button type="button" id="btn-f7-email_Enron" onclick="setFig7Panel('email_Enron')">email-Enron</button>
+                <button type="button" id="btn-f7-wing" onclick="setFig7Panel('wing')">wing</button>
+              </div>
+              <div class="chart-container">
+                <svg
+                  id="fig7-svg"
+                  class="chart-svg"
+                  viewBox="0 0 470 300"
+                  role="img"
+                  aria-label="Figure 7 shared-memory runtime scaling from 1 to 64 threads"
+                ></svg>
+              </div>
+              <div id="fig7-key" class="chart-key"></div>
+              <details class="chart-values" id="fig7-values">
+                <summary>View digitized values · Figure 7a</summary>
+                <div class="matrix-wrap" tabindex="0" role="region" aria-label="Figure 7 runtime table"></div>
+              </details>
+              <p class="source">Approximate runtimes digitized from the curves in <a href="paper.pdf#page=9">Figure 7 (PDF, p. 9)</a>.</p>
+            </div>
+
+            <div>
+              <h3 class="chart-title">Figure 8 · Impact of eTree parallelism on 32 cores</h3>
+              <p class="chart-sub">Speedup on 32 cores over 1-core SuperFW, without vs. with elimination-tree cousin parallelism.</p>
+              <div class="chart-container" style="margin-top: var(--space-md)">
+                <svg
+                  id="fig8-svg"
+                  class="chart-svg"
+                  viewBox="0 0 470 300"
+                  role="img"
+                  aria-label="Figure 8 speedup on 32 cores comparing baseline OpenMP against eTree parallelism across 6 graphs"
+                ></svg>
+              </div>
+              <div id="fig8-key" class="chart-key"></div>
+              <details class="chart-values" id="fig8-values">
+                <summary>View digitized values · Figure 8</summary>
+                <div class="matrix-wrap" tabindex="0" role="region" aria-label="Figure 8 speedup table"></div>
+              </details>
+              <p class="source">
+                Approximate speedups digitized from <a href="paper.pdf#page=9">Figure 8 (PDF, p. 9)</a>. Reference lines mark 32 cores and peak
+                observed speedups of Dijkstra (27.1×) and BlockedFW (24.1×).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Table 3 Explorer -->
+        <div class="figure-block" id="tool-table3">
+          <div class="figure-header">
+            <div>
+              <h3 class="chart-title">Table 3 · All 24 benchmark sparse graphs</h3>
+              <p class="chart-sub">Filter by domain to see how separator ratio $n / |S|$ predicts where SuperFW dominates.</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Filter Table 3 datasets">
+              <button type="button" id="t3-all" class="active" onclick="filterTable3('all')">All (24)</button>
+              <button type="button" id="t3-opt" onclick="filterTable3('opt')">Power &amp; Optimization (7)</button>
+              <button type="button" id="t3-mesh" onclick="filterTable3('mesh')">DIMACS10 &amp; Structural (10)</button>
+              <button type="button" id="t3-syn" onclick="filterTable3('syn')">SNAP &amp; Synthetic (7)</button>
+            </div>
+          </div>
+
+          <div class="matrix-wrap" style="max-height: 28rem" tabindex="0" role="region" aria-label="Table 3 test sparse matrices">
+            <table class="data-table" id="table3-el">
+              <thead>
+                <tr>
+                  <th>Graph Name</th>
+                  <th>Source / Class</th>
+                  <th class="num">Vertices $n$</th>
+                  <th class="num">$\text{nnz}/n$</th>
+                  <th class="num">$n / |S|$</th>
+                  <th class="num">SuperFW Result (Fig. 6)</th>
+                </tr>
+              </thead>
+              <tbody id="table3-body"></tbody>
+            </table>
+          </div>
+          <p class="source">
+            Transcribed from <a href="paper.pdf#page=8">Table 3 (PDF, p. 8)</a> paired with multithreaded speedups from Figure 6a (vs.
+            <code>BlockedFW</code>) and Figure 6b (vs. <code>Dijkstra</code>).
+          </p>
+        </div>
+
+        <aside class="impact-callout" aria-labelledby="lineage-heading">
+          <div class="kicker">Research lineage · From 32 CPU cores to Exascale GPUs</div>
+          <h3 id="lineage-heading">How SuperFW led to ParallelFW and two Gordon Bell Prize finalists</h3>
+          <p>
+            SuperFW established that sparse direct-solver blocking and semiring matrix multiplication (<code>SemiringGemm</code>) could turn irregular
+            shortest-path searches into high-throughput matrix kernels. That algebraic foundation directly seeded the distributed multi-GPU
+            shortest-path stack used at supercomputer scale:
+          </p>
+          <ul>
+            <li>
+              <strong>Multi-GPU Pipelining &amp; Host Offload (<a href="/publications/parallelfw/">ParallelFW, HPDC ’21</a>).</strong> Extended
+              blocked min-plus Floyd–Warshall to GPU clusters with asynchronous ring broadcasts and streamed host-memory offload, reaching 8.1 PFLOP/s
+              on 256 Summit nodes and solving 1.66M-vertex graphs (11.08 TB) on 64 nodes.
+            </li>
+            <li>
+              <strong>SC20 &amp; SC22 ACM Gordon Bell Prize Finalists.</strong> Piyush Sao led the distributed APSP solver development and
+              supercomputer scalability across Summit (<a href="https://www.osti.gov/servlets/purl/1798621">136 PFLOP/s, SC20 PDF</a>) and Frontier
+              (<a href="https://www.osti.gov/servlets/purl/1997807">1.004 EFLOP/s, SC22 PDF</a>)—alongside 2D-grid exascale MPI optimizations (<a
+                href="/assets/pdf/publications/lu2023eurompi-comm.pdf"
+                >EuroMPI ’23, PDF</a
+              >)—for biomedical knowledge graph applications led by Ramakrishnan Kannan.
+            </li>
+          </ul>
+          <p>
+            <a href="/publications/parallelfw/">Explore the ParallelFW (HPDC ’21) interactive companion →</a> ·
+            <a href="/projects/6_knowledgegraphs/">Knowledge Graph Analytics project →</a>
+          </p>
+        </aside>
+      </section>
+
+      <footer class="sources-footer">
+        <div>
+          Piyush Sao, Ramakrishnan Kannan, Prasun Gera, and Richard Vuduc,
+          <em>“A Supernodal All-Pairs Shortest Path Algorithm,”</em>
+          Proceedings of the 25th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP ’20), February 22–26, 2020, San
+          Diego, CA, USA. DOI: <a href="https://doi.org/{{ page.paper.doi }}">{{ page.paper.doi }}</a>.
+        </div>
+        <div>
+          <a href="/publications/">All publications</a> ·
+          <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Download paper (PDF)</a> ·
+          <a href="/publications/parallelfw/">ParallelFW (HPDC ’21)</a> · <a href="/projects/6_knowledgegraphs/">Knowledge Graph Analytics</a> ·
+          <a href="/projects/2_superlu/">SuperLU_DIST</a> ·
+          <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      /* ============================================================
+         HELPERS
+         ============================================================ */
+      function setLabButton(button, selected) {
+        if (!button) return;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      }
+
+      /* ============================================================
+         LAB 1: FIGURE 1 ORDERING & FILL-IN EXPLORER (6-VERTEX GRAPH)
+         ============================================================ */
+      // Exact undirected weighted graph from Figure 1 (p. 2):
+      // v1--v2 (0.3), v2--v3 (0.2), v2--v4 (0.2), v1--v5 (0.6), v1--v6 (0.6)
+      const FIG1_BASE = [
+        [0, 0.3, Infinity, Infinity, 0.6, 0.6],
+        [0.3, 0, 0.2, 0.2, Infinity, Infinity],
+        [Infinity, 0.2, 0, Infinity, Infinity, Infinity],
+        [Infinity, 0.2, Infinity, 0, Infinity, Infinity],
+        [0.6, Infinity, Infinity, Infinity, 0, Infinity],
+        [0.6, Infinity, Infinity, Infinity, Infinity, 0],
+      ];
+
+      const FIG1_COORDS = [
+        { id: 1, x: 168, y: 135, role: "sep" },
+        { id: 2, x: 262, y: 135, role: "sep" },
+        { id: 3, x: 356, y: 72, role: "leaf" },
+        { id: 4, x: 356, y: 198, role: "leaf" },
+        { id: 5, x: 74, y: 198, role: "leaf" },
+        { id: 6, x: 74, y: 72, role: "leaf" },
+      ];
+
+      const ORDERINGS = {
+        hub: [0, 1, 2, 3, 4, 5], // v1, v2, v3, v4, v5, v6 (Paper Fig. 1)
+        nd: [2, 3, 4, 5, 0, 1], // v3, v4, v5, v6, v1, v2 (Leaves first, separator {v1,v2} last)
+      };
+
+      let orderingMode = "hub";
+      let orderStepK = 2; // Start at k=2 so reader immediately sees Fig. 1(b)'s 100% fill-in!
+      let selectedOrdCell = { r: 2, c: 4 };
+
+      function fmtW(val) {
+        if (!Number.isFinite(val)) return "∞";
+        return Number(val.toFixed(2)).toString();
+      }
+
+      function simulateOrderedFW(perm, steps) {
+        const n = 6;
+        // Build permuted initial matrix P * FIG1_BASE * P^T
+        const init = Array.from({ length: n }, (_, r) => Array.from({ length: n }, (__, c) => FIG1_BASE[perm[r]][perm[c]]));
+        let prev = init.map((row) => row.slice());
+        let curr = init.map((row) => row.slice());
+        const updated = Array.from({ length: n }, () => Array(n).fill(false));
+        let finiteOps = 0;
+
+        for (let k = 0; k < steps; k++) {
+          prev = curr.map((row) => row.slice());
+          for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+              updated[i][j] = false;
+              if (i !== j && i !== k && j !== k && Number.isFinite(prev[i][k]) && Number.isFinite(prev[k][j])) {
+                finiteOps++;
+              }
+              const cand = Number((prev[i][k] + prev[k][j]).toFixed(6));
+              if (cand < prev[i][j] - 1e-9) {
+                curr[i][j] = cand;
+                if (k === steps - 1) updated[i][j] = true;
+              }
+            }
+          }
+        }
+
+        let finiteCount = 0;
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            if (Number.isFinite(curr[i][j])) finiteCount++;
+          }
+        }
+        return { init, prev, curr, updated, finiteCount, finiteOps };
+      }
+
+      function setOrderingMode(mode) {
+        const previous = ORDERINGS[orderingMode];
+        orderingMode = ORDERINGS[mode] ? mode : "hub";
+        const next = ORDERINGS[orderingMode];
+        selectedOrdCell = { r: next.indexOf(previous[selectedOrdCell.r]), c: next.indexOf(previous[selectedOrdCell.c]) };
+        renderOrderLab();
+      }
+
+      function stepOrderLab(delta) {
+        orderStepK = Math.max(0, Math.min(6, orderStepK + delta));
+        renderOrderLab();
+      }
+
+      function setOrderStep(k) {
+        orderStepK = Math.max(0, Math.min(6, Number(k)));
+        renderOrderLab();
+      }
+
+      function selectOrdCell(r, c) {
+        selectedOrdCell = { r, c };
+        renderOrderLab();
+      }
+
+      function renderOrderLab() {
+        setLabButton(document.getElementById("ord-hub-btn"), orderingMode === "hub");
+        setLabButton(document.getElementById("ord-nd-btn"), orderingMode === "nd");
+
+        const perm = ORDERINGS[orderingMode];
+        const state = simulateOrderedFW(perm, orderStepK);
+        const activePos = orderStepK - 1;
+        const activeOrig = activePos >= 0 ? perm[activePos] : -1;
+
+        const eliminatedList = perm.slice(0, orderStepK).map((idx) => "v" + (idx + 1));
+        document.getElementById("ord-step-badge").textContent =
+          orderStepK === 0 ? "k = 0 · Initial sparse matrix" : `k = ${orderStepK} · Eliminated ${eliminatedList.join(", ")}`;
+
+        const pct = Math.round((100 * state.finiteCount) / 36);
+        document.getElementById("ord-density-chip").textContent = `Finite cells: ${state.finiteCount} / 36 (${pct}%)`;
+        document.getElementById("ord-ops-chip").textContent = `Cumulative finite relaxations: ${state.finiteOps}`;
+
+        // Render SVG graph
+        const svg = document.getElementById("ord-graph-svg");
+        let gHtml = "";
+
+        // Draw fill-in edges discovered so far (where initial was Infinity and curr is finite)
+        for (let r = 0; r < 6; r++) {
+          for (let c = r + 1; c < 6; c++) {
+            const u = perm[r];
+            const v = perm[c];
+            if (!Number.isFinite(FIG1_BASE[u][v]) && Number.isFinite(state.curr[r][c])) {
+              const p1 = FIG1_COORDS[u];
+              const p2 = FIG1_COORDS[v];
+              const mx = (p1.x + p2.x) / 2;
+              const my = (p1.y + p2.y) / 2;
+              const bend = u + v === 5 ? -26 : 18;
+              const isNew = state.updated[r][c];
+              gHtml += `<path d="M ${p1.x} ${p1.y} Q ${mx} ${my + bend} ${p2.x} ${p2.y}" fill="none" stroke="${
+                isNew ? "var(--data-1)" : "var(--data-2)"
+              }" stroke-width="${isNew ? "2.2" : "1.4"}" stroke-dasharray="4 3" opacity="${isNew ? "0.95" : "0.55"}" />`;
+            }
+          }
+        }
+
+        // Draw original edges
+        const origEdges = [
+          [0, 1, 0.3],
+          [1, 2, 0.2],
+          [1, 3, 0.2],
+          [0, 4, 0.6],
+          [0, 5, 0.6],
+        ];
+        for (const [u, v, w] of origEdges) {
+          const p1 = FIG1_COORDS[u];
+          const p2 = FIG1_COORDS[v];
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+          gHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="var(--on-surface)" stroke-width="2.2" />`;
+          gHtml += `<rect x="${mx - 13}" y="${my - 9}" width="26" height="16" fill="var(--background)" rx="2" />`;
+          gHtml += `<text x="${mx}" y="${
+            my + 3
+          }" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">${w}</text>`;
+        }
+
+        // Draw vertices
+        const eliminatedSet = new Set(perm.slice(0, orderStepK));
+        for (let idx = 0; idx < 6; idx++) {
+          const p = FIG1_COORDS[idx];
+          const isCurrent = idx === activeOrig;
+          const isDone = eliminatedSet.has(idx);
+          const orderRank = perm.indexOf(idx) + 1;
+          let fill = p.role === "sep" ? "var(--tint-2)" : "var(--background)";
+          let stroke = p.role === "sep" ? "var(--data-2)" : "var(--on-surface)";
+          let textCol = "var(--on-surface)";
+          if (isCurrent) {
+            fill = "var(--data-1)";
+            stroke = "var(--data-1)";
+            textCol = "var(--on-primary)";
+          } else if (isDone) {
+            fill = "var(--surface-container-high)";
+            stroke = "var(--outline)";
+          }
+          gHtml += `<circle cx="${p.x}" cy="${p.y}" r="20" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />`;
+          gHtml += `<text x="${p.x}" y="${
+            p.y + 5
+          }" text-anchor="middle" font-family="var(--font-headline)" font-size="13.5" font-weight="700" fill="${textCol}">v${p.id}</text>`;
+          gHtml += `<text x="${p.x}" y="${
+            p.y + 33
+          }" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">#${orderRank}</text>`;
+        }
+        svg.innerHTML = gHtml;
+
+        // Render 6x6 matrix
+        const tbl = document.getElementById("ord-matrix-table");
+        let thtml = "<thead><tr><th>i \\ j</th>";
+        for (let c = 0; c < 6; c++) {
+          const cls = c === activePos ? "k-active" : "";
+          thtml += `<th class="${cls}">v${perm[c] + 1}</th>`;
+        }
+        thtml += "</tr></thead><tbody>";
+        for (let r = 0; r < 6; r++) {
+          thtml += `<tr><th class="${r === activePos ? "k-active" : ""}">v${perm[r] + 1}</th>`;
+          for (let c = 0; c < 6; c++) {
+            const val = state.curr[r][c];
+            const isInf = !Number.isFinite(val);
+            const wasInf = !Number.isFinite(state.init[r][c]);
+            const cls = ["cell-btn"];
+            if (isInf) cls.push("inf-cell");
+            else if (wasInf) cls.push("fillin-cell");
+            if (r === activePos) cls.push("row-k");
+            if (c === activePos) cls.push("col-k");
+            if (state.updated[r][c]) cls.push("updated");
+            const isSel = r === selectedOrdCell.r && c === selectedOrdCell.c;
+            if (isSel) cls.push("selected");
+            thtml += `<td><button type="button" class="${cls.join(" ")}" aria-pressed="${isSel}" aria-label="v${perm[r] + 1} to v${
+              perm[c] + 1
+            }: ${fmtW(val)}" onclick="selectOrdCell(${r},${c})">${fmtW(val)}</button></td>`;
+          }
+          thtml += "</tr>";
+        }
+        thtml += "</tbody>";
+        const restoreCellFocus = tbl.contains(document.activeElement);
+        tbl.innerHTML = thtml;
+        if (restoreCellFocus) tbl.querySelector('button[aria-pressed="true"]').focus({ preventScroll: true });
+
+        // Summary comparison box
+        const otherMode = orderingMode === "hub" ? "nd" : "hub";
+        const otherState = simulateOrderedFW(ORDERINGS[otherMode], orderStepK);
+        const sumBox = document.getElementById("ord-summary-box");
+        sumBox.className = orderingMode === "nd" ? "formula-callout good" : "formula-callout story";
+        if (orderingMode === "hub") {
+          sumBox.innerHTML = `<strong>Hub-first at k = ${orderStepK}:</strong> ${state.finiteCount}/36 finite entries (${
+            36 - state.finiteCount
+          } remaining <code>∞</code>) and <strong>${
+            state.finiteOps
+          }</strong> finite off-diagonal relaxations so far. Compare separator-last at k = ${orderStepK}: only <strong>${
+            otherState.finiteCount
+          }/36</strong> finite entries and <strong>${otherState.finiteOps}</strong> relaxations.`;
+        } else {
+          sumBox.innerHTML = `<strong>Separator-last at k = ${orderStepK}:</strong> ${state.finiteCount}/36 finite entries (${
+            36 - state.finiteCount
+          } remaining <code>∞</code>) and <strong>${state.finiteOps}</strong> finite relaxations (vs. ${otherState.finiteCount}/36 finite and ${
+            otherState.finiteOps
+          } relaxations in hub-first). Cross-subtree pairs stay <code>∞</code> until separator <code>{v1, v2}</code> is eliminated at k = 5, 6.`;
+        }
+
+        // Cell explanation
+        const sr = selectedOrdCell.r;
+        const sc = selectedOrdCell.c;
+        const uName = "v" + (perm[sr] + 1);
+        const vName = "v" + (perm[sc] + 1);
+        const cellBox = document.getElementById("ord-cell-box");
+        if (orderStepK === 0) {
+          cellBox.innerHTML = `<strong>Initial weight:</strong> <code>Dist[${uName}, ${vName}] = ${fmtW(
+            state.curr[sr][sc]
+          )}</code>. Step <strong>Next k</strong> to begin eliminating vertices.`;
+        } else {
+          const kName = "v" + (activeOrig + 1);
+          const oldVal = state.prev[sr][sc];
+          const leg1 = state.prev[sr][activePos];
+          const leg2 = state.prev[activePos][sc];
+          const sumVal = leg1 + leg2;
+          const newVal = state.curr[sr][sc];
+          const skipped = !Number.isFinite(leg1) || !Number.isFinite(leg2);
+          cellBox.innerHTML = `<div><strong>Step k = ${orderStepK} (pivot ${kName}) on (${uName}, ${vName}):</strong></div>
+            <div style="margin-top:4px"><code>min(${fmtW(oldVal)}, ${fmtW(leg1)} + ${fmtW(leg2)}) = <strong>${fmtW(newVal)}</strong></code></div>
+            <div style="margin-top:4px; color: var(--on-surface-variant)">${
+              skipped
+                ? `Skipped in sparse mode: at least one leg via ${kName} is ∞ (analogous to multiplying by zero).`
+                : state.updated[sr][sc]
+                  ? `Updated! Path ${uName} → ${kName} → ${vName} created/shortened entry to ${fmtW(newVal)}.`
+                  : `Finite check performed; existing distance ${fmtW(oldVal)} was already optimal.`
+            }</div>`;
+        }
+      }
+
+      /* ============================================================
+         LAB 2: 5x5 GRID NESTED DISSECTION, SUPERNODES & COUSIN ETREE
+         ============================================================ */
+      // 5x5 grid (rows 0..4, cols 0..4). ND partition into 7 supernodes:
+      // S1 (id 0): top-left 2x2  [(0,0),(0,1),(1,0),(1,1)]
+      // S2 (id 1): bot-left 2x2  [(3,0),(3,1),(4,0),(4,1)]
+      // S3 (id 2): left sep 1x2  [(2,0),(2,1)], parent of S1, S2
+      // S4 (id 3): top-right 2x2 [(0,3),(0,4),(1,3),(1,4)]
+      // S5 (id 4): bot-right 2x2 [(3,3),(3,4),(4,3),(4,4)]
+      // S6 (id 5): right sep 1x2 [(2,3),(2,4)], parent of S4, S5
+      // S7 (id 6): top vertical separator col 2 [(0,2),(1,2),(2,2),(3,2),(4,2)], parent of S3, S6
+      const SUPERNODES = [
+        {
+          id: 0,
+          name: "S1",
+          label: "Top-Left Leaf (4v)",
+          level: 0,
+          parent: 2,
+          ancestors: [2, 6],
+          descendants: [],
+          cells: [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1],
+          ],
+          ex: 44,
+          ey: 226,
+        },
+        {
+          id: 1,
+          name: "S2",
+          label: "Bottom-Left Leaf (4v)",
+          level: 0,
+          parent: 2,
+          ancestors: [2, 6],
+          descendants: [],
+          cells: [
+            [3, 0],
+            [3, 1],
+            [4, 0],
+            [4, 1],
+          ],
+          ex: 108,
+          ey: 226,
+        },
+        {
+          id: 2,
+          name: "S3",
+          label: "Left Sub-Separator (2v)",
+          level: 1,
+          parent: 6,
+          ancestors: [6],
+          descendants: [0, 1],
+          cells: [
+            [2, 0],
+            [2, 1],
+          ],
+          ex: 76,
+          ey: 140,
+        },
+        {
+          id: 3,
+          name: "S4",
+          label: "Top-Right Leaf (4v)",
+          level: 0,
+          parent: 5,
+          ancestors: [5, 6],
+          descendants: [],
+          cells: [
+            [0, 3],
+            [0, 4],
+            [1, 3],
+            [1, 4],
+          ],
+          ex: 182,
+          ey: 226,
+        },
+        {
+          id: 4,
+          name: "S5",
+          label: "Bottom-Right Leaf (4v)",
+          level: 0,
+          parent: 5,
+          ancestors: [5, 6],
+          descendants: [],
+          cells: [
+            [3, 3],
+            [3, 4],
+            [4, 3],
+            [4, 4],
+          ],
+          ex: 246,
+          ey: 226,
+        },
+        {
+          id: 5,
+          name: "S6",
+          label: "Right Sub-Separator (2v)",
+          level: 1,
+          parent: 6,
+          ancestors: [6],
+          descendants: [3, 4],
+          cells: [
+            [2, 3],
+            [2, 4],
+          ],
+          ex: 214,
+          ey: 140,
+        },
+        {
+          id: 6,
+          name: "S7",
+          label: "Top-Level Separator S (5v)",
+          level: 2,
+          parent: -1,
+          ancestors: [],
+          descendants: [0, 1, 2, 3, 4, 5],
+          cells: [
+            [0, 2],
+            [1, 2],
+            [2, 2],
+            [3, 2],
+            [4, 2],
+          ],
+          ex: 145,
+          ey: 54,
+        },
+      ];
+
+      // Build exact ND vertex permutation (0..24) & Cholesky symbolic block structure
+      const ND_VERTICES = [];
+      const GRID_TO_ND = {};
+      const SN_RANGES = [];
+      SUPERNODES.forEach((sn) => {
+        const start = ND_VERTICES.length;
+        sn.cells.forEach(([r, c]) => {
+          const key = r + "," + c;
+          GRID_TO_ND[key] = { ndIdx: ND_VERTICES.length, snId: sn.id, r, c };
+          ND_VERTICES.push({ r, c, snId: sn.id });
+        });
+        SN_RANGES.push({ start, end: ND_VERTICES.length - 1, size: sn.cells.length });
+      });
+
+      // Exact 25x25 adjacency and Cholesky L + L^T symbolic fill
+      const ND_ADJ = Array.from({ length: 25 }, (_, i) => Array.from({ length: 25 }, (__, j) => i === j));
+      ND_VERTICES.forEach((u, i) => {
+        ND_VERTICES.forEach((v, j) => {
+          if (Math.abs(u.r - v.r) + Math.abs(u.c - v.c) === 1) ND_ADJ[i][j] = true;
+        });
+      });
+      const ND_CHOL = ND_ADJ.map((row) => row.slice());
+      for (let k = 0; k < 25; k++) {
+        for (let i = k + 1; i < 25; i++) {
+          if (!ND_CHOL[i][k]) continue;
+          for (let j = k + 1; j < 25; j++) {
+            if (ND_CHOL[k][j]) ND_CHOL[i][j] = ND_CHOL[j][i] = true;
+          }
+        }
+      }
+
+      let ndMode = "structure"; // 'structure' | 'cousins'
+      let activeSnId = 2; // S3 default
+      let cousinPairKey = "lvl1"; // 'lvl1' (S3 & S6, matching Paper Fig 5: supernodes 2 & 5 in 1-based / S3 & S6 here!) or 'leaves' (S1 & S4)
+
+      function setNdMode(mode) {
+        ndMode = mode === "cousins" ? "cousins" : "structure";
+        renderNdLab();
+      }
+
+      function selectSupernode(id) {
+        activeSnId = id;
+        if (ndMode === "cousins") ndMode = "structure";
+        renderNdLab();
+      }
+
+      function selectCousinPair(key) {
+        cousinPairKey = key;
+        ndMode = "cousins";
+        renderNdLab();
+      }
+
+      function renderNdLab() {
+        setLabButton(document.getElementById("nd-view-structure"), ndMode === "structure");
+        setLabButton(document.getElementById("nd-view-cousins"), ndMode === "cousins");
+
+        const bar = document.getElementById("nd-controls-bar");
+        const restoreButtonFocus = bar.contains(document.activeElement);
+        if (ndMode === "structure") {
+          bar.innerHTML = `<div class="control-group">
+            <span class="control-label">Click any Supernode (S1–S7) to inspect its block-arrow panels &amp; 4 update quadrants</span>
+            <div class="btn-row" id="nd-node-btns">
+              ${SUPERNODES.map(
+                (sn) =>
+                  `<button type="button" class="${sn.id === activeSnId ? "active" : ""}" aria-pressed="${
+                    sn.id === activeSnId
+                  }" onclick="selectSupernode(${sn.id})">${sn.name} (${sn.cells.length}v)</button>`
+              ).join("")}
+            </div>
+          </div>`;
+        } else {
+          bar.innerHTML = `<div class="control-group">
+            <span class="control-label">Figure 5 Cousin Pair (D(u) ∩ D(v) = ∅)</span>
+            <div class="btn-row">
+              <button type="button" class="${cousinPairKey === "lvl1" ? "active" : ""}" aria-pressed="${
+                cousinPairKey === "lvl1"
+              }" onclick="selectCousinPair('lvl1')">Level-1 Cousins: S3 &amp; S6 (Figure 5)</button>
+              <button type="button" class="${cousinPairKey === "leaves" ? "active" : ""}" aria-pressed="${
+                cousinPairKey === "leaves"
+              }" onclick="selectCousinPair('leaves')">Leaf Cousins: S1 &amp; S4</button>
+            </div>
+          </div>`;
+        }
+
+        if (restoreButtonFocus) bar.querySelector('button[aria-pressed="true"]').focus({ preventScroll: true });
+        const pair = cousinPairKey === "lvl1" ? [2, 5] : [0, 3];
+
+        // 1. Render 5x5 Grid SVG
+        const gridSvg = document.getElementById("nd-grid-svg");
+        let gOut = "";
+        const cellCoord = (rc) => 36 + rc * 52;
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (c < 4) {
+              gOut += `<line x1="${cellCoord(c)}" y1="${cellCoord(r)}" x2="${cellCoord(c + 1)}" y2="${cellCoord(
+                r
+              )}" stroke="var(--outline-variant)" stroke-width="2" />`;
+            }
+            if (r < 4) {
+              gOut += `<line x1="${cellCoord(c)}" y1="${cellCoord(r)}" x2="${cellCoord(c)}" y2="${cellCoord(
+                r + 1
+              )}" stroke="var(--outline-variant)" stroke-width="2" />`;
+            }
+          }
+        }
+
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const info = GRID_TO_ND[r + "," + c];
+            const sn = SUPERNODES[info.snId];
+            let fill = "var(--background)";
+            let stroke = "var(--on-surface)";
+            let txt = "var(--on-surface)";
+            if (ndMode === "structure") {
+              if (sn.id === activeSnId) {
+                fill = "var(--data-1)";
+                stroke = "var(--data-1)";
+                txt = "var(--on-primary)";
+              } else if (SUPERNODES[activeSnId].ancestors.includes(sn.id)) {
+                fill = "var(--tint-2)";
+                stroke = "var(--data-2)";
+                txt = "var(--secondary)";
+              } else if (SUPERNODES[activeSnId].descendants.includes(sn.id)) {
+                fill = "var(--tint-3)";
+                stroke = "var(--data-3)";
+                txt = "var(--positive)";
+              } else if (sn.id === 6) {
+                fill = "#fef3c7";
+                stroke = "#b45309";
+              }
+            } else {
+              if (sn.id === pair[0] || SUPERNODES[pair[0]].descendants.includes(sn.id)) {
+                fill = sn.id === pair[0] ? "var(--data-2)" : "var(--tint-2)";
+                stroke = "var(--data-2)";
+                txt = sn.id === pair[0] ? "var(--on-primary)" : "var(--secondary)";
+              } else if (sn.id === pair[1] || SUPERNODES[pair[1]].descendants.includes(sn.id)) {
+                fill = sn.id === pair[1] ? "var(--data-3)" : "var(--tint-3)";
+                stroke = "var(--data-3)";
+                txt = sn.id === pair[1] ? "var(--on-primary)" : "var(--positive)";
+              } else if (sn.id === 6) {
+                fill = "var(--tint-1)";
+                stroke = "var(--data-1)";
+                txt = "var(--tertiary)";
+              }
+            }
+            const cx = cellCoord(c);
+            const cy = cellCoord(r);
+            gOut += `<circle cx="${cx}" cy="${cy}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="2" style="cursor:pointer" onclick="selectSupernode(${
+              sn.id
+            })"><title>${sn.name} · ND index ${info.ndIdx + 1}</title></circle>`;
+            gOut += `<text x="${cx}" y="${
+              cy + 4
+            }" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="${txt}" pointer-events="none">${
+              info.ndIdx + 1
+            }</text>`;
+          }
+        }
+        gridSvg.innerHTML = gOut;
+
+        // 2. Render 25x25 Permuted Supernodal Matrix SVG
+        const matSvg = document.getElementById("nd-matrix-svg");
+        const m0 = 28;
+        const cellSz = 10.2;
+        let mOut = "";
+
+        const inSet = (snId, list) => list.includes(snId);
+        const snU = SUPERNODES[pair[0]];
+        const snV = SUPERNODES[pair[1]];
+        const adU = [snU.id, ...snU.ancestors, ...snU.descendants];
+        const adV = [snV.id, ...snV.ancestors, ...snV.descendants];
+
+        for (let i = 0; i < 25; i++) {
+          for (let j = 0; j < 25; j++) {
+            const sni = ND_VERTICES[i].snId;
+            const snj = ND_VERTICES[j].snId;
+            let fill = "var(--background)";
+
+            if (ndMode === "structure") {
+              if (ND_ADJ[i][j]) fill = "#334155";
+              else if (ND_CHOL[i][j]) fill = "#cbd5e1";
+
+              const cur = SUPERNODES[activeSnId];
+              const isCurI = sni === activeSnId;
+              const isCurJ = snj === activeSnId;
+              const isRelI = cur.ancestors.includes(sni) || cur.descendants.includes(sni);
+              const isRelJ = cur.ancestors.includes(snj) || cur.descendants.includes(snj);
+
+              if (isCurI && isCurJ) fill = "var(--data-1)";
+              else if ((isCurI && isRelJ) || (isCurJ && isRelI)) fill = "var(--tint-1)";
+              else if (isRelI && isRelJ) {
+                const bothAnc = cur.ancestors.includes(sni) && cur.ancestors.includes(snj);
+                fill = bothAnc ? "var(--tint-2)" : "var(--tint-3)";
+              }
+            } else {
+              const touchU = inSet(sni, adU) && inSet(snj, adU);
+              const touchV = inSet(sni, adV) && inSet(snj, adV);
+              if (sni === pair[0] && snj === pair[0]) fill = "var(--data-2)";
+              else if (sni === pair[1] && snj === pair[1]) fill = "var(--data-3)";
+              else if (touchU && touchV) fill = "var(--tint-1)"; // Shared A x A conflict!
+              else if (touchU) fill = "var(--tint-2)"; // Disjoint cousin U region
+              else if (touchV) fill = "var(--tint-3)"; // Disjoint cousin V region
+              else if (ND_CHOL[i][j]) fill = "var(--surface-container)";
+            }
+
+            mOut += `<rect x="${(m0 + j * cellSz).toFixed(1)}" y="${(m0 + i * cellSz).toFixed(
+              1
+            )}" width="${cellSz}" height="${cellSz}" fill="${fill}" stroke="var(--outline-variant)" stroke-width="0.35" />`;
+          }
+        }
+
+        // Supernode block boundaries & labels
+        SN_RANGES.forEach((rg, id) => {
+          const pos = m0 + rg.start * cellSz;
+          const span = rg.size * cellSz;
+          const mid = pos + span / 2;
+          mOut += `<line x1="${m0}" y1="${pos}" x2="${m0 + 25 * cellSz}" y2="${pos}" stroke="var(--on-surface)" stroke-width="0.8" opacity="0.45" />`;
+          mOut += `<line x1="${pos}" y1="${m0}" x2="${pos}" y2="${m0 + 25 * cellSz}" stroke="var(--on-surface)" stroke-width="0.8" opacity="0.45" />`;
+          mOut += `<text x="${mid}" y="${
+            m0 - 7
+          }" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">S${id + 1}</text>`;
+          mOut += `<text x="${m0 - 6}" y="${
+            mid + 3
+          }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">S${id + 1}</text>`;
+        });
+        mOut += `<rect x="${m0}" y="${m0}" width="${25 * cellSz}" height="${
+          25 * cellSz
+        }" fill="none" stroke="var(--on-surface)" stroke-width="1.2" />`;
+        matSvg.innerHTML = mOut;
+
+        // 3. Render Supernodal eTree SVG
+        const treeSvg = document.getElementById("nd-etree-svg");
+        let tOut = "";
+        [
+          { y: 226, lbl: "Level 0 (4 leaves)" },
+          { y: 140, lbl: "Level 1 (2 cousins)" },
+          { y: 54, lbl: "Level 2 (root S)" },
+        ].forEach((lv) => {
+          tOut += `<line x1="16" y1="${lv.y}" x2="274" y2="${lv.y}" class="gridline" />`;
+          tOut += `<text x="16" y="${lv.y - 26}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${lv.lbl}</text>`;
+        });
+
+        SUPERNODES.forEach((sn) => {
+          if (sn.parent >= 0) {
+            const p = SUPERNODES[sn.parent];
+            tOut += `<line x1="${sn.ex}" y1="${sn.ey}" x2="${p.ex}" y2="${p.ey}" stroke="var(--on-surface)" stroke-width="1.8" />`;
+          }
+        });
+
+        SUPERNODES.forEach((sn) => {
+          let fill = "var(--background)";
+          let stroke = "var(--on-surface)";
+          let txt = "var(--on-surface)";
+          if (ndMode === "structure") {
+            if (sn.id === activeSnId) {
+              fill = "var(--data-1)";
+              stroke = "var(--data-1)";
+              txt = "var(--on-primary)";
+            } else if (SUPERNODES[activeSnId].ancestors.includes(sn.id)) {
+              fill = "var(--tint-2)";
+              stroke = "var(--data-2)";
+              txt = "var(--secondary)";
+            } else if (SUPERNODES[activeSnId].descendants.includes(sn.id)) {
+              fill = "var(--tint-3)";
+              stroke = "var(--data-3)";
+              txt = "var(--positive)";
+            }
+          } else {
+            if (sn.id === pair[0]) {
+              fill = "var(--data-2)";
+              stroke = "var(--data-2)";
+              txt = "var(--on-primary)";
+            } else if (sn.id === pair[1]) {
+              fill = "var(--data-3)";
+              stroke = "var(--data-3)";
+              txt = "var(--on-primary)";
+            } else if (snU.ancestors.includes(sn.id) && snV.ancestors.includes(sn.id)) {
+              fill = "var(--tint-1)";
+              stroke = "var(--data-1)";
+              txt = "var(--tertiary)";
+            }
+          }
+          tOut += `<g style="cursor:pointer" onclick="selectSupernode(${sn.id})">
+            <circle cx="${sn.ex}" cy="${sn.ey}" r="20" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />
+            <text x="${sn.ex}" y="${
+              sn.ey + 4
+            }" text-anchor="middle" font-family="var(--font-headline)" font-size="12.5" font-weight="700" fill="${txt}">${sn.name}</text>
+          </g>`;
+        });
+        treeSvg.innerHTML = tOut;
+
+        // Explanation box
+        const exp = document.getElementById("nd-explain-box");
+        if (ndMode === "structure") {
+          const cur = SUPERNODES[activeSnId];
+          const nodeSet = (ids) => (ids.length ? "{" + ids.map((id) => SUPERNODES[id].name).join(", ") + "}" : "∅");
+          exp.className = "formula-callout story";
+          exp.innerHTML = `<strong>${cur.name} — ${cur.label} (eTree Level ${cur.level}):</strong> Ancestors A(${cur.name}) = ${nodeSet(
+            cur.ancestors
+          )}, descendants D(${cur.name}) = ${nodeSet(cur.descendants)}. Eliminating <code>${
+            cur.name
+          }</code> runs <code>DiagUpdate</code> on the orange diagonal block and <code>PanelUpdate</code> on its ancestor and descendant panels. <code>OuterUpdate</code> uses the blue ancestor blocks and the green blocks involving descendants, where present. Unshaded tiles are outside this step’s update.`;
+        } else {
+          const sharedAnc = snU.ancestors.filter((a) => snV.ancestors.includes(a)).map((a) => SUPERNODES[a].name);
+          const overlap = sharedAnc.map((sn) => sn + " × " + sn).join(", ");
+          exp.className = "formula-callout compare";
+          exp.innerHTML = `<strong>Parallel cousins ${snU.name} (blue) &amp; ${snV.name} (green):</strong> D(${snU.name}) ∩ D(${
+            snV.name
+          }) = ∅. Their <code>DiagUpdate</code> and <code>PanelUpdate</code> operations can run in parallel. ${
+            snU.descendants.length
+              ? "Their updates to D × D, D × A, and A × D are also disjoint."
+              : "These leaves have no descendant blocks to update."
+          } Only the shared ancestor tile ${overlap} (orange) requires a reduction.`;
+        }
+      }
+
+      /* ============================================================
+         LAB 3: ASYMPTOTIC WORK-DEPTH & MEMORY CALCULATOR
+         ============================================================ */
+      let cplxN = 74752;
+      let cplxFamily = "power";
+
+      function modelComplexity(n, family) {
+        let sep;
+        if (family === "power") sep = Math.max(8, Math.round(0.4 * Math.sqrt(n)));
+        else if (family === "planar") sep = Math.max(12, Math.round(1.6 * Math.sqrt(n)));
+        else if (family === "mesh3d") sep = Math.max(16, Math.round(1.4 * Math.cbrt(n * n)));
+        else sep = Math.max(16, Math.round(0.38 * n));
+        sep = Math.min(n, sep);
+
+        const log2n = Math.log2(n);
+        const denseOps = 2 * n ** 3;
+        const superOps = 2 * n * n * sep;
+        const reduction = n / sep;
+        const concurrency = (n * n) / (log2n * log2n);
+        const bytesFp64 = 8 * n * n;
+        return { sep, denseOps, superOps, reduction, concurrency, bytesFp64 };
+      }
+
+      function setComplexityPreset(n, fam) {
+        cplxN = n;
+        if (fam) cplxFamily = fam;
+        const slider = document.getElementById("cplx-n-slider");
+        if (slider) slider.value = String(n);
+        updateComplexityLab();
+      }
+
+      function setComplexityFamily(fam) {
+        cplxFamily = fam;
+        updateComplexityLab();
+      }
+
+      function fmtFlops(ops) {
+        if (ops >= 1e15) return (ops / 1e15).toFixed(2) + " PFLOP";
+        if (ops >= 1e12) return (ops / 1e12).toFixed(2) + " TFLOP";
+        return (ops / 1e9).toFixed(1) + " GFLOP";
+      }
+
+      function fmtCount(x) {
+        if (x >= 1e6) return (x / 1e6).toFixed(1) + "M";
+        if (x >= 1e3) return (x / 1e3).toFixed(1) + "k";
+        return String(Math.round(x));
+      }
+
+      function updateComplexityLab() {
+        const slider = document.getElementById("cplx-n-slider");
+        if (slider) cplxN = Number(slider.value);
+        document.getElementById("cplx-n-readout").textContent = cplxN.toLocaleString("en-US");
+
+        const fams = ["power", "planar", "mesh3d", "expander"];
+        document
+          .getElementById("cplx-family-btns")
+          .querySelectorAll("button")
+          .forEach((btn, idx) => setLabButton(btn, fams[idx] === cplxFamily));
+
+        const m = modelComplexity(cplxN, cplxFamily);
+        document.getElementById("cplx-sep-val").textContent = `|S| ≈ ${m.sep.toLocaleString("en-US")} · ${
+          m.reduction >= 10 ? Math.round(m.reduction) : m.reduction.toFixed(1)
+        }× less work`;
+        document.getElementById("cplx-work-delta").textContent = `SuperFW: ${fmtFlops(m.superOps)} vs. BlockedFW: ${fmtFlops(m.denseOps)}`;
+        document.getElementById("cplx-work-bar").style.width = (100 / m.reduction).toFixed(2) + "%";
+
+        document.getElementById("cplx-conc-val").textContent = `${fmtCount(m.concurrency)} vs. ${fmtCount(cplxN)}`;
+        document.getElementById("cplx-conc-delta").textContent = `${Math.round(m.concurrency / cplxN).toLocaleString(
+          "en-US"
+        )}× higher asymptotic concurrency than O(n) Dijkstra`;
+
+        const maxConcurrency = modelComplexity(Number(slider.max), cplxFamily).concurrency;
+        document.getElementById("cplx-conc-bar").style.width = ((100 * m.concurrency) / maxConcurrency).toFixed(2) + "%";
+
+        const gb = m.bytesFp64 / 1e9;
+        const ramPct = (100 * gb) / 128;
+        document.getElementById("cplx-mem-val").textContent = gb >= 1 ? gb.toFixed(1) + " GB" : (gb * 1000).toFixed(0) + " MB";
+        document.getElementById("cplx-mem-delta").textContent =
+          ramPct <= 100
+            ? `${ramPct.toFixed(1)}% of the Haswell testbed’s 128 GB RAM`
+            : `Exceeds 128 GB single-node RAM (${ramPct.toFixed(0)}%) — motivates distributed ParallelFW`;
+        document.getElementById("cplx-mem-bar").style.width = Math.min(100, ramPct).toFixed(1) + "%";
+      }
+
+      /* ============================================================
+         ACT IV: DIGITIZED PAPER DATA (FIGURES 6a, 6b, 7a-d, 8 & TABLE 3)
+         ============================================================ */
+      // Approximate values extracted from vector PDF streams on page 9 of sao2020ppopp-apsp.pdf.
+      const FIG6_DATA = {
+        small: {
+          refName: "BlockedFW",
+          series: [
+            { key: "blockedfw", label: "BlockedFW (ref)", color: "#525766" },
+            { key: "superbfs", label: "SuperBFS (no ND)", color: "#2f6db5" },
+            { key: "superfw", label: "SuperFW (ND + eTree)", color: "#e8590c" },
+            { key: "dijkstra", label: "Dijkstra (CSR)", color: "#1b8a6b" },
+          ],
+          rows: [
+            { g: "EB_16384_64", blockedfw: 1.0, superbfs: 1.08, superfw: 1.17, dijkstra: 3.91 },
+            { g: "EB_8192_256", blockedfw: 1.0, superbfs: 1.14, superfw: 1.12, dijkstra: 0.93 },
+            { g: "G67", blockedfw: 1.0, superbfs: 3.81, superfw: 42.02, dijkstra: 15.83 },
+            { g: "OPF_6000", blockedfw: 1.0, superbfs: 3.45, superfw: 123.46, dijkstra: 32.08 },
+            { g: "USpowerGrid", blockedfw: 1.0, superbfs: 3.25, superfw: 32.25, dijkstra: 8.01 },
+            { g: "c-42", blockedfw: 1.0, superbfs: 1.55, superfw: 15.01, dijkstra: 12.71 },
+            { g: "delaunay_n14", blockedfw: 1.0, superbfs: 3.52, superfw: 97.14, dijkstra: 25.59 },
+            { g: "fe_sphere", blockedfw: 1.0, superbfs: 3.66, superfw: 65.07, dijkstra: 23.86 },
+            { g: "hypercube_14", blockedfw: 1.0, superbfs: 2.53, superfw: 4.11, dijkstra: 12.91 },
+            { g: "nd6k", blockedfw: 1.0, superbfs: 1.95, superfw: 4.85, dijkstra: 1.86 },
+            { g: "rgg2d_14", blockedfw: 1.0, superbfs: 3.16, superfw: 12.0, dijkstra: 1.96 },
+            { g: "rgg3d_14", blockedfw: 1.0, superbfs: 1.27, superfw: 1.92, dijkstra: 0.3 },
+          ],
+          ticks: [0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128],
+        },
+        large: {
+          refName: "Dijkstra",
+          series: [
+            { key: "dijkstra", label: "Dijkstra (CSR ref)", color: "#1b8a6b" },
+            { key: "superfw", label: "SuperFW", color: "#e8590c" },
+            { key: "bgl", label: "BoostDijkstra (BGL)", color: "#2f6db5" },
+            { key: "delta", label: "Δ-Step", color: "#8e5bb5" },
+          ],
+          rows: [
+            { g: "c-69", dijkstra: 1.0, superfw: 1.01, bgl: 0.58, delta: 0.23 },
+            { g: "delaunay_n16", dijkstra: 1.0, superfw: 2.95, bgl: 0.73, delta: 0.15 },
+            { g: "email-Enron", dijkstra: 1.0, superfw: 0.25, bgl: 1.04, delta: 0.28 },
+            { g: "fe_tooth", dijkstra: 1.0, superfw: 1.65, bgl: 0.6, delta: 0.31 },
+            { g: "finan512", dijkstra: 1.0, superfw: 7.22, bgl: 0.57, delta: 0.14 },
+            { g: "lpl1", dijkstra: 1.0, superfw: 2.79, bgl: 0.66, delta: 0.15 },
+            { g: "luxembourg_osm", dijkstra: 1.0, superfw: 1.16, bgl: 0.58, delta: 0.05 },
+            { g: "net4-1", dijkstra: 1.0, superfw: 52.13, bgl: 0.52, delta: 0.31 },
+            { g: "oilpan", dijkstra: 1.0, superfw: 5.07, bgl: 0.26, delta: 0.34 },
+            { g: "onera_dual", dijkstra: 1.0, superfw: 0.99, bgl: 0.51, delta: 0.15 },
+            { g: "t60k", dijkstra: 1.0, superfw: 3.35, bgl: 0.74, delta: 0.04 },
+            { g: "wing", dijkstra: 1.0, superfw: 0.85, bgl: 0.49, delta: 0.13 },
+          ],
+          ticks: [1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4, 8, 16, 32, 64],
+        },
+      };
+
+      const FIG7_PANELS = {
+        finan512: {
+          label: "Figure 7a · Shared-memory scaling (finan512)",
+          ticks: [4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048],
+          bgl: [null, 1090.0, 504.0, 269.0, 131.0, 70.2, 83.1],
+          dijkstra: [1050.0, 537.0, 291.0, 163.0, 85.7, 43.1, 30.1],
+          delta: [1230.0, 754.0, 470.0, 310.0, 223.0, 261.0, 366.0],
+          superfw: [94.9, 48.7, 26.2, 14.8, 8.03, 4.25, 4.42],
+        },
+        net4_1: {
+          label: "Figure 7b · Shared-memory scaling (net4-1)",
+          ticks: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048],
+          bgl: [null, null, 1780.1, 996.0, 575.0, 319.0, 255.0],
+          dijkstra: [null, 1600.1, 1010.1, 551.0, 315.0, 159.0, 133.0],
+          delta: [null, 1660.1, 1070.0, 725.0, 516.0, 521.0, 507.0],
+          superfw: [60.5, 32.2, 16.9, 9.94, 5.31, 2.93, 3.17],
+        },
+        email_Enron: {
+          label: "Figure 7c · Shared-memory scaling (email-Enron)",
+          ticks: [8, 16, 32, 64, 128, 256, 512, 1024, 2048],
+          bgl: [378.0, 207.0, 115.0, 63.1, 33.5, 17.2, 14.0],
+          dijkstra: [305.0, 164.0, 91.6, 49.6, 26.2, 13.2, 9.76],
+          delta: [282.0, 183.0, 119.0, 86.2, 63.4, 69.2, 83.5],
+          superfw: [1450.1, 750.0, 408.0, 236.0, 128.0, 69.0, 75.2],
+        },
+        wing: {
+          label: "Figure 7d · Shared-memory scaling (wing)",
+          ticks: [16, 32, 64, 128, 256, 512, 1024],
+          bgl: [711.0, 389.0, 207.0, 115.0, 70.7, 37.1, 33.2],
+          dijkstra: [603.0, 309.0, 165.0, 91.0, 47.4, 23.7, 17.3],
+          delta: [714.0, 451.0, 280.0, 188.0, 136.0, 144.0, 193.0],
+          superfw: [463.0, 238.0, 131.0, 74.4, 40.5, 20.9, 22.0],
+        },
+      };
+
+      const FIG8_DATA = [
+        { g: "EB_16384_64", baseOmp: 22.44, etree: 22.52 },
+        { g: "USpowerGrid", baseOmp: 3.81, etree: 8.01 },
+        { g: "c-42", baseOmp: 17.95, etree: 20.98 },
+        { g: "delaunay_n14", baseOmp: 11.93, etree: 18.58 },
+        { g: "hypercube_14", baseOmp: 21.87, etree: 22.38 },
+        { g: "rgg2d_12", baseOmp: 11.64, etree: 14.97 },
+      ];
+
+      const TABLE3_ROWS = [
+        {
+          name: "USpowerGrid",
+          src: "Power network",
+          cat: "opt",
+          n: "4.9e3",
+          deg: "2.66",
+          ratio: 620,
+          res: "32.3× vs. BlockedFW (4.0× vs. Dijkstra)",
+        },
+        { name: "OPF_6000", src: "Power network", cat: "opt", n: "2.9e4", deg: "9.1", ratio: 1400, res: "123× vs. BlockedFW (3.8× vs. Dijkstra)" },
+        { name: "finan512", src: "Optimization", cat: "opt", n: "7.5e4", deg: "7.9", ratio: 1500, res: "7.2× vs. Dijkstra (4.25 s on 32 cores)" },
+        { name: "net4-1", src: "Optimization", cat: "opt", n: "8.8e4", deg: "28", ratio: 2900, res: "52.1× vs. Dijkstra (2.93 s on 32 cores)" },
+        { name: "c-42", src: "Optimization", cat: "opt", n: "1.0e4", deg: "10.58", ratio: 150, res: "15.0× vs. BlockedFW (1.2× vs. Dijkstra)" },
+        { name: "c-69", src: "Optimization", cat: "opt", n: "6.7e4", deg: "9.24", ratio: 200, res: "1.01× parity with Dijkstra" },
+        { name: "lpl1", src: "Optimization", cat: "opt", n: "3.2e4", deg: "10", ratio: 480, res: "2.8× vs. Dijkstra" },
+        { name: "nd6k", src: "3D mesh", cat: "mesh", n: "1.8e4", deg: "383", ratio: 5.8, res: "4.85× vs. BlockedFW (2.6× vs. Dijkstra)" },
+        { name: "oilpan", src: "Structural", cat: "mesh", n: "7.3e4", deg: "29.1", ratio: 170, res: "5.1× vs. Dijkstra" },
+        { name: "onera_dual", src: "Structural", cat: "mesh", n: "8.5e4", deg: "4.9", ratio: 150, res: "0.99× parity with Dijkstra" },
+        { name: "delaunay_n14", src: "DIMACS10", cat: "mesh", n: "1.6e4", deg: "5.99", ratio: 170, res: "97.1× vs. BlockedFW (3.8× vs. Dijkstra)" },
+        { name: "delaunay_n16", src: "DIMACS10", cat: "mesh", n: "6.5e4", deg: "5.99", ratio: 170, res: "2.95× vs. Dijkstra" },
+        { name: "fe_sphere", src: "DIMACS10", cat: "mesh", n: "1.6e4", deg: "5.99", ratio: 85, res: "65.1× vs. BlockedFW (2.7× vs. Dijkstra)" },
+        { name: "luxembourg_osm", src: "DIMACS10 road", cat: "mesh", n: "1.1e5", deg: "2.1", ratio: 6700, res: "1.16× vs. Dijkstra (105 GB matrix)" },
+        { name: "fe_tooth", src: "DIMACS10", cat: "mesh", n: "7.8e4", deg: "11.6", ratio: 88, res: "1.65× vs. Dijkstra" },
+        { name: "wing", src: "DIMACS10", cat: "mesh", n: "6.2e4", deg: "3.9", ratio: 100, res: "0.85× vs. Dijkstra (20.9 s on 32 cores)" },
+        { name: "t60k", src: "DIMACS10", cat: "mesh", n: "6.0e4", deg: "3.0", ratio: 1100, res: "3.35× vs. Dijkstra" },
+        { name: "email-Enron", src: "SNAP social", cat: "syn", n: "3.7e4", deg: "9.9", ratio: 52, res: "0.25× vs. Dijkstra (scale-free hub)" },
+        { name: "G67", src: "Random", cat: "syn", n: "1.0e4", deg: "4", ratio: 50, res: "42.0× vs. BlockedFW (2.7× vs. Dijkstra)" },
+        { name: "EB_8192_256", src: "Barabási–Albert", cat: "syn", n: "8.1e3", deg: "256", ratio: 2.5, res: "1.12× vs. BlockedFW (expander)" },
+        { name: "EB_16384_64", src: "Barabási–Albert", cat: "syn", n: "1.63e4", deg: "64", ratio: 2.6, res: "1.17× vs. BlockedFW (expander)" },
+        {
+          name: "rgg2d_14",
+          src: "Random Geometric 2D",
+          cat: "syn",
+          n: "1.63e4",
+          deg: "128.17",
+          ratio: 16,
+          res: "12.0× vs. BlockedFW (6.1× vs. Dijkstra)",
+        },
+        {
+          name: "rgg3d_14",
+          src: "Random Geometric 3D",
+          cat: "syn",
+          n: "1.63e4",
+          deg: "910",
+          ratio: 2.57,
+          res: "1.92× vs. BlockedFW (6.4× vs. Dijkstra)",
+        },
+        { name: "hypercube_14", src: "Hypercube", cat: "syn", n: "1.6e4", deg: "28", ratio: 5.0, res: "4.11× vs. BlockedFW (supernodal gain)" },
+      ];
+
+      let fig6Mode = "small";
+      let fig7Key = "finan512";
+      let table3Cat = "all";
+
+      function setFig6View(mode) {
+        fig6Mode = mode === "large" ? "large" : "small";
+        renderFig6();
+      }
+
+      function renderFig6() {
+        const isSmall = fig6Mode === "small";
+        setLabButton(document.getElementById("btn-fig6a"), isSmall);
+        setLabButton(document.getElementById("btn-fig6b"), !isSmall);
+
+        const cfg = FIG6_DATA[fig6Mode];
+        document.getElementById("fig6-title").textContent = isSmall
+          ? "Figure 6a · Small-graph speedup over BlockedFW"
+          : "Figure 6b · Large-graph speedup over CSR Dijkstra";
+        document.getElementById("fig6-sub").textContent = isSmall
+          ? "Speedup over multithreaded BlockedFW (1.0× baseline). Higher is faster."
+          : "Speedup over multithreaded CSR Dijkstra (1.0× baseline). Bars above 1× beat Dijkstra; bars below 1× are slower.";
+
+        const svg = document.getElementById("fig6-svg");
+        const W = 920;
+        const H = 335;
+        const left = 58;
+        const right = W - 18;
+        const top = 26;
+        const bottom = H - 64;
+
+        const lo = Math.log2(cfg.ticks[0]);
+        const hi = Math.log2(cfg.ticks[cfg.ticks.length - 1]);
+        const y = (sp) => bottom - ((bottom - top) * (Math.log2(sp) - lo)) / (hi - lo);
+        const yBase = y(1.0);
+
+        let out = `<text x="${left}" y="15" class="tick-label">Speedup over ${cfg.refName} (log₂ scale)</text>`;
+        cfg.ticks.forEach((tv) => {
+          const py = y(tv);
+          const lbl = tv >= 1 ? tv + "×" : "1/" + Math.round(1 / tv) + "×";
+          out += `<line x1="${left}" y1="${py}" x2="${right}" y2="${py}" class="${tv === 1 ? "baseline" : "gridline"}" />`;
+          out += `<text x="${left - 8}" y="${py + 4}" text-anchor="end" class="tick-label">${lbl}</text>`;
+        });
+
+        const groupW = (right - left) / cfg.rows.length;
+        const barW = (groupW * 0.76) / cfg.series.length;
+
+        cfg.rows.forEach((row, gi) => {
+          const gx = left + gi * groupW + groupW * 0.12;
+          cfg.series.forEach((s, si) => {
+            const val = row[s.key];
+            const bx = gx + si * barW;
+            const py = y(val);
+            const barTop = Math.min(py, yBase);
+            const barH = Math.max(1.5, Math.abs(yBase - py));
+            const normT = (1 / val).toFixed(3);
+            out += `<rect x="${bx.toFixed(1)}" y="${barTop.toFixed(1)}" width="${(barW - 1.5).toFixed(1)}" height="${barH.toFixed(1)}" fill="${
+              s.color
+            }"><title>${row.g} · ${s.label}: ${val.toFixed(2)}× speedup (normalized T = ${normT})</title></rect>`;
+            if (s.key === "superfw" && (val >= 2.5 || val <= 0.35)) {
+              const ly = val >= 1 ? barTop - 4 : barTop + barH + 11;
+              out += `<text x="${(bx + barW / 2).toFixed(1)}" y="${ly.toFixed(
+                1
+              )}" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="700" fill="var(--tertiary)">${
+                val >= 10 ? Math.round(val) : val.toFixed(val < 1 ? 2 : 1)
+              }×</text>`;
+            }
+          });
+          const lx = left + (gi + 0.5) * groupW;
+          out += `<text transform="translate(${lx.toFixed(1)}, ${
+            bottom + 14
+          }) rotate(-24)" text-anchor="end" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">${row.g}</text>`;
+        });
+
+        svg.innerHTML = out;
+        document.getElementById("fig6-key").innerHTML = cfg.series
+          .map((s) => `<span><b aria-hidden="true" style="color:${s.color}">■</b> ${s.label}</span>`)
+          .join("");
+
+        const det = document.getElementById("fig6-values");
+        det.querySelector("summary").textContent = `View digitized values · Figure ${isSmall ? "6a" : "6b"}`;
+        det.querySelector(".matrix-wrap").innerHTML = `<table class="data-table">
+          <caption>Figure ${isSmall ? "6a" : "6b"} · Speedup over ${cfg.refName} (and normalized execution time T in parentheses)</caption>
+          <thead><tr><th scope="col">Graph</th>${cfg.series.map((s) => `<th scope="col">${s.label}</th>`).join("")}</tr></thead>
+          <tbody>${cfg.rows
+            .map(
+              (r) =>
+                `<tr><th scope="row">${r.g}</th>${cfg.series
+                  .map((s) => `<td>${r[s.key].toFixed(2)}× (${(1 / r[s.key]).toFixed(3)})</td>`)
+                  .join("")}</tr>`
+            )
+            .join("")}</tbody></table>`;
+      }
+
+      function setFig7Panel(key) {
+        fig7Key = FIG7_PANELS[key] ? key : "finan512";
+        renderFig7();
+      }
+
+      function renderFig7() {
+        ["finan512", "net4_1", "email_Enron", "wing"].forEach((k) => setLabButton(document.getElementById("btn-f7-" + k), k === fig7Key));
+        const panel = FIG7_PANELS[fig7Key];
+        document.getElementById("fig7-title").textContent = panel.label;
+
+        const threads = [1, 2, 4, 8, 16, 32, 64];
+        const series = [
+          { key: "bgl", label: "BoostDijkstra (BGL)", color: "#2f6db5", sym: "▲" },
+          { key: "dijkstra", label: "Dijkstra (CSR)", color: "#1b8a6b", sym: "◆" },
+          { key: "delta", label: "Δ-Step", color: "#8e5bb5", sym: "■" },
+          { key: "superfw", label: "SuperFW", color: "#e8590c", sym: "●" },
+        ];
+
+        const svg = document.getElementById("fig7-svg");
+        const W = 470;
+        const H = 300;
+        const left = 56;
+        const right = W - 20;
+        const top = 28;
+        const bottom = H - 46;
+        const x = (idx) => left + ((right - left) * idx) / (threads.length - 1);
+        const lo = Math.log2(panel.ticks[0]);
+        const hi = Math.log2(panel.ticks[panel.ticks.length - 1]);
+        const y = (sec) => bottom - ((bottom - top) * (Math.log2(sec) - lo)) / (hi - lo);
+
+        // Shaded hyperthreading band (>32 threads)
+        let out = `<rect x="${x(5)}" y="${top}" width="${right - x(5)}" height="${bottom - top}" fill="var(--tint-3)" opacity="0.5" />`;
+        out += `<text x="${(x(5) + right) / 2}" y="${
+          top + 13
+        }" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" fill="var(--positive)">SMT (64t)</text>`;
+        out += `<text x="${left}" y="15" class="tick-label">Runtime in seconds (log₂ scale · lower is faster)</text>`;
+        out += `<text x="${(left + right) / 2}" y="${H - 6}" text-anchor="middle" class="tick-label">Threads</text>`;
+
+        panel.ticks.forEach((tv) => {
+          const py = y(tv);
+          out += `<line x1="${left}" y1="${py}" x2="${right}" y2="${py}" class="gridline" />`;
+          out += `<text x="${left - 8}" y="${py + 4}" text-anchor="end" class="tick-label">${tv}</text>`;
+        });
+        out += `<line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}" class="baseline" />`;
+        threads.forEach((t, idx) => {
+          out += `<text x="${x(idx)}" y="${bottom + 18}" text-anchor="middle" class="tick-label">${t}</text>`;
+        });
+
+        series.forEach((s) => {
+          const arr = panel[s.key];
+          const pts = [];
+          arr.forEach((v, idx) => {
+            if (v != null) pts.push(`${x(idx).toFixed(1)},${y(v).toFixed(1)}`);
+          });
+          out += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.key === "superfw" ? "2.6" : "1.9"}" points="${pts.join(" ")}" />`;
+          arr.forEach((v, idx) => {
+            if (v == null) return;
+            out += `<g transform="translate(${x(idx).toFixed(1)} ${y(v).toFixed(1)})"><title>${s.label} @ ${threads[idx]} threads: ${
+              v >= 100 ? Math.round(v) : v.toFixed(2)
+            } s</title><text fill="${s.color}" font-size="11" font-family="sans-serif" text-anchor="middle" y="3.8">${s.sym}</text></g>`;
+          });
+        });
+
+        svg.innerHTML = out;
+        document.getElementById("fig7-key").innerHTML = series
+          .map((s) => `<span><b aria-hidden="true" style="color:${s.color}">${s.sym}</b> ${s.label}</span>`)
+          .join("");
+
+        const det = document.getElementById("fig7-values");
+        det.querySelector("summary").textContent = "View digitized values · " + panel.label.split(" · ")[0];
+        det.querySelector(".matrix-wrap").innerHTML = `<table class="data-table">
+          <caption>${panel.label} · Runtime in seconds (dash means omitted / timed out)</caption>
+          <thead><tr><th scope="col">Threads</th>${series.map((s) => `<th scope="col">${s.label}</th>`).join("")}</tr></thead>
+          <tbody>${threads
+            .map(
+              (t, idx) =>
+                `<tr><th scope="row">${t}</th>${series
+                  .map((s) => {
+                    const v = panel[s.key][idx];
+                    return `<td>${v == null ? "—" : v >= 100 ? Math.round(v) : v.toFixed(2)}</td>`;
+                  })
+                  .join("")}</tr>`
+            )
+            .join("")}</tbody></table>`;
+      }
+
+      function renderFig8() {
+        const svg = document.getElementById("fig8-svg");
+        const W = 470;
+        const H = 300;
+        const left = 46;
+        const right = W - 16;
+        const top = 26;
+        const bottom = H - 56;
+        const y = (sp) => bottom - ((bottom - top) * sp) / 35;
+
+        let out = `<text x="${left}" y="15" class="tick-label">Speedup on 32 cores over 1-core SuperFW</text>`;
+        [0, 5, 10, 15, 20, 25, 30, 35].forEach((tv) => {
+          out += `<line x1="${left}" y1="${y(tv)}" x2="${right}" y2="${y(tv)}" class="${tv === 0 ? "baseline" : "gridline"}" />`;
+          out += `<text x="${left - 8}" y="${y(tv) + 4}" text-anchor="end" class="tick-label">${tv}</text>`;
+        });
+
+        // Reference horizontal lines from Figure 8
+        out += `<line x1="${left}" y1="${y(32)}" x2="${right}" y2="${y(32)}" stroke="var(--on-surface)" stroke-width="1.3" />`;
+        out += `<text x="${right - 4}" y="${
+          y(32) - 4
+        }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface)">32 physical cores</text>`;
+        out += `<line x1="${left}" y1="${y(27.1)}" x2="${right}" y2="${y(27.1)}" stroke="#1b8a6b" stroke-width="1.2" stroke-dasharray="4 3" />`;
+        out += `<text x="${right - 4}" y="${
+          y(27.1) - 3
+        }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="var(--positive)">Max Dijkstra (27.1×)</text>`;
+        out += `<line x1="${left}" y1="${y(24.1)}" x2="${right}" y2="${y(24.1)}" stroke="#525766" stroke-width="1.2" stroke-dasharray="4 3" />`;
+        out += `<text x="${right - 4}" y="${
+          y(24.1) - 4
+        }" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="#525766">Max BlockedFW (24.1×)</text>`;
+
+        const groupW = (right - left) / FIG8_DATA.length;
+        const barW = groupW * 0.34;
+        FIG8_DATA.forEach((d, gi) => {
+          const gx = left + gi * groupW + groupW * 0.14;
+          [
+            { val: d.baseOmp, col: "#2f6db5", lbl: "Baseline OpenMP" },
+            { val: d.etree, col: "var(--data-1)", lbl: "+eTree Parallelism" },
+          ].forEach((b, bi) => {
+            const bx = gx + bi * (barW + 2);
+            const py = y(b.val);
+            // Keep tall bar labels clear of the 24.1× reference line.
+            const inside = py - y(24.1) < 16;
+            out += `<rect x="${bx.toFixed(1)}" y="${py.toFixed(1)}" width="${barW.toFixed(1)}" height="${(bottom - py).toFixed(1)}" fill="${
+              b.col
+            }"><title>${d.g} · ${b.lbl}: ${b.val.toFixed(1)}× speedup</title></rect>`;
+            out += `<text x="${(bx + barW / 2).toFixed(1)}" y="${(inside ? py + 12 : py - 4).toFixed(
+              1
+            )}" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" fill="${
+              inside ? "var(--on-primary)" : "var(--on-surface)"
+            }">${b.val.toFixed(1)}</text>`;
+          });
+          const lx = left + (gi + 0.5) * groupW;
+          out += `<text transform="translate(${lx.toFixed(1)}, ${
+            bottom + 14
+          }) rotate(-22)" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">${d.g}</text>`;
+        });
+
+        svg.innerHTML = out;
+        document.getElementById("fig8-key").innerHTML =
+          `<span><b aria-hidden="true" style="color:#2f6db5">■</b> Baseline OpenMP (loop parallelism only)</span>` +
+          `<span><b aria-hidden="true" style="color:var(--data-1)">■</b> +eTree cousin parallelism</span>`;
+
+        document.getElementById("fig8-values").querySelector(".matrix-wrap").innerHTML = `<table class="data-table">
+          <caption>Figure 8 · 32-core speedup over sequential SuperFW</caption>
+          <thead><tr><th scope="col">Graph</th><th scope="col">Baseline OpenMP</th><th scope="col">+eTree Parallelism</th><th scope="col">eTree Gain</th></tr></thead>
+          <tbody>${FIG8_DATA.map(
+            (d) =>
+              `<tr><th scope="row">${d.g}</th><td>${d.baseOmp.toFixed(1)}×</td><td>${d.etree.toFixed(1)}×</td><td>${(d.etree / d.baseOmp).toFixed(
+                2
+              )}×</td></tr>`
+          ).join("")}</tbody></table>`;
+      }
+
+      function filterTable3(cat) {
+        table3Cat = cat;
+        ["all", "opt", "mesh", "syn"].forEach((c) => setLabButton(document.getElementById("t3-" + c), c === cat));
+        const rows = TABLE3_ROWS.filter((r) => cat === "all" || r.cat === cat);
+        document.getElementById("table3-body").innerHTML = rows
+          .map((r) => {
+            const cls = r.ratio >= 500 ? "heat-peak" : r.ratio >= 80 ? "heat-good" : r.ratio < 10 ? "heat-warn" : "";
+            return `<tr>
+              <td><code>${r.name}</code></td>
+              <td>${r.src}</td>
+              <td class="num">${r.n}</td>
+              <td class="num">${r.deg}</td>
+              <td class="num ${cls}">${r.ratio >= 10 ? r.ratio.toLocaleString("en-US") : r.ratio}</td>
+              <td class="num">${r.res}</td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      /* ============================================================
+         BOOTSTRAPPING
+         ============================================================ */
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
+        }
+        renderOrderLab();
+        renderNdLab();
+        updateComplexityLab();
+        renderFig6();
+        renderFig7();
+        renderFig8();
+        filterTable3("all");
+      });
+    </script>
+  </body>
+</html>

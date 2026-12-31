@@ -72,6 +72,7 @@ jobs:
           bundle exec jekyll build --lsi
           bundle exec ruby scripts/seo_check.rb --check-projects
           node scripts/check_parallelfw.cjs
+          node scripts/check_superfw.cjs
 
       - name: Check publisher links with a DOI fallback for outages
         run: ruby scripts/check_publisher_links.rb >> .lycheeignore

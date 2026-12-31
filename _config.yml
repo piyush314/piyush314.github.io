@@ -285,6 +285,7 @@ jekyll-minifier:
     - "publications/amplitude-decoupling/index.html"
     # Preserve inline SVG templates and whitespace around CSS clamp() operators.
     - "publications/parallelfw/index.html"
+    - "publications/superfw/index.html"
   uglifier_args:
     harmony: true
   compress_html: false

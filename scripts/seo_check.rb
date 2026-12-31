@@ -11,10 +11,12 @@ HOST = URI(ORIGIN).host
 NEWS = '/news/'
 PREPRINT = '/news/announcement_4/'
 COMPANIONS = {
-  '/publications/amplitude-decoupling/' => [5, 'sao2026-neurips-amplitude.pdf'],
-  '/publications/parallelfw/' => [6, 'sao2020hpdc-apsp.pdf']
+  '/publications/amplitude-decoupling/' => [5, 'sao2026-neurips-amplitude.pdf', nil],
+  '/publications/parallelfw/' => [6, 'sao2020hpdc-apsp.pdf', '10.1145/3431379.3460651'],
+  '/publications/superfw/' => [4, 'sao2020ppopp-apsp.pdf', '10.1145/3332466.3374533']
 }.freeze
 PROJECT_PAGES = %w[
+  /forsee/
   /gauge-floors/
   /ghosts-of-softmax/
   /neumanOpt/
@@ -132,7 +134,7 @@ press = rows.find { |row| row.at_css('a[href^="https://alphasignal.ai/paper/"]')
 errors << 'Expected separate Ghosts of Softmax preprint and AlphaSignal rows' unless preprint && press && preprint != press
 errors << 'Ghosts of Softmax must stay in the sitemap' unless urls.include?(ORIGIN + PREPRINT)
 
-COMPANIONS.each do |path, (author_count, filename)|
+COMPANIONS.each do |path, (author_count, filename, expected_doi)|
   paper = docs.fetch(path)
   %w[citation_title citation_author citation_publication_date citation_conference_title citation_pdf_url].each do |key|
     errors << "#{path} missing #{key}" if meta(paper, key).all?(&:empty?)
@@ -140,8 +142,8 @@ COMPANIONS.each do |path, (author_count, filename)|
   errors << "#{path} expected #{author_count} authors" unless meta(paper, 'citation_author').uniq.size == author_count
   if path == '/publications/amplitude-decoupling/'
     errors << 'Missing readable NeurIPS abstract' if paper.at_css('#paper .prose')&.text.to_s.strip.empty?
-  elsif meta(paper, 'citation_doi') != ['10.1145/3431379.3460651']
-    errors << 'Incorrect ParallelFW DOI'
+  elsif expected_doi && meta(paper, 'citation_doi') != [expected_doi]
+    errors << "Incorrect DOI for #{path}"
   end
   meta(paper, 'citation_pdf_url').each do |pdf|
     name = pdf.delete_prefix(ORIGIN + path)

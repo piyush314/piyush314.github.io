@@ -60,7 +60,7 @@ graph TB
 
 ### SuperFW: Supernodal APSP (PPoPP 2020)
 
-Applies sparse Cholesky-style techniques to APSP. Vertices with similar adjacency structure are grouped into supernodes, enabling blocked operations that improve cache locality. Achieves **50× speedup** over baselines for several graph classes.
+Applies sparse Cholesky-style techniques—nested-dissection ordering, symbolic analysis, supernodal block-sparse traversal, and elimination-tree parallelism—to Floyd–Warshall ([interactive companion]({{ '/publications/superfw/' | relative_url }})). Achieves up to **123× speedup** over blocked Floyd–Warshall and up to **52× speedup** over multithreaded Dijkstra on 32 cores.
 
 ### DSNAPSHOT on Summit (SC20)
 
@@ -92,7 +92,7 @@ The algorithms developed here have been patented and transitioned to production 
 
 ## Key Publications
 
-- P. Sao, R. Kannan, P. Gera, R. Vuduc. _A Supernodal All-Pairs Shortest Path Algorithm._ PPoPP 2020 {% cite sao2020supernodal %}.
+- P. Sao, R. Kannan, P. Gera, R. Vuduc. _A Supernodal All-Pairs Shortest Path Algorithm._ PPoPP 2020 ([Interactive page]({{ '/publications/superfw/' | relative_url }})) {% cite sao2020supernodal %}.
 - R. Kannan, P. Sao, H. Lu, et al. _Scalable Knowledge Graph Analytics at 136 Petaflop/s._ SC 2020. **Gordon Bell Finalist** {% cite kannan2020scalable %}.
 - P. Sao, H. Lu, R. Kannan, V. Thakkar, R. Vuduc, T. Potok. _Scalable All-pairs Shortest Paths for Huge Graphs on Multi-GPU Clusters._ HPDC 2021 ([Interactive page](https://piyushsao.org/publications/parallelfw/)) {% cite sao2020scalable %}.
 - R. Kannan, P. Sao, H. Lu, et al. _Exaflops Biomedical Knowledge Graph Analytics._ SC 2022. **Gordon Bell Finalist** {% cite kannan2022exaflops %}.
