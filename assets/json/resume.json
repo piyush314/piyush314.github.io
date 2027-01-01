@@ -81,7 +81,10 @@
       "endDate": "2018-01-01",
       "score": "",
       "courses": [],
-      "details": ["Thesis: Scalable and Resilient Sparse Linear Solvers", "Advisor: Dr. Richard Vuduc"]
+      "details": [
+        "Thesis: Scalable and Resilient Sparse Linear Solvers",
+        "Advisor: Dr. Richard Vuduc"
+      ]
     },
     {
       "institution": "Georgia Institute of Technology",
@@ -185,6 +188,14 @@
       "authors": "Sao, Piyush; Teranishi, Keita; Seal, Sudip K.; Valero-Lara, Pedro; Miniskar, Narasinga Rao",
       "pages": "",
       "url": "https://neurips.cc/virtual/2026/poster/148358"
+    },
+    {
+      "name": "Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs",
+      "publisher": "Preprint",
+      "releaseDate": "2026-10-01",
+      "authors": "Sao, Piyush; Sajjan, Manas",
+      "pages": "",
+      "url": "https://piyushsao.org/ramanujan-pairing/"
     },
     {
       "name": "Lee–Yang Structure Does Not Imply Thermal Monotonicity",
@@ -575,87 +586,121 @@
     {
       "name": "C",
       "level": "Proficient",
-      "keywords": ["Programming Languages"]
+      "keywords": [
+        "Programming Languages"
+      ]
     },
     {
       "name": "Python",
       "level": "Proficient",
-      "keywords": ["Programming Languages"]
+      "keywords": [
+        "Programming Languages"
+      ]
     },
     {
       "name": "C++",
       "level": "",
-      "keywords": ["Programming Languages"]
+      "keywords": [
+        "Programming Languages"
+      ]
     },
     {
       "name": "MPI",
       "level": "",
-      "keywords": ["Parallel Programming"]
+      "keywords": [
+        "Parallel Programming"
+      ]
     },
     {
       "name": "OpenMP",
       "level": "",
-      "keywords": ["Parallel Programming"]
+      "keywords": [
+        "Parallel Programming"
+      ]
     },
     {
       "name": "CUDA",
       "level": "",
-      "keywords": ["Parallel Programming"]
+      "keywords": [
+        "Parallel Programming"
+      ]
     },
     {
       "name": "MATLAB",
       "level": "",
-      "keywords": ["Scientific Computing"]
+      "keywords": [
+        "Scientific Computing"
+      ]
     },
     {
       "name": "NumPy",
       "level": "",
-      "keywords": ["Scientific Packages"]
+      "keywords": [
+        "Scientific Packages"
+      ]
     },
     {
       "name": "Pandas",
       "level": "",
-      "keywords": ["Scientific Packages"]
+      "keywords": [
+        "Scientific Packages"
+      ]
     },
     {
       "name": "LAPACK",
       "level": "",
-      "keywords": ["Scientific Packages"]
+      "keywords": [
+        "Scientific Packages"
+      ]
     },
     {
       "name": "Matplotlib",
       "level": "",
-      "keywords": ["Visualization"]
+      "keywords": [
+        "Visualization"
+      ]
     },
     {
       "name": "D3.js",
       "level": "",
-      "keywords": ["Visualization"]
+      "keywords": [
+        "Visualization"
+      ]
     },
     {
       "name": "Graphviz",
       "level": "",
-      "keywords": ["Visualization"]
+      "keywords": [
+        "Visualization"
+      ]
     },
     {
       "name": "Inkscape",
       "level": "",
-      "keywords": ["Visualization"]
+      "keywords": [
+        "Visualization"
+      ]
     },
     {
       "name": "SQL",
       "level": "",
-      "keywords": ["General Purpose"]
+      "keywords": [
+        "General Purpose"
+      ]
     },
     {
       "name": "LaTeX",
       "level": "",
-      "keywords": ["General Purpose"]
+      "keywords": [
+        "General Purpose"
+      ]
     },
     {
       "name": "Git",
       "level": "",
-      "keywords": ["General Purpose"]
+      "keywords": [
+        "General Purpose"
+      ]
     }
   ],
   "languages": [],
@@ -665,6 +710,6 @@
   "meta": {
     "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2027-01-01T05:18:59Z"
+    "lastModified": "2027-01-01T16:30:19Z"
   }
 }

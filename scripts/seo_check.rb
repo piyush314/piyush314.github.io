@@ -21,16 +21,23 @@ PROJECT_PAGES = %w[
   /ghosts-of-softmax/
   /neumanOpt/
   /pairing-lab/
+  /ramanujan-pairing/
   /random-projection-geometry/
 ].map { |path| ORIGIN + path }.freeze
 
 # Only these explicitly linked files are outside the local Pages build.
 NOTEBOOKS = {
   'pairing-lab' => "#{ORIGIN}/pairing-lab/reader/PairingLab.ipynb",
-  'forsee' => "#{ORIGIN}/forsee/MatrixLab.ipynb"
+  'forsee' => "#{ORIGIN}/forsee/MatrixLab.ipynb",
+  'ramanujan-pairing' => "#{ORIGIN}/ramanujan-pairing/Pairing.ipynb"
 }.freeze
 PAIRING_FILES = ["#{ORIGIN}/pairing-lab/reader/PairingLab.html", NOTEBOOKS.fetch('pairing-lab')].freeze
-PROJECT_FILES = (PAIRING_FILES + NOTEBOOKS.values).uniq.freeze
+RAMANUJAN_FILES = [
+  "#{ORIGIN}/ramanujan-pairing/Pairing-guide.html",
+  "#{ORIGIN}/ramanujan-pairing/Tower-and-response.html",
+  NOTEBOOKS.fetch('ramanujan-pairing')
+].freeze
+PROJECT_FILES = (PAIRING_FILES + RAMANUJAN_FILES + NOTEBOOKS.values).uniq.freeze
 LEE_YANG = '/publications/lee-yang-fermions/'
 
 def meta(doc, name)
@@ -71,7 +78,7 @@ Dir.glob('**/*.html', base: root).each do |file|
   end
   docs[path] = doc unless file.start_with?('assets/')
 end
-['/', NEWS, PREPRINT, LEE_YANG, '/projects/10_leeyang/', *COMPANIONS.keys, '/404.html'].each { |path| abort "Missing #{path}" unless docs.key?(path) }
+['/', NEWS, PREPRINT, LEE_YANG, '/projects/10_leeyang/', '/projects/11_ramanujan_pairing/', *COMPANIONS.keys, '/404.html'].each { |path| abort "Missing #{path}" unless docs.key?(path) }
 (urls - docs.keys.map { |path| ORIGIN + path }).each { |url| errors << "Unexpected sitemap URL #{url}" }
 
 archive_links = docs.flat_map do |path, doc|
@@ -219,7 +226,8 @@ publications.css('#paper-list [data-topics]').each do |paper|
 end
 badges = {
   'pairing-lab' => %w[sao2026pairing sao2026semidefinite sao2026circle sao2026curvature],
-  'forsee' => %w[sao2026rounding sao2026nuclearnorm sao2026secondmoment sao2026contraction]
+  'forsee' => %w[sao2026rounding sao2026nuclearnorm sao2026secondmoment sao2026contraction],
+  'ramanujan-pairing' => %w[sao2026ramanujan]
 }
 badges.each do |project, keys|
   keys.each do |key|
@@ -236,6 +244,10 @@ end
 errors << 'Paper 5 is outside PairingLab' if publications.at_css('#sao2026monotonicity .lean-badge-btn')
 PAIRING_FILES.each do |url|
   errors << "Guide missing #{url}" unless guide.at_css("a[href='#{url}']")
+end
+ramanujan_project = docs.fetch('/projects/11_ramanujan_pairing/')
+RAMANUJAN_FILES.each do |url|
+  errors << "Ramanujan project page missing #{url}" unless ramanujan_project.at_css("a[href='#{url}']")
 end
 
 if check_projects

@@ -1,6 +1,7 @@
 # Group by BibTeX key. Papers can appear under more than one topic.
 - label: Graph algorithms
   papers:
+    - sao2026ramanujan
     - prokopenko2022single
     - kannan2022exaflops
     - sao2020scalable
@@ -91,4 +92,4 @@
 - label: Resilience
   papers: [sao2019self, sao2013sscg, sao2016sccc, phdthesis, engelmann2022resilience]
 - label: Mathematical physics
-  papers: [sao2026pairing, sao2026semidefinite, sao2026curvature, sao2026circle, sao2026monotonicity]
+  papers: [sao2026ramanujan, sao2026pairing, sao2026semidefinite, sao2026curvature, sao2026circle, sao2026monotonicity]
