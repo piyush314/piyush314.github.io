@@ -9,6 +9,8 @@ on:
       - "assets/**"
       - "_bibliography/**"
       - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
       - "_plugins/**"
       - ".lycheeignore"
       - "**.html"
@@ -31,6 +33,8 @@ on:
       - "assets/**"
       - "_bibliography/**"
       - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
       - "_plugins/**"
       - ".lycheeignore"
       - "**.html"
@@ -61,6 +65,12 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts
+
       - name: Render the site from this revision
         env:
           JEKYLL_ENV: production
@@ -73,6 +83,8 @@ jobs:
           bundle exec ruby scripts/seo_check.rb --check-projects
           node scripts/check_parallelfw.cjs
           node scripts/check_superfw.cjs
+          node scripts/check_leeyang.cjs
+          node scripts/check_leeyang_browser.cjs
 
       - name: Check publisher links with a DOI fallback for outages
         run: ruby scripts/check_publisher_links.rb >> .lycheeignore

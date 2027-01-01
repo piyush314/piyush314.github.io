@@ -1,0 +1,2516 @@
+---
+layout: none
+permalink: /publications/lee-yang-fermions/
+last_modified_at: 2027-01-01
+title: "Lee–Yang Zeros for Superconducting Fermions in Attractive Hubbard Models"
+description: "Explore five Lee–Yang preprints through four interactive labs on pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies."
+---
+
+{% assign companion_url = page.url | replace: 'index.html', '' | absolute_url %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta
+      name="keywords"
+      content="Lee-Yang theorem, fermionic Lee-Yang zeros, attractive Hubbard model, superconductivity, pairing susceptibility, cond-mat.supr-con, Bogoliubov-de Gennes, equal-time pair order, thermal monotonicity, Lean 4 formalization, PairingLab"
+    />
+    <meta name="author" content="Piyush Sao" />
+    {% if site.enable_google_verification %}
+    <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}" />
+    {% endif %}
+    <link rel="canonical" href="{{ companion_url | escape }}" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:site_name" content="{{ site.title | escape }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ page.title | escape }} | {{ site.title | escape }}" />
+    <meta property="og:description" content="{{ page.description | escape }}" />
+    <meta property="og:url" content="{{ companion_url | escape }}" />
+    <meta property="og:image" content="{{ site.og_image | absolute_url | escape }}" />
+    <meta property="og:locale" content="{{ site.lang | escape }}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{ page.title | escape }}" />
+    <meta name="twitter:description" content="{{ page.description | escape }}" />
+    <meta name="twitter:image" content="{{ site.og_image | absolute_url | escape }}" />
+    {% if site.x_username %}
+    <meta name="twitter:site" content="@{{ site.x_username | escape }}" />
+    <meta name="twitter:creator" content="@{{ site.x_username | escape }}" />
+    {% endif %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "mainEntity": { "@id": {{ companion_url | append: '#papers-list' | jsonify }} },
+            "@id": {{ companion_url | jsonify }},
+            "url": {{ companion_url | jsonify }},
+            "name": {{ page.title | jsonify }},
+            "description": {{ page.description | jsonify }},
+            "inLanguage": "en",
+            "dateModified": "2027-01-01",
+            "about": [
+              "Condensed Matter Physics",
+              "Superconductivity",
+              "Attractive Hubbard Model",
+              "Lee–Yang Theorem",
+              "Formal Verification in Lean 4"
+            ],
+            "isPartOf": { "@id": {{ '/#website' | absolute_url | jsonify }} },
+            "author": { "@type": "Person", "name": "Piyush Sao", "@id": {{ '/#person' | absolute_url | jsonify }}, "url": "https://piyushsao.org/" }
+          },
+          {
+            "@type": "ItemList",
+            "@id": {{ companion_url | append: '#papers-list' | jsonify }},
+            "name": "Fermionic Lee–Yang Theorem Series (Five Preprints)",
+            "numberOfItems": 5,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "ScholarlyArticle",
+                  "headline": "A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems",
+                  "author": { "@type": "Person", "name": "Piyush Sao", "url": "https://piyushsao.org/" },
+                  "datePublished": "2026-09-15",
+                  "identifier": "https://doi.org/10.5281/zenodo.22776588",
+                  "url": "https://doi.org/10.5281/zenodo.22776588",
+                  "sameAs": "https://zenodo.org/records/22776588",
+                  "encoding": { "@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://zenodo.org/records/22776588/files/main.pdf" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "ScholarlyArticle",
+                  "headline": "Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros",
+                  "author": { "@type": "Person", "name": "Piyush Sao", "url": "https://piyushsao.org/" },
+                  "datePublished": "2026-09-19",
+                  "identifier": "https://doi.org/10.5281/zenodo.22841847",
+                  "url": "https://doi.org/10.5281/zenodo.22841847",
+                  "sameAs": "https://zenodo.org/records/22841847",
+                  "encoding": { "@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://zenodo.org/records/22841847/files/paper.pdf" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "ScholarlyArticle",
+                  "headline": "A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements",
+                  "author": { "@type": "Person", "name": "Piyush Sao", "url": "https://piyushsao.org/" },
+                  "datePublished": "2026-09-21",
+                  "identifier": "https://doi.org/10.5281/zenodo.22883706",
+                  "url": "https://doi.org/10.5281/zenodo.22883706",
+                  "sameAs": "https://zenodo.org/records/22883706",
+                  "encoding": { "@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://zenodo.org/records/22883706/files/main.pdf" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "ScholarlyArticle",
+                  "headline": "Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature",
+                  "author": { "@type": "Person", "name": "Piyush Sao", "url": "https://piyushsao.org/" },
+                  "datePublished": "2026-09-16",
+                  "identifier": "https://doi.org/10.5281/zenodo.22801773",
+                  "url": "https://doi.org/10.5281/zenodo.22801773",
+                  "sameAs": "https://zenodo.org/records/22801773",
+                  "encoding": { "@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://zenodo.org/records/22801773/files/main.pdf" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "ScholarlyArticle",
+                  "headline": "Lee–Yang Structure Does Not Imply Thermal Monotonicity",
+                  "author": { "@type": "Person", "name": "Piyush Sao", "url": "https://piyushsao.org/" },
+                  "datePublished": "2026-09-23",
+                  "identifier": "https://doi.org/10.5281/zenodo.22923019",
+                  "url": "https://doi.org/10.5281/zenodo.22923019",
+                  "sameAs": "https://zenodo.org/records/22923019",
+                  "encoding": { "@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://zenodo.org/records/22923019/files/paper.pdf" }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://piyushsao.org/pairing-lab/#software",
+            "name": "PairingLab — Lean 4 Formalization of Fermionic Lee–Yang Zeros",
+            "codeRepository": "https://github.com/piyush314/pairing-lab",
+            "url": "https://piyushsao.org/pairing-lab/",
+            "programmingLanguage": ["Lean 4", "Python"],
+            "runtimePlatform": "Lean 4.19.0 / Mathlib v4.19.0",
+            "author": { "@type": "Person", "name": "Piyush Sao", "url": "https://piyushsao.org/" }
+          }
+        ]
+      }
+    </script>
+    {% include scripts/google-analytics.liquid %}
+    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Roboto+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/libs/katex-0.18.2/katex.min.css" />
+    <script defer src="/assets/libs/katex-0.18.2/katex.min.js"></script>
+    <script defer src="/assets/libs/katex-0.18.2/contrib/auto-render.min.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #f7f7f5;
+        --surface-2: #eff2f0;
+        --ink: #12181a;
+        --muted: #525f63;
+        --rule: #dce2e0;
+        --ink-rule: #12181a;
+        --data-1: #bd480a;
+        --data-2: #1f5fa8;
+        --data-3: #0f6b58;
+        --data-4: #7b3fa0;
+        --code-bg: #10252b;
+        --code-fg: #e2efed;
+        --tint-1: #fdf1ea;
+        --tint-2: #eef4fb;
+        --tint-3: #eaf5f1;
+        --tint-4: #f5eff9;
+        --font-head: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+        --font-body: "Newsreader", Georgia, serif;
+        --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: var(--bar-height, 8rem);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: clamp(1.04rem, 0.99rem + 0.2vw, 1.15rem);
+        line-height: 1.66;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--data-3);
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: var(--data-1);
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2.5px solid var(--data-1);
+        outline-offset: 2px;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-head);
+        color: var(--ink);
+        letter-spacing: -0.024em;
+        line-height: 1.14;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.15rem, 1.35rem + 3vw, 3.55rem);
+        font-weight: 700;
+      }
+      h2 {
+        font-size: clamp(1.55rem, 1.15rem + 1.45vw, 2.15rem);
+        font-weight: 680;
+      }
+      h3 {
+        font-size: clamp(1.16rem, 1.03rem + 0.45vw, 1.36rem);
+        font-weight: 650;
+      }
+      h4 {
+        font-size: 0.98rem;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 1.05rem;
+      }
+      p:last-child {
+        margin-bottom: 0;
+      }
+      code,
+      .mono,
+      .eyebrow {
+        font-family: var(--font-mono);
+      }
+      code {
+        font-size: 0.84em;
+        background: var(--surface-2);
+        padding: 0.12em 0.38em;
+        border-radius: 4px;
+      }
+
+      /* Top sticky bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--rule);
+      }
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0.7rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .site-crumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-head);
+        font-size: 0.92rem;
+        font-weight: 650;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .top-nav {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-family: var(--font-head);
+        font-size: 0.85rem;
+        font-weight: 560;
+      }
+      .top-nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .top-nav a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      /* Page shell */
+      .shell {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+        overflow-wrap: anywhere;
+      }
+      .two-col > *,
+      .svg-card,
+      .ctrl,
+      .stat,
+      .vcard,
+      .paper-item,
+      .paper-item > *,
+      .lab-header > * {
+        min-width: 0;
+      }
+      .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-block: 0.18em;
+      }
+      .prose p,
+      .lab-note,
+      .handoff,
+      .vcard p {
+        overflow-x: auto;
+      }
+      .katex {
+        overflow-wrap: normal;
+      }
+      .lab-header .mono {
+        overflow-wrap: anywhere;
+      }
+      .lab .ctrl label,
+      .svg-cap {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+      .lab .preset {
+        max-width: 100%;
+        min-height: 2.1rem;
+        line-height: 1.4;
+      }
+      .lab .preset:focus-visible {
+        outline-offset: 2px;
+      }
+      .lab input[type="range"] {
+        min-height: 1.5rem;
+        margin: 0;
+      }
+      .lab .stat b {
+        font-size: 0.85rem;
+      }
+      .lab .svg-cap span:last-child {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .lab-sources {
+        font-family: var(--font-head);
+        font-size: 0.82rem;
+        margin: 1rem 0 0;
+        line-height: 1.5;
+      }
+      .caution {
+        color: var(--data-1);
+      }
+      .bound-note {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        font-family: var(--font-head);
+        color: var(--muted);
+        margin-bottom: 0.7rem;
+      }
+      .prose {
+        max-width: 68ch;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.73rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--data-3);
+      }
+
+      /* Hero / Opening */
+      .hero {
+        padding: 3.1rem 0 2.5rem;
+        border-bottom: 1.5px solid var(--ink-rule);
+      }
+      .hero-kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.9rem;
+      }
+      .tag-chip {
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+        background: var(--surface-2);
+        color: var(--muted);
+        padding: 0.2rem 0.55rem;
+        border-radius: 4px;
+      }
+      .hero h1 {
+        max-width: 24ch;
+        margin-bottom: 1.1rem;
+      }
+      .hero-lead {
+        max-width: 66ch;
+        font-size: clamp(1.12rem, 1.04rem + 0.35vw, 1.28rem);
+        line-height: 1.58;
+        color: #1f2b2e;
+        margin-bottom: 1.2rem;
+      }
+      .hero-meta {
+        font-family: var(--font-head);
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-bottom: 1.4rem;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-bottom: 2rem;
+      }
+      .lean-pill-link {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 6px;
+        overflow: hidden;
+        line-height: 0;
+        text-decoration: none;
+        transition:
+          transform 0.14s ease,
+          filter 0.14s ease;
+      }
+      .lean-pill-link img {
+        display: block;
+        height: 36px;
+        width: auto;
+        border-radius: 6px;
+      }
+      .lean-pill-link.sm img {
+        height: 26px;
+        border-radius: 4px;
+      }
+      .lean-pill-link:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.07);
+      }
+
+      .btn {
+        font-family: var(--font-head);
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 0.5rem 0.95rem;
+        border-radius: 6px;
+        border: 1px solid #b8c4c0;
+        background: #ffffff;
+        color: var(--ink);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: pointer;
+        transition:
+          border-color 0.14s ease,
+          background 0.14s ease;
+      }
+      .btn:hover {
+        border-color: var(--ink);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .btn.solid {
+        background: var(--ink);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+      .btn.solid:hover {
+        background: #233338;
+        color: #ffffff;
+      }
+      .btn.teal {
+        background: var(--data-3);
+        color: #ffffff;
+        border-color: var(--data-3);
+      }
+      .btn.teal:hover {
+        background: #0a5445;
+        color: #ffffff;
+      }
+
+      /* Telegraphed Roadmap Strip */
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      .road-card {
+        display: block;
+        text-decoration: none;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-top: 3px solid var(--data-3);
+        border-radius: 6px;
+        padding: 0.85rem 0.9rem;
+        color: var(--ink);
+        transition:
+          transform 0.14s ease,
+          border-color 0.14s ease,
+          background 0.14s ease;
+      }
+      .road-card:hover {
+        transform: translateY(-2px);
+        background: #ffffff;
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .road-card.twist {
+        border-top-color: var(--data-1);
+      }
+      .road-card .num {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--data-3);
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .road-card.twist .num {
+        color: var(--data-1);
+      }
+      .road-card strong {
+        font-family: var(--font-head);
+        font-size: 0.9rem;
+        line-height: 1.25;
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+      .road-card > span.road-desc {
+        font-family: var(--font-head);
+        font-size: 0.78rem;
+        line-height: 1.42;
+        color: var(--muted);
+        display: block;
+      }
+
+      /* Acts / Sections */
+      section.act {
+        padding: 3.2rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .act-head {
+        margin-bottom: 1.5rem;
+        max-width: 72ch;
+      }
+      .act-head h2 {
+        margin-top: 0.35rem;
+      }
+      .act-sub {
+        font-family: var(--font-head);
+        font-size: 0.95rem;
+        color: var(--muted);
+        margin-top: 0.5rem;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 2.2rem;
+        align-items: start;
+      }
+      .eq-box {
+        background: var(--surface);
+        border-left: 3.5px solid var(--data-3);
+        padding: 0.95rem 1.2rem;
+        margin: 1.25rem 0;
+        border-radius: 0 6px 6px 0;
+        overflow-x: auto;
+      }
+      .eq-box.warn {
+        border-left-color: var(--data-1);
+        background: var(--tint-1);
+      }
+      .eq-label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+        display: block;
+      }
+      .callout {
+        background: var(--tint-3);
+        border: 1px solid #c4dfd6;
+        border-radius: 8px;
+        padding: 1.05rem 1.25rem;
+        margin: 1.3rem 0;
+        font-size: 0.97rem;
+      }
+      .callout.amber {
+        background: var(--tint-1);
+        border-color: #ebc9b4;
+      }
+      .callout strong {
+        font-family: var(--font-head);
+      }
+
+      .handoff {
+        margin-top: 1.75rem;
+        padding-top: 1rem;
+        border-top: 1px dashed var(--rule);
+        font-style: italic;
+        color: var(--muted);
+        max-width: 68ch;
+      }
+
+      /* Interactive Lab Frame */
+      .lab {
+        background: #ffffff;
+        border: 1.5px solid var(--ink);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 8px 26px rgba(18, 24, 26, 0.06);
+      }
+      .lab-header {
+        background: var(--code-bg);
+        color: #ffffff;
+        padding: 0.9rem 1.15rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+      .lab-header .eyebrow {
+        color: #8ad8bf;
+      }
+      .lab-header h3 {
+        color: #ffffff;
+        font-size: 1.05rem;
+        margin-top: 0.15rem;
+      }
+      .lab-body {
+        padding: 1.15rem;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        gap: 0.9rem 1.15rem;
+        margin-bottom: 1rem;
+        padding: 0.85rem 1rem;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+      }
+      .ctrl label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-family: var(--font-head);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 0.3rem;
+        gap: 0.5rem;
+      }
+      .ctrl output {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--data-3);
+      }
+      .ctrl input[type="range"] {
+        width: 100%;
+        accent-color: var(--data-3);
+        cursor: pointer;
+      }
+      .preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 0.9rem;
+      }
+      .preset {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        padding: 0.32rem 0.65rem;
+        border-radius: 4px;
+        border: 1px solid #bdcac5;
+        background: #ffffff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .preset:hover {
+        border-color: var(--ink);
+        background: var(--surface-2);
+      }
+      .preset[aria-pressed="true"] {
+        background: var(--ink);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .svg-stage {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        gap: 0.9rem;
+      }
+      .svg-card {
+        background: #fbfcfb;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.6rem 0.75rem 0.45rem;
+      }
+      .svg-cap {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+        display: flex;
+        justify-content: space-between;
+      }
+      .svg-card svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .readout-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+        gap: 0.65rem;
+        margin-top: 0.9rem;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.6rem 0.75rem;
+      }
+      .stat small {
+        display: block;
+        font-family: var(--font-head);
+        font-size: 0.73rem;
+        color: var(--muted);
+      }
+      .stat b {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: var(--ink);
+        margin-top: 0.12rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat.ok b {
+        color: var(--data-3);
+      }
+      .stat.bad b {
+        color: var(--data-1);
+      }
+      .lab-note {
+        margin-top: 0.75rem;
+        font-family: var(--font-head);
+        font-size: 0.82rem;
+        line-height: 1.48;
+        color: var(--muted);
+      }
+
+      /* Verification & Papers Grid */
+      .verify-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+      .vcard {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 1.15rem 1.25rem;
+      }
+      .vcard b.big {
+        display: block;
+        font-family: var(--font-head);
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+      .vcard p {
+        font-family: var(--font-head);
+        font-size: 0.86rem;
+        color: var(--muted);
+        margin-top: 0.45rem;
+      }
+
+      .paper-list {
+        display: grid;
+        gap: 0.9rem;
+        margin-top: 1.35rem;
+      }
+      .paper-item {
+        background: #ffffff;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 1.1rem 1.25rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: center;
+      }
+      .paper-item h3 {
+        font-size: 1.05rem;
+        margin-bottom: 0.25rem;
+      }
+      .paper-item p {
+        font-family: var(--font-head);
+        font-size: 0.86rem;
+        color: var(--muted);
+        margin: 0;
+      }
+      .paper-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      /* FAQ Accordion */
+      details.faq {
+        border-top: 1px solid var(--rule);
+        padding: 0.95rem 0;
+      }
+      details.faq:last-of-type {
+        border-bottom: 1px solid var(--rule);
+      }
+      details.faq summary {
+        font-family: var(--font-head);
+        font-size: 1rem;
+        font-weight: 620;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      details.faq p {
+        margin-top: 0.55rem;
+        font-size: 0.97rem;
+        color: #273539;
+        max-width: 72ch;
+      }
+
+      .site-footer {
+        padding: 2.2rem 0 3.2rem;
+        font-family: var(--font-head);
+        font-size: 0.85rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      @media (max-width: 960px) {
+        .roadmap {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .two-col,
+        .verify-grid,
+        .paper-item {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 580px) {
+        .roadmap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .shell {
+          padding-inline: 1rem;
+        }
+        .topbar-inner {
+          row-gap: 0.4rem;
+        }
+        .lab-body,
+        .lab-header,
+        .controls,
+        .vcard,
+        .paper-item {
+          padding: 0.8rem;
+        }
+        .act,
+        .hero {
+          padding-block: 2rem;
+        }
+        .two-col {
+          gap: 1rem;
+        }
+        .eq-box {
+          padding-inline: 0.8rem;
+          font-size: clamp(0.8rem, 4vw, 1rem);
+        }
+        .hero-actions .btn {
+          text-align: center;
+          justify-content: center;
+        }
+        .ctrl output {
+          margin-left: auto;
+        }
+        .topbar-inner {
+          padding: 0.6rem 0.9rem;
+        }
+        .top-nav {
+          gap: 0.65rem;
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="site-crumb" href="/">← Piyush Sao</a>
+        <nav class="top-nav" aria-label="Section navigation">
+          <a href="#onsite-theorem">I. Onsite Zeros</a>
+          <a href="#matrix-classification">II. Source Matrices</a>
+          <a href="#measurement-circle">III. Circle Law</a>
+          <a href="#thermal-cooling">IV. Cooling Certificates</a>
+          <a href="#monotonicity-counterexample">V. Sector Shift</a>
+          <a href="#lean-verification">Lean 4</a>
+          <a href="#papers-list">5 Papers</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <!-- Overview -->
+      <section class="hero" id="opening">
+        <div class="hero-kicker">
+          <span class="eyebrow">Condensed Matter Physics · Superconductivity · Formal Verification</span>
+          <span class="tag-chip">cond-mat.supr-con</span>
+          <span class="tag-chip">Attractive Hubbard Model</span>
+          <span class="tag-chip">Lean 4 · 1,375 audited statements</span>
+        </div>
+
+        <h1>Where Do the Lee–Yang Zeros of Superconducting Fermions Live?</h1>
+
+        <p class="hero-lead">
+          What can the zeros of a function tell us about superconductivity? In a finite lattice of electrons, a pairing field can create or remove a
+          pair. When we let the field take complex values, the partition function can vanish. The locations of those zeros constrain how the system
+          responds to a real field.
+        </p>
+        <div class="prose" style="margin-bottom: 1.35rem">
+          <p>
+            I wanted to know which pairing fields keep every zero on the imaginary axis, even as electrons hop between sites. For a finite attractive
+            Hubbard model with conjugate hopping for the two spins, I classified the real symmetric source matrices that work for every allowed
+            hopping and attraction.
+            <strong>The eigenvalues must all be nonnegative or all be nonpositive.</strong>
+          </p>
+          <p>
+            Does that geometry also guarantee a stronger response as the system cools? I constructed a counterexample in which every zero stays on the
+            axis while the scaled response falls. <a href="#lab-cooling">Try the cooling experiment</a> or start with
+            <a href="#lab-atom">one atom</a> below.
+          </p>
+          <p>
+            Four labs accompany the five preprints. <a href="#lean-verification">PairingLab</a> checks selected arguments in Papers 1–4. Paper 5 gives
+            a separate analytic proof.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <strong>Piyush Sao</strong> · Oak Ridge National Laboratory · Five Zenodo preprints (September 2026) &amp; <code>PairingLab</code> v3.0
+        </div>
+
+        <div class="hero-actions">
+          <a
+            class="lean-pill-link"
+            href="https://piyushsao.org/pairing-lab/"
+            title="PairingLab Lean 4 formalization (1,375 statements across 183 modules)"
+            aria-label="Lean 4 formalization: PairingLab"
+          >
+            <img src="/assets/img/lean-badge.png" alt="Lean 4 verified: PairingLab" width="101" height="36" />
+          </a>
+          <a class="btn teal" href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">Launch Full Browser SymPy + Lean Lab →</a>
+          <a class="btn" href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb">Download PairingLab.ipynb ↓</a>
+          <a class="btn" href="https://github.com/piyush314/pairing-lab" rel="noopener">GitHub (183 Lean Modules) ↗</a>
+          <a class="btn" href="#papers-list">All 5 Preprints ↓</a>
+        </div>
+
+        <nav class="roadmap" aria-label="Five-paper narrative roadmap">
+          <a class="road-card" href="#onsite-theorem">
+            <span class="num">PAPER 1</span>
+            <strong>Onsite Lee–Yang Axis</strong>
+            <span class="road-desc">Particle–hole determinants &amp; quadratic reflection pin zeros to $\operatorname{Re} h = 0$.</span>
+          </a>
+          <a class="road-card" href="#matrix-classification">
+            <span class="num">PAPER 2</span>
+            <strong>Semidefinite Classification</strong>
+            <span class="road-desc"
+              >Extended source matrices work uniformly if and only if $A \succeq 0$ or $A \preceq 0$; Zeeman strips are sharp.</span
+            >
+          </a>
+          <a class="road-card" href="#measurement-circle">
+            <span class="num">PAPER 3</span>
+            <strong>Equal-Time Circle Law</strong>
+            <span class="road-desc">Pulsed fields place all $2n$ measurement roots on $|z|=1$, bounding fluctuations via $\theta_1$.</span>
+          </a>
+          <a class="road-card" href="#thermal-cooling">
+            <span class="num">PAPER 4</span>
+            <strong>All-Temperature Cooling</strong>
+            <span class="road-desc"
+              >Finite ratio certificates prove $\kappa_2'(\beta) > 0$ for centered dimers and a certified family of four-site chains.</span
+            >
+          </a>
+          <a class="road-card twist" href="#monotonicity-counterexample">
+            <span class="num">PAPER 5</span>
+            <strong>A counterexample</strong>
+            <span class="road-desc">Redistribution between sectors can reverse the slope even when every zero is imaginary.</span>
+          </a>
+        </nav>
+      </section>
+
+      <!-- ACT I: PAPER 1 -->
+      <section class="act" id="onsite-theorem">
+        <div class="act-head">
+          <span class="eyebrow">Act I · Paper 1 (Zenodo 22776588) · Selected results in PairingLab</span>
+          <h2>How Attraction Pins Pairing Zeros to the Imaginary Axis</h2>
+          <p class="act-sub">
+            Start with one orbital to see the geometry in a quadratic polynomial, then lift it to any finite attractive Hubbard lattice.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              Begin with a single lattice site that can hold zero electrons, one spin-up electron, one spin-down electron, or a spin-singlet pair. An
+              onsite attraction $U \ge 0$ lowers the energy of the empty and doubly occupied states relative to the two singly occupied states, while
+              a pairing source $h$ mixes the empty and paired states through the operator $M = c_\downarrow c_\uparrow + c_\uparrow^\dagger
+              c_\downarrow^\dagger$. Writing the fugacity $z = e^{\beta h}$ and the Boltzmann weight suppression $q = e^{-\beta U/2}$ turns the
+              four-state partition function into a quadratic polynomial:
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Single-Site Partition Polynomial · Atom.cleared</span>
+              $$z\, Z(h) = e^{\beta U / 4}\!\left(1 + 2 q z + z^2\right).$$
+            </div>
+            <p>
+              That single number $q$ controls the entire complex zero geometry. Whenever the interaction is attractive ($U \ge 0$), $q$ stays at or
+              below $1$, locking the roots $z_\pm = -q \pm i\sqrt{1 - q^2}$ strictly onto the unit circle $|z| = 1$—equivalently, strictly onto the
+              imaginary field axis $\operatorname{Re} h = 0$. At zero interaction ($U = 0$), both roots collide at $z = -1$. Flip the interaction to
+              repulsion ($U < 0$, so $q > 1$), and the roots immediately split along the negative real axis ($z = -2$ and $-1/2$ at $q = 5/4$),
+              escaping off the imaginary $h$-axis.
+            </p>
+            <p>
+              <strong>The challenge on a lattice is that hopping and local pairing need not commute.</strong> On any finite lattice with Hermitian
+              up-spin hopping $K$, time-reversal-conjugate down-spin hopping $\overline{K}$, arbitrary real chemical potentials, and nonnegative
+              onsite attractions $U_i \ge 0$, the proof splits cleanly into two steps:
+            </p>
+            <p>
+              First, a particle–hole rotation converts the non-interacting ($U_i = 0$) Fock-space trace into a Bogoliubov–de Gennes determinant
+              $\det(I + T)$ (<code>Second.trace_exp</code>). Under the indefinite Hermitian form $G = \begin{pmatrix} 0 & I \\ I & 0 \end{pmatrix}$,
+              kinetic hopping preserves $Q(v) = v^\dagger G v$ exactly (<code>Flow.kinetic</code>) while any pairing field with $\operatorname{Re} h_i
+              > 0$ strictly increases $Q(v)$ (<code>Flow.source</code>). No unit-modulus eigenvalue—in particular, no $-1$—can survive a strict
+              increase of $Q$, so $\det(I + T)$ never vanishes in the right half-plane.
+            </p>
+            <p>
+              Second, turning on onsite attraction $U_i \ge 0$ multiplies the middle coefficient of each local quadratic slice $A + Bw + Cw^2$ (in
+              reciprocal coordinates $w = 1/z$) by $s = e^{-\delta U_i / 2} \in (0, 1]$. Factoring a zero-free slice as $A(1 - rw)(1 - tw)$ with $|r|,
+              |t| \le 1$ reduces zero exclusion to one exact norm identity:
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Quadratic Squeeze Identity · Disk.quadratic</span>
+              $$\begin{gathered}|1-su|^2-|s-u|^2 \\ = (1-s^2)(1-|u|^2) \ge 0, \\ 0 \le s \le 1,\quad |u| \le 1.\end{gathered}$$
+            </div>
+            <p>
+              Because the top-degree coefficient remains nonzero (<code>Second.top_nonzero</code>), iterating this reflection across every site and
+              Trotter slice and taking the locally uniform limit via Hurwitz's theorem (<code>Limit.hurwitz_convex</code>) proves that
+              $Z_\beta(\mathbf{h}) \ne 0$ whenever all $\operatorname{Re} h_i$ share the same strict sign (<code>Spin.thermal_onsite</code>). For a
+              uniform field, every zero sits on $\operatorname{Re} h = 0$ (<code>Spin.onsite_axis</code>), and the same transfer machinery yields a
+              zero-free spin-fugacity annulus and a lower bound on the fermion-parity gap (<code>Spin.parity_gap</code>).
+            </p>
+          </div>
+
+          <!-- LAB 1 -->
+          <div class="lab" id="lab-atom">
+            <div class="lab-header">
+              <div>
+                <span class="eyebrow">Interactive Lab 1 · Four-State Hubbard Atom</span>
+                <h3>Slide $U$ from Attraction to Repulsion</h3>
+              </div>
+              <span class="mono" style="font-size: 0.75rem; color: #9be4cd">Atom.axis / Atom.failure</span>
+            </div>
+            <div class="lab-body">
+              <div class="preset-row" role="group" aria-label="Atom presets">
+                <button class="preset" data-atom-preset="0.25">Strong attraction (q = 1/4)</button>
+                <button class="preset" data-atom-preset="0.5">Attractive (q = 1/2)</button>
+                <button class="preset" data-atom-preset="1">Free collision (q = 1)</button>
+                <button class="preset" data-atom-preset="1.25">Repulsive escape (q = 5/4)</button>
+                <button class="preset" id="atomPaper">Paper 1 (U = −2)</button>
+              </div>
+              <div class="controls">
+                <div class="ctrl">
+                  <label for="atomU">Onsite interaction $U$ <output id="atomUOut">1.39</output></label>
+                  <input id="atomU" type="range" min="-2.0" max="5.0" step="0.01" value="1.39" />
+                </div>
+                <div class="ctrl">
+                  <label for="atomBeta">Inverse temp $\beta$ <output id="atomBetaOut">1.00</output></label>
+                  <input id="atomBeta" type="range" min="0.4" max="3.0" step="0.05" value="1.00" />
+                </div>
+              </div>
+              <div class="svg-stage">
+                <div class="svg-card">
+                  <div class="svg-cap"><span>Complex fugacity plane $z = e^{\beta h}$</span><span id="atomZBadge">|z| = 1</span></div>
+                  <svg id="svgAtomZ" viewBox="0 0 260 240" role="img" aria-label="Roots in complex z plane"></svg>
+                </div>
+                <div class="svg-card">
+                  <div class="svg-cap"><span>Nearest field zeros $h$</span><span id="atomHBadge">Re h = 0</span></div>
+                  <svg id="svgAtomH" viewBox="0 0 260 240" role="img" aria-label="Roots in complex h plane"></svg>
+                </div>
+              </div>
+              <div class="readout-grid" id="atomStats" aria-live="polite"></div>
+              <p class="lab-note">
+                At $U = 0$ ($q = 1$), the conjugate roots collide at $z = -1$ ($h = \pm i\pi/\beta$). As $\beta U \to \infty$, the scaled first zero
+                $y_1 \sqrt{\kappa_2}$ tightens monotonically toward the sharp atomic constant $\pi / 2 \approx 1.5708$ (<code>Atom.sharpness</code>).
+                Only the nearest field zeros appear. Their copies repeat vertically with period $2\pi i/\beta$.
+              </p>
+              <p class="lab-sources">
+                <a href="https://zenodo.org/records/22776588/files/main.pdf#page=8">Paper 1, equation (11)</a> ·
+                <a href="https://zenodo.org/records/22776588/files/main.pdf#page=11">Proposition 4.3</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="handoff">
+          Local onsite fields $M = \sum_i h_i M_i$ work on every time-reversal-invariant lattice—so what happens when an experiment couples to a
+          spatially extended, non-local pairing matrix $M_A = \sum_{ij} A_{ij}(c_{i\uparrow}^\dagger c_{j\downarrow}^\dagger + c_{j\downarrow}
+          c_{i\uparrow})$?
+        </p>
+      </section>
+
+      <!-- ACT II: PAPER 2 -->
+      <section class="act" id="matrix-classification">
+        <div class="act-head">
+          <span class="eyebrow">Act II · Paper 2 (Zenodo 22841847) · Selected results in PairingLab</span>
+          <h2>Which Pairing-Source Matrices Survive Arbitrary Hopping?</h2>
+          <p class="act-sub">
+            An indefinite matrix can work for a particular Hamiltonian. Mixing modes of opposite sign can drive its zeros off the imaginary axis.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              Real superconductors rarely live in a uniform local field alone: extended <em>s</em>-wave, bond-centered, or sign-changing pairing
+              probes couple sites $i$ and $j$ through a real symmetric source matrix $A$. For one lucky free Hamiltonian that commutes with $A$ ($KA =
+              AK$), even an indefinite matrix with both positive and negative eigenvalues still produces purely imaginary Lee–Yang zeros
+              (<code>Spin.commuting_free</code>). Does that immunity hold across general hopping geometries?
+            </p>
+            <p>
+              <strong
+                >Paper&nbsp;2 settles the classification completely: a real symmetric pairing matrix $A$ retains purely imaginary zeros uniformly over
+                all conjugate-spin hoppings, nonnegative onsite attractions, and positive temperatures if and only if $A$ is positive semidefinite ($A
+                \succeq 0$) or negative semidefinite ($A \preceq 0$).</strong
+              >
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Uniform Classification · Spin.classification</span>
+              $$\begin{gathered} A\succeq 0\ \text{or}\ A\preceq 0 \\ \Updownarrow \\ \text{For every allowed } K,U,\beta,\\ Z_\beta(hA)=0 \
+              \Rightarrow\ \operatorname{Re} h=0.\end{gathered}$$
+            </div>
+            <p>
+              Sufficiency regularizes any semidefinite matrix $A \succeq 0$ by $A + \epsilon I \succ 0$, proves zero exclusion throughout the open
+              convex matrix tube $\operatorname{Re}(X) \succ 0$ while keeping the physical interaction basis intact, and lets $\epsilon \downarrow 0$
+              (<code>MatrixSource.axis</code>). Necessity exposes the exact instability mechanism: any indefinite matrix possesses two eigenmodes with
+              opposite signs $a > 0$ and $-b < 0$. Coupling just those two modes by a free hopping amplitude $t$ collapses the Matsubara determinant
+              at frequency $\omega = \pi/\beta$ to a quadratic in $y = h^2$ whose discriminant is
+            </p>
+            <div class="eq-box warn">
+              <span class="eyebrow">Two-Mode Mixing Discriminant · Spin.free_failure</span>
+              $$\begin{gathered}\Delta = (a+b)^2\omega^2\,d,\\d=(a-b)^2\omega^2 - 4ab t^2.\end{gathered}$$
+            </div>
+            <p>
+              The moment hopping exceeds the threshold $4 a b t^2 > (a - b)^2 \omega^2$, the discriminant turns negative, the roots $y = h^2$ become
+              non-real, and all four physical zeros $h = \pm \sqrt{y}$ jump off the imaginary axis—and stay off the axis under small perturbations of
+              $K$, $U$, $\beta$, and $A$ (<code>Spin.stable_failure</code>). In particular, every nonzero pure-bond pairing profile (zero diagonal)
+              has trace zero, therefore both signs, and therefore fails uniformly (<code>MatrixSource.pure_bond</code>).
+            </p>
+            <p>
+              A separate result concerns a <strong>uniform onsite source</strong> with a collinear Zeeman field. For real spin-independent hopping and
+              onsite attractions, Theorem 8.3 confines all zeros to $|\operatorname{Re} h| \le \max_i |b_i|$. A free orbital at zero energy attains
+              the boundary at $\pm b_{\max} \pm i\pi/\beta$ (<code>Spin.spin_strip</code>, <code>Spin.spin_sharp</code>). The lab switches to that
+              example when you choose the Zeeman experiment.
+            </p>
+          </div>
+
+          <!-- LAB 2 -->
+          <div class="lab" id="lab-matrix">
+            <div class="lab-header">
+              <div>
+                <span class="eyebrow">Interactive Lab 2 · Two-Mode BdG Mixing &amp; Zeeman Strip</span>
+                <h3>Test Semidefinite vs. Indefinite Source Matrices</h3>
+              </div>
+              <span class="mono" style="font-size: 0.75rem; color: #9be4cd">Spin.classification / Spin.spin_strip</span>
+            </div>
+            <div class="lab-body">
+              <div class="preset-row" role="group" aria-label="Matrix presets">
+                <button class="preset" data-mat-preset="1.5,1,1.2">Semidefinite (λ₂ &gt; 0)</button>
+                <button class="preset" data-mat-preset="2,-1,0.2">Indefinite, weak t</button>
+                <button class="preset" data-mat-preset="2,-1,1.2">Indefinite, mixed t (off-axis!)</button>
+                <button class="preset" id="zeemanMode" aria-pressed="false">Uniform source + Zeeman field</button>
+              </div>
+              <div class="controls" id="mixControls">
+                <div class="ctrl">
+                  <label for="matA">Mode 1 eigenvalue $\lambda_1$ <output id="matAOut">2.00</output></label>
+                  <input id="matA" type="range" min="0.4" max="2.5" step="0.1" value="2.0" />
+                </div>
+                <div class="ctrl">
+                  <label for="matC">Mode 2 eigenvalue $\lambda_2$ <output id="matCOut">-1.00</output></label>
+                  <input id="matC" type="range" min="-2.0" max="2.0" step="0.1" value="-1.0" />
+                </div>
+                <div class="ctrl">
+                  <label for="matT">Mode hopping $t$ <output id="matTOut">1.20</output></label>
+                  <input id="matT" type="range" min="0.0" max="2.5" step="0.05" value="1.2" />
+                </div>
+              </div>
+              <div class="controls" id="zeemanControls" hidden>
+                <div class="ctrl">
+                  <label for="matB">Zeeman field $b_{\max}$ <output id="matBOut">0.00</output></label>
+                  <input id="matB" type="range" min="0.0" max="1.2" step="0.05" value="0.6" />
+                </div>
+              </div>
+              <div class="svg-stage">
+                <div class="svg-card">
+                  <div class="svg-cap"><span>Complex pairing field $h$ ($\omega = 1$)</span><span id="matBadge">Off-axis</span></div>
+                  <svg id="svgMatrix" viewBox="0 0 380 230" role="img" aria-label="Complex roots of two-mode mixing quartic and Zeeman strip"></svg>
+                </div>
+              </div>
+              <div class="readout-grid" id="matStats" aria-live="polite"></div>
+              <p class="lab-note" id="matNote"></p>
+              <p class="lab-sources">
+                <a href="https://zenodo.org/records/22841847/files/paper.pdf#page=10">Paper 2, equations (23)–(25)</a> ·
+                <a href="https://zenodo.org/records/22841847/files/paper.pdf#page=27">Theorem 8.3</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="handoff">
+          Thermal partition functions perturb the Hamiltonian across all imaginary time, mixing hopping and pairing at every step. What happens if you
+          instead hold the thermal Gibbs state $e^{-\beta H}$ fixed and measure the total pairing quadrature $M$ at a single instant?
+        </p>
+      </section>
+
+      <!-- ACT III: PAPER 3 -->
+      <section class="act" id="measurement-circle">
+        <div class="act-head">
+          <span class="eyebrow">Act III · Paper 3 (Zenodo 22883706) · Selected results in PairingLab</span>
+          <h2>Equal-Time Pairing Measurements and the Fermionic Unit Circle</h2>
+          <p class="act-sub">
+            All $2n$ zeros of the measurement polynomial lie on the unit circle. The closest zero bounds the fluctuations. Under charge conservation
+            it also detects macroscopic pair order.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              In quantum statistical mechanics, applying a static field $h$ inside the Gibbs exponential produces a different response from measuring
+              $M$ directly in the unperturbed state. Writing the dimensionless strength $s = \beta h$ puts both generating functions in the same
+              coordinates:
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Thermal Response vs. Equal-Time Measurement</span>
+              $$\begin{aligned}\Phi_{\mathrm{th}}(s) &= \frac{\operatorname{Tr} e^{-\beta H + s M}}{\operatorname{Tr} e^{-\beta H}},\\[6pt]
+              \Phi_{\mathrm{eq}}(s) &= \frac{\operatorname{Tr}\!\left(e^{-\beta H} e^{s M}\right)}{\operatorname{Tr} e^{-\beta H}}.\end{aligned}$$
+            </div>
+            <p>
+              When $H$ and $M$ fail to commute, the second derivatives can differ. The Duhamel–Harris inequality bounds the difference by $0 \le
+              \langle M^2\rangle_\beta - D \le \frac{\beta}{12}\langle [M, [H, M]]\rangle_\beta$ (<code>Duhamel.harris</code>). Yet the imaginary-axis
+              theorem transfers directly to equal-time measurements through a <strong>shrinking-pulse limit</strong>: pack a total source area $s$
+              into an imaginary-time window of width $\epsilon \to 0$ on top of a vanishing positive baseline $\eta = \epsilon/\beta^2$. The two-block
+              product converges locally uniformly to $e^{-\beta H} e^{s M}$, forcing every root of the degree-$2n$ measurement polynomial $P(z) = z^n
+              \langle e^{(\log z) M}\rangle_\beta = \sum_{k=-n}^{n} p_k z^{n+k}$ strictly onto the
+              <strong>unit circle $|z| = 1$</strong> (<code>Spin.angles</code>, <code>Measure.hubbard_circle</code>), even with attractive
+              pair-quadrature bonds $-J_{ij} M_i M_j$ ($J_{ij} \ge 0$).
+            </p>
+            <p>
+              <strong>A single angle bounds the size of the pairing fluctuations.</strong> Let $e^{\pm i\theta_1}$ be the pair of zeros nearest $z =
+              1$. Averaging an elementary cosine inequality yields a sharp lower bound, while comparing the tilted mean and variance gives an upper
+              bound whose optimal constant is still unknown (<code>Spin.first_angle</code>):
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">First-Angle Pair-Order Brackets · Spin.first_angle &amp; Spin.pair_order</span>
+              $$\frac{\pi^2}{4 \theta_1^2} \;\le\; \langle M^2 \rangle_\beta \;\le\; \frac{9 n}{2\sqrt{7}\,\theta_1}.$$
+            </div>
+            <p>
+              For any charge-conserving Gibbs state, writing $P = \sum_i c_{i\downarrow} c_{i\uparrow}$ gives $\langle M^2 \rangle = 2\langle
+              P^\dagger P \rangle + n - \langle N \rangle$. Dividing by $n^2$ immediately proves that macroscopic off-diagonal long-range pair order
+              ($\liminf_n \langle P^\dagger P \rangle_{\beta_n} / n^2 > 0$) is <strong>strictly equivalent</strong> to the closest zero pinching $z =
+              1$ at the $1/n$ scale ($\limsup_n n \theta_1^{(n)} < \infty$, <code>Measure.Volume.pairOrder_macroscopic</code>). This equivalence holds
+              for arbitrary hopping geometry and positive finite $\beta_n$ under the stated symmetry. With quadrature couplings that break charge
+              conservation, the angle still tests fluctuations. Inferring pair order in both directions needs the extra condition
+              $\operatorname{Re}\langle P^2\rangle=0$ (Corollary 5.2).
+            </p>
+            <p>
+              Better still, pairing conjugate roots into $a_j = 1 - \cos\theta_j$ expresses $\Phi_{\mathrm{eq}}(s) = \prod_{j=1}^n (1 + (\cosh s -
+              1)/a_j)$. The first $n$ even cumulants of $M$ form an invertible triangular linear system for the power sums $S_r = \sum_j a_j^{-r}$,
+              recovering the entire zero multiset and measurement probability law via Newton's identities (<code>Circle.analytic_angles</code>)—while
+              also revealing how tiny rounding errors split degenerate roots!
+            </p>
+          </div>
+
+          <!-- LAB 3 -->
+          <div class="lab" id="lab-circle">
+            <div class="lab-header">
+              <div>
+                <span class="eyebrow">Interactive Lab 3 · Two-Site Equal-Time Measurement Circle</span>
+                <h3>Compare Equal-Time Variance vs. Thermal Curvature</h3>
+              </div>
+              <span class="mono" style="font-size: 0.75rem; color: #9be4cd">Spin.first_angle / Duhamel.harris</span>
+            </div>
+            <div class="lab-body">
+              <div class="preset-row" role="group" aria-label="Two-site presets">
+                <button class="preset" data-c-preset="3,4,ln2">Pythagorean (Δ=3, J=4)</button>
+                <button class="preset" data-c-preset="5,12,ln2">Strong bond (Δ=5, J=12)</button>
+                <button class="preset" data-c-preset="3,0,ln2">Uncoupled (Δ=3, J=0)</button>
+                <button class="preset" data-c-preset="1,4,1.2">Cold strong pairing</button>
+              </div>
+              <div class="controls">
+                <div class="ctrl">
+                  <label for="circDelta">Detuning $\Delta$ <output id="circDeltaOut">3.0</output></label>
+                  <input id="circDelta" type="range" min="0.5" max="6.0" step="0.25" value="3.0" />
+                </div>
+                <div class="ctrl">
+                  <label for="circJ">Pair coupling $J$ <output id="circJOut">4.0</output></label>
+                  <input id="circJ" type="range" min="0.0" max="12.0" step="0.5" value="4.0" />
+                </div>
+                <div class="ctrl">
+                  <label for="circBeta">Inverse temp $\beta$ <output id="circBetaOut">0.69</output></label>
+                  <input id="circBeta" type="range" min="0.2" max="1.6" step="0.001" value="0.693" />
+                </div>
+              </div>
+              <div class="svg-stage">
+                <div class="svg-card">
+                  <div class="svg-cap"><span>4 roots of $P(z)$ on $|z| = 1$</span><span id="circAngleBadge">θ₁</span></div>
+                  <svg id="svgCircle" viewBox="0 0 250 230" role="img" aria-label="Four measurement roots on the unit circle"></svg>
+                </div>
+                <div class="svg-card">
+                  <div class="svg-cap"><span>Probabilities $p_k = \Pr(M = k)$</span><span>$n = 2$</span></div>
+                  <svg id="svgProbs" viewBox="0 0 250 230" role="img" aria-label="Equal-time measurement probability distribution"></svg>
+                </div>
+              </div>
+              <div class="readout-grid" id="circStats" aria-live="polite"></div>
+              <p class="lab-note">
+                The first three examples use $\beta=\ln 2$. In this two-site model a detuning $\Delta$ at site 1 competes with a bond $-J M_1 M_2$.
+                Compare the variance of a direct measurement with the response to a static field. The model is worked out in the
+                <a href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">PairingLab reader, section 5</a>.
+              </p>
+              <p class="lab-sources">
+                <a href="https://zenodo.org/records/22883706/files/main.pdf#page=10">Paper 3, Theorem 5.1</a> ·
+                <a href="https://zenodo.org/records/22883706/files/main.pdf#page=12">Charge condition in Corollary 5.2</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="handoff">
+          The measurement zeros bound fluctuations at a fixed temperature. As the system cools and $\beta$ increases, when does the zero-field
+          curvature $\kappa_2(\beta)$ increase?
+        </p>
+      </section>
+
+      <!-- ACT IV: PAPER 4 -->
+      <section class="act" id="thermal-cooling">
+        <div class="act-head">
+          <span class="eyebrow">Act IV · Paper 4 (Zenodo 22801773) · Selected results in PairingLab</span>
+          <h2>Certifying All-Temperature Cooling Growth with Finite Arithmetic</h2>
+          <p class="act-sub">
+            For certain models we can prove a positive slope over the entire temperature range by combining finitely many exact comparisons with a
+            bound on all the remaining terms. <a href="#lab-cooling" id="openDimer">Explore the dimer in Lab 4</a>.
+          </p>
+        </div>
+
+        <div class="prose" style="max-width: 74ch">
+          <p>
+            Consider the thermal pairing-source curvature $\kappa_2(\beta) = \partial_h^2 \log \operatorname{Tr} e^{-\beta(H - h M)}|_{h=0}$, which
+            equals $\beta$ times the physical pairing susceptibility. Sampling finitely many temperatures cannot establish strict growth over the
+            entire interval. Paper&nbsp;4 gives a sufficient condition that can be checked with finite data.
+          </p>
+          <p>
+            Shift the Hamiltonian into a positive semidefinite operator $A = cI - H \succeq 0$ (the scalar shift cancels identically in $\kappa_2$).
+            Under source reversal, the Taylor series of numerator $\mathcal{N}(\beta)$ and partition function $\mathcal{Z}(\beta)$ have purely
+            nonnegative coefficients $n_k$ and $z_k = \operatorname{Tr}(A^k)/k!$. Writing the ratios $\rho_k = n_k / z_k$ and positive weights $w_k =
+            z_k \beta^k$ yields an exact algebraic identity (<code>Thermal.coefficientCriterion</code>):
+          </p>
+          <div class="eq-box">
+            <span class="eyebrow">All-Temperature Monotonicity Identity · Thermal.coefficientCriterion</span>
+            $$\begin{gathered}2 \beta\!\left(\mathcal{N}'\mathcal{Z} - \mathcal{N}\mathcal{Z}'\right)\\ = \sum_{i,j \ge 0} (i - j)\,(\rho_i -
+            \rho_j)\,w_i w_j.\end{gathered}$$
+          </div>
+          <p>
+            If the ratios are nondecreasing, each term is nonnegative. A strict comparison between two positive-weight indices then makes the
+            derivative positive for every $\beta>0$. For a simple ground state coupled by $M$ to an excited state, the paper bounds the deviation from
+            a line, $|\rho_k-k\sigma|\le B_k$. Once the spectral tail is decreasing and $B_K+B_{K+1}<\sigma$, every increment beyond the cutoff is
+            positive. This leaves a finite set of exact comparisons (<code>Thermal.spectral_certificate</code>).
+          </p>
+        </div>
+
+        <div class="verify-grid" style="margin-top: 1.4rem">
+          <div class="vcard">
+            <span class="eyebrow">16-State Centered Hubbard Dimer</span>
+            <b class="big">All $(U, t)$</b>
+            <p>
+              For uniform attraction at particle-hole symmetry, two ordered quotient recurrences prove $\kappa_2'(\beta) > 0$ for every real hopping
+              $t$, every attraction $U \ge 0$, and every $\beta > 0$ (<code>Dimer.all_coupling</code>). A stability result also covers sufficiently
+              small perturbations of gapped dimer products (<code>Cluster.connected_order</code>).
+            </p>
+          </div>
+          <div class="vcard">
+            <span class="eyebrow">256-State Four-Site Chain</span>
+            <b class="big">3,199 steps</b>
+            <p>
+              At zero chemical potential, hoppings $(7/5, 20, 20)$ and $U = 2$, an 84-degree annihilating polynomial lets Lean certify all $3,199$
+              strict integer comparisons through $K = 3200$ and close the tail with $B_{3200} + B_{3201} < 1/40$
+              (<code>FourSite.curvature_increases</code>).
+            </p>
+          </div>
+          <div class="vcard">
+            <span class="eyebrow">Closed Parameter Rectangle</span>
+            <b class="big">$\pm 3 \times 10^{-9}$</b>
+            <p>
+              Controlling trace-free row-sum perturbations proves strict all-temperature cooling growth throughout the entire closed rectangle $|t_1 -
+              7/5| \le 3\cdot 10^{-9}$, $|U - 2| \le 3\cdot 10^{-9}$ with $t_2=t_3=20$ and zero chemical potential (<code>FourSite.rectangle</code>).
+            </p>
+          </div>
+        </div>
+
+        <p class="handoff">
+          The certificate concerns the curvature at zero field. Does the location of the zeros alone also control the response at a fixed positive
+          field?
+        </p>
+      </section>
+
+      <!-- ACT V: PAPER 5 + DUAL LAB 4 -->
+      <section class="act" id="monotonicity-counterexample">
+        <div class="act-head">
+          <span class="eyebrow">Act V · Paper 5 (Zenodo 22923019) · The Sharp Boundary</span>
+          <h2>Why Lee–Yang Zeros Alone Do Not Force Thermal Monotonicity</h2>
+          <p class="act-sub">
+            Cooling can strengthen pairing inside the active sector while draining thermal probability into an inert sector even faster—reversing the
+            total response despite purely imaginary zeros at every temperature.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              <strong
+                >Imaginary zeros at every temperature do not guarantee that the scaled polarization $\beta\langle M\rangle$ increases as the system
+                cools.</strong
+              >
+            </p>
+            <p>
+              In Paper&nbsp;5, I coupled a single attractive atom to a neutral auxiliary system. The ground state at zero field is unique. Every
+              pairing-source zero lies on the imaginary axis at every positive temperature. At a fixed field $h=1/100$, I used rational bounds to
+              prove that the cooling slope is negative throughout a small interval.
+            </p>
+            <div class="eq-box warn">
+              <span class="eyebrow">Certified Negative Cooling Slope · Zenodo 22923019</span>
+              $$\begin{gathered}D_\beta(h)=\frac{\partial}{\partial \beta}\!\Big[\beta\langle M \rangle_{\beta, h}\Big] < -\frac{9}{1000}\\[4pt]
+              \text{for }\left|\beta - 20 \ln 2\right| \le \frac{1}{100}.\end{gathered}$$
+            </div>
+            <p>
+              Only the even sector, with zero or two electrons, responds to the pairing field. Let $p_{\mathrm{even}}$ be its probability and
+              $R_{\mathrm{even}} = \beta\langle M\rangle_{\mathrm{even}}$ its scaled response. In the odd sector there is one electron and $M=0$. The
+              total scaled response is $p_{\mathrm{even}}R_{\mathrm{even}}$. Differentiating with respect to $\beta$ at fixed $h$ gives two terms.
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Sector Derivative Identity</span>
+              $$\begin{aligned}D_\beta(h) &= \underbrace{p_{\mathrm{even}} R'_{\mathrm{even}}}_{\text{gain within the sector}}\\[5pt] &\quad +
+              \underbrace{p'_{\mathrm{even}} R_{\mathrm{even}}}_{\text{shift in probability}}.\end{aligned}$$
+            </div>
+            <p>
+              The lab uses the paper’s parameters $u=\mu=0.01$, $a=1$ and $b=2$. Set $s=\sqrt{\mu^2+h^2}$ and $q=e^{-\beta u/2}(1+G e^{-\beta b})/(1+G
+              e^{-\beta a})$. The scaled response is $\beta (h/s)\sinh(\beta s)/(\cosh(\beta s)+q)$. Equations (15)–(21) give the slope at fixed $h$.
+              The certificate uses $G=2^{20}$.
+            </p>
+            <p>
+              Throughout the interval near $\beta = 20\ln 2$, cooling <em>does</em> boost pairing inside the even sector. Simultaneously, however,
+              cooling freezes out high-entropy auxiliary excitations in the even sector and shifts enough probability into the inert odd sector to
+              overwhelm that gain and pull total $\beta\langle M\rangle$ downward. Applying the same sector decomposition to a two-site
+              onsite-attraction and exchange family pinpoints the exact zero-field all-temperature monotonicity boundary $J \le 4U / 3$. Any future
+              proof of general thermal monotonicity in Hubbard systems must control both configurational gain and inter-sector redistribution
+              together.
+            </p>
+          </div>
+
+          <!-- LAB 4 (DUAL MODE: DIMER COOLING vs SECTOR-SHIFT COUNTEREXAMPLE) -->
+          <div class="lab" id="lab-cooling">
+            <div class="lab-header">
+              <div>
+                <span class="eyebrow">Interactive Lab 4 · Cooling Growth vs. Sector Shift</span>
+                <h3>Compare Certified Dimer Cooling &amp; the Lee–Yang Counterexample</h3>
+              </div>
+              <span class="mono" style="font-size: 0.75rem; color: #9be4cd">Dimer.all_coupling / Zenodo 22923019</span>
+            </div>
+            <div class="lab-body">
+              <div class="preset-row" role="group" aria-label="Cooling lab mode">
+                <button class="preset" id="modeShiftBtn" aria-pressed="true">Mode A: Sector-Shift Counterexample (Paper 5)</button>
+                <button class="preset" id="modeDimerBtn" aria-pressed="false">Mode B: 16-State Centered Hubbard Dimer Cooling (Paper 4)</button>
+              </div>
+
+              <div id="shiftControls">
+                <div class="preset-row" role="group" aria-label="Paper 5 reference values">
+                  <button class="preset" data-witness="0">Paper 5 · β₀ = 20 ln 2</button>
+                  <button class="preset" data-witness="-0.01">Left endpoint</button>
+                  <button class="preset" data-witness="0.01">Right endpoint</button>
+                </div>
+                <div class="controls">
+                  <div class="ctrl">
+                    <label for="shiftLogG">Auxiliary $\log_2 G$ <output id="shiftLogGOut">20</output></label>
+                    <input id="shiftLogG" type="range" min="0" max="24" step="1" value="20" />
+                  </div>
+                  <div class="ctrl">
+                    <label for="shiftH">Pairing field $h$ <output id="shiftHOut">0.010</output></label>
+                    <input id="shiftH" type="range" min="0.005" max="0.08" step="0.005" value="0.01" />
+                  </div>
+                  <div class="ctrl">
+                    <label for="shiftBeta">Probe $\beta$ <output id="shiftBetaOut">13.86</output></label>
+                    <input id="shiftBeta" type="range" min="8.0" max="20.0" step="0.001" value="13.863" />
+                  </div>
+                </div>
+
+                <p class="bound-note" id="certificate" aria-live="polite"></p>
+              </div>
+              <div id="dimerControls" class="controls" hidden>
+                <div class="ctrl">
+                  <label for="dimerU">Onsite attraction $U$ <output id="dimerUOut">2.0</output></label>
+                  <input id="dimerU" type="range" min="0.0" max="5.0" step="0.2" value="2.0" />
+                </div>
+                <div class="ctrl">
+                  <label for="dimerT">Dimer hopping $t$ <output id="dimerTOut">1.0</output></label>
+                  <input id="dimerT" type="range" min="0.0" max="3.0" step="0.1" value="1.0" />
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <div class="svg-card">
+                  <div class="svg-cap">
+                    <span id="coolLeftTitle">Total $\beta\langle M\rangle$ vs. even-sector $\beta\langle M\rangle_{\mathrm{even}}$</span
+                    ><span id="coolLeftBadge">Lee–Yang valid ∀β</span>
+                  </div>
+                  <svg id="svgCoolLeft" viewBox="0 0 265 215" role="img" aria-label="Thermal response curve versus inverse temperature"></svg>
+                </div>
+                <div class="svg-card">
+                  <div class="svg-cap"><span id="coolRightTitle">Cooling slope $D_\beta(h)$</span><span id="coolRightBadge">D_β &lt; 0</span></div>
+                  <svg id="svgCoolRight" viewBox="0 0 265 215" role="img" aria-label="Slope versus inverse temperature"></svg>
+                </div>
+              </div>
+              <div class="readout-grid" id="coolStats" aria-live="polite"></div>
+              <p class="lab-note" id="coolNote"></p>
+              <p class="lab-sources">
+                <a href="https://zenodo.org/records/22801773/files/main.pdf#page=9">Paper 4, Theorem 5.1</a> ·
+                <a href="https://zenodo.org/records/22923019/files/paper.pdf#page=6">Paper 5, Theorems 4.1–4.2</a> ·
+                <a href="https://zenodo.org/records/22923019/files/paper.pdf#page=8">Figure 2</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMAL VERIFICATION & TRUST BOUNDARY -->
+      <section class="act" id="lean-verification">
+        <div class="act-head">
+          <span class="eyebrow">Machine-Checked Verification · PairingLab v3.0 (Lean 4.19.0 + Mathlib v4.19.0)</span>
+          <h2>What Lean 4 Proves—and Where the Trust Boundary Sits</h2>
+          <p class="act-sub">
+            The audit distinguishes machine-checked arguments, computations that rely on the Lean compiler and steps that remain outside the
+            formalization.
+          </p>
+        </div>
+
+        <div class="prose" style="max-width: 74ch">
+          <p>
+            <code>PairingLab</code> formalizes selected finite-system arguments of Papers&nbsp;1 through&nbsp;4 across
+            <strong>183 Lean&nbsp;4 modules</strong> and <strong>1,375 audited public statements</strong> with zero <code>sorry</code> placeholders
+            and zero custom axioms. To make verification auditable without installing Lean, the companion repository also ships a self-contained
+            browser reader (<code>PairingLab.html</code>, embedding Pyodide, SymPy, KaTeX, all 183 Lean source files, and all 1,375 axiom reports), a
+            29-cell Jupyter notebook (<code>PairingLab.ipynb</code>), and independent Jordan–Wigner SymPy checks on the 256-state chain.
+          </p>
+        </div>
+
+        <div class="verify-grid">
+          <div class="vcard">
+            <span class="eyebrow">Standard Lean Axioms</span>
+            <b class="big">1,355 / 1,375</b>
+            <p>
+              Use only subsets of <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>—covering the onsite theorem, matrix
+              classification, equal-time circle law, cumulant inversion, and all-coupling dimer monotonicity.
+            </p>
+          </div>
+          <div class="vcard">
+            <span class="eyebrow">Compiled Arithmetic Check</span>
+            <b class="big">20 / 1,375</b>
+            <p>
+              Depend on a single <code>native_decide</code> call in <code>FourSite.checked</code> (adding <code>Lean.ofReduceBool</code>) verifying
+              the 84-degree annihilating polynomial and 3,199 integer margins on the 256-state chain.
+            </p>
+          </div>
+          <div class="vcard">
+            <span class="eyebrow">Explicit Open Scope</span>
+            <b class="big">Tracked in Coverage.md</b>
+            <p>
+              The <a href="https://github.com/piyush314/pairing-lab/blob/main/Coverage.md">coverage table</a> tracks the four manuscripts, including
+              gaps in the interacting thermal trace measure and general-volume basis equivalence. Paper 5 is outside this release.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="margin-bottom: 0">
+          <a class="lean-pill-link" href="https://piyushsao.org/pairing-lab/" aria-label="Open PairingLab Lean companion site">
+            <img src="/assets/img/lean-badge.png" alt="Lean 4 verified: PairingLab" width="101" height="36" />
+          </a>
+          <a class="btn teal" href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">Open Browser SymPy + Lean Reader (19 MB) →</a>
+          <a class="btn" href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb">Download PairingLab.ipynb ↓</a>
+          <a class="btn" href="https://github.com/piyush314/pairing-lab/blob/main/Coverage.md" rel="noopener">Read Coverage.md ↗</a>
+        </div>
+      </section>
+
+      <!-- Summary -->
+      <section class="act" id="resolution">
+        <div class="act-head">
+          <span class="eyebrow">Resolution · Closing the Circle</span>
+          <h2>What the zeros tell us</h2>
+        </div>
+
+        <div class="prose" style="max-width: 74ch">
+          <p>
+            In finite attractive Hubbard systems, the onsite theorem and the matrix classification tell us which pairing sources keep zeros on the
+            imaginary axis. For equal-time measurements, the closest unit-circle zero bounds the fluctuations and, with charge symmetry, detects
+            macroscopic pair order.
+          </p>
+          <p>
+            Temperature introduces a different question. The curvature increases throughout cooling in the centered dimer and a certified family of
+            four-site chains. At fixed positive field in the auxiliary atom, the active sector responds more strongly as it cools, but loses
+            probability so quickly that the total scaled response falls. The zeros alone cannot determine that balance.
+          </p>
+        </div>
+      </section>
+
+      <!-- COMPLETE 5-PAPER DIRECTORY & ACCESSIBLE FAQ -->
+      <section class="act" id="papers-list" style="border-bottom: 0">
+        <div class="act-head">
+          <span class="eyebrow">Preprints &amp; Resources</span>
+          <h2>All Five Papers in the Fermionic Lee–Yang Series</h2>
+          <p class="act-sub">
+            Papers 1–4 carry the verified Lean&nbsp;4 badge linking to <code>PairingLab</code> (1,375 audited statements across 183 modules).
+            Paper&nbsp;5 gives an analytic counterexample with rational bounds.
+          </p>
+        </div>
+
+        <div class="paper-list">
+          <article class="paper-item">
+            <div>
+              <h3>1. A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems</h3>
+              <p>P. Sao · Zenodo preprint, September 15, 2026 · <code>doi:10.5281/zenodo.22776588</code></p>
+            </div>
+            <div class="paper-links">
+              <a
+                class="lean-pill-link sm"
+                href="https://piyushsao.org/pairing-lab/"
+                aria-label="Lean 4 formalization for A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems"
+                ><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"
+              /></a>
+              <a class="btn" href="https://doi.org/10.5281/zenodo.22776588" rel="noopener">DOI ↗</a>
+              <a class="btn" href="https://zenodo.org/records/22776588/files/main.pdf" rel="noopener">PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="paper-item">
+            <div>
+              <h3>2. Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros</h3>
+              <p>P. Sao · Zenodo preprint, September 19, 2026 · <code>doi:10.5281/zenodo.22841847</code></p>
+            </div>
+            <div class="paper-links">
+              <a
+                class="lean-pill-link sm"
+                href="https://piyushsao.org/pairing-lab/"
+                aria-label="Lean 4 formalization for Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros"
+                ><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"
+              /></a>
+              <a class="btn" href="https://doi.org/10.5281/zenodo.22841847" rel="noopener">DOI ↗</a>
+              <a class="btn" href="https://zenodo.org/records/22841847/files/paper.pdf" rel="noopener">PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="paper-item">
+            <div>
+              <h3>3. A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements</h3>
+              <p>P. Sao · Zenodo preprint, September 21, 2026 · <code>doi:10.5281/zenodo.22883706</code></p>
+            </div>
+            <div class="paper-links">
+              <a
+                class="lean-pill-link sm"
+                href="https://piyushsao.org/pairing-lab/"
+                aria-label="Lean 4 formalization for A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements"
+                ><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"
+              /></a>
+              <a class="btn" href="https://doi.org/10.5281/zenodo.22883706" rel="noopener">DOI ↗</a>
+              <a class="btn" href="https://zenodo.org/records/22883706/files/main.pdf" rel="noopener">PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="paper-item">
+            <div>
+              <h3>4. Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature</h3>
+              <p>P. Sao · Zenodo preprint, September 16, 2026 · <code>doi:10.5281/zenodo.22801773</code></p>
+              <p>The PDF is titled <em>Certifying All-Temperature Growth of Pairing-Source Curvature from Finite Data</em>.</p>
+            </div>
+            <div class="paper-links">
+              <a
+                class="lean-pill-link sm"
+                href="https://piyushsao.org/pairing-lab/"
+                aria-label="Lean 4 formalization for Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature"
+                ><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"
+              /></a>
+              <a class="btn" href="https://doi.org/10.5281/zenodo.22801773" rel="noopener">DOI ↗</a>
+              <a class="btn" href="https://zenodo.org/records/22801773/files/main.pdf" rel="noopener">PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="paper-item">
+            <div>
+              <h3>5. Lee–Yang Structure Does Not Imply Thermal Monotonicity</h3>
+              <p>
+                P. Sao · Zenodo preprint, September 23, 2026 · <code>doi:10.5281/zenodo.22923019</code> (analytic &amp; rational sector-shift
+                counterexample)
+              </p>
+            </div>
+            <div class="paper-links">
+              <a class="btn" href="https://doi.org/10.5281/zenodo.22923019" rel="noopener">DOI ↗</a>
+              <a class="btn" href="https://zenodo.org/records/22923019/files/paper.pdf" rel="noopener">PDF ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top: 2.2rem">
+          <h3 style="margin-bottom: 0.75rem">Frequently Asked Questions (Superconductivity &amp; Condensed-Matter Context)</h3>
+          <details class="faq">
+            <summary>Why couldn't the classic 1952 Lee–Yang Ising proof be applied directly to superconductors?</summary>
+            <p>
+              The classic Lee–Yang theorem assumes classical commuting spin variables with ferromagnetic couplings. In the attractive Hubbard model of
+              <em>s</em>-wave superconductivity, electrons obey fermionic anticommutation relations, kinetic hopping does not commute with onsite pair
+              creation, and the pairing operator changes particle number by two. Overcoming these obstacles required a particle–hole Bogoliubov–de
+              Gennes determinant bound paired with an exact local quadratic-reflection step under Trotter splitting.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>Which lattice geometries and magnetic fields are covered?</summary>
+            <p>
+              Any finite lattice graph with Hermitian up-spin hopping $K$ and complex-conjugate down-spin hopping $\overline{K}$—covering arbitrary
+              dimensions, disorder, arbitrary real chemical potentials, and opposite orbital fluxes for the two spins (time-reversal-invariant
+              systems). For a uniform onsite source with real spin-independent hopping and a collinear Zeeman field $b_i$, Theorem 8.3 confines the
+              zeros to the sharp strip $|\operatorname{Re} h| \le \max_i |b_i|$.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>What is the difference between thermal pairing susceptibility and equal-time pair measurements?</summary>
+            <p>
+              Thermal susceptibility differentiates $\log \operatorname{Tr} e^{-\beta(H - h M)}$, inserting $M$ across imaginary time where $H$ and
+              $M$ fail to commute. Equal-time pair measurements evaluate $\langle e^{s M}\rangle_\beta$ in the fixed zero-field Gibbs state. Although
+              their second moments differ by a Duhamel commutator term, concentrating a time-dependent field into a shrinking imaginary-time pulse
+              transfers the imaginary-axis theorem onto the unit circle $|z| = 1$ for equal-time measurements.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>How can I run the interactive SymPy calculations or check the Lean 4 proofs myself?</summary>
+            <p>
+              You can run all 29 SymPy cells and browse all 183 Lean modules directly in your browser with zero setup via
+              <a href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">PairingLab.html</a>, download
+              <a href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb">PairingLab.ipynb</a> for local Jupyter,
+              or clone <a href="https://github.com/piyush314/pairing-lab" rel="noopener">github.com/piyush314/pairing-lab</a> and run
+              <code>lake build &amp;&amp; lake env python3 checks/audit.py</code>.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>Piyush Sao · Oak Ridge National Laboratory · Lee–Yang series and PairingLab</div>
+        <div>
+          <a href="/">Home</a> · <a href="/publications/">Publications</a> · <a href="/projects/">Projects</a> · <a href="/cv/">CV</a> ·
+          <a href="https://piyushsao.org/pairing-lab/">PairingLab (Lean 4)</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const fmt = (x, d = 4) => (Math.abs(x) < 1e-12 ? "0" : Number(x.toFixed(d)).toString());
+      const beta0 = 20 * Math.LN2;
+      const control = (id) => document.getElementById(id);
+      function read(id) {
+        const input = control(id);
+        return Number(input.dataset.exact ?? input.value);
+      }
+      function setPreset(id, value) {
+        const input = control(id);
+        input.value = String(value);
+        input.dataset.exact = String(value);
+      }
+      function display(id, digits) {
+        const value = read(id);
+        const label = value.toFixed(digits);
+        control(id + "Out").textContent = label;
+        control(id).setAttribute("aria-valuetext", label);
+        return value;
+      }
+      function sinhc(x) {
+        return Math.abs(x) < 1e-8 ? 1 : Math.sinh(x) / x;
+      }
+
+      /* ===== Pure Physics Kernels (Tested in scripts/check_leeyang.cjs) ===== */
+      function computeAtom(U, beta) {
+        const q = Math.exp((-beta * U) / 2);
+        let zRoots, hRoots, onAxis;
+        if (q <= 1 + 1e-12) {
+          const cq = Math.min(1, q);
+          const im = Math.sqrt(Math.max(0, 1 - cq * cq));
+          const theta = Math.acos(-cq);
+          zRoots = [
+            { re: -cq, im: im },
+            { re: -cq, im: -im },
+          ];
+          hRoots = [
+            { re: 0, im: theta / beta },
+            { re: 0, im: -theta / beta },
+          ];
+          onAxis = true;
+        } else {
+          const r = Math.sqrt(q * q - 1);
+          const reH = Math.acosh(q) / beta;
+          zRoots = [
+            { re: -1 / (q + r), im: 0 },
+            { re: -q - r, im: 0 },
+          ];
+          hRoots = [
+            { re: reH, im: Math.PI / beta },
+            { re: -reH, im: Math.PI / beta },
+            { re: reH, im: -Math.PI / beta },
+            { re: -reH, im: -Math.PI / beta },
+          ];
+          onAxis = false;
+        }
+        const kappa2 = (beta * beta) / (1 + q);
+        const y1 = onAxis ? Math.acos(-Math.min(1, q)) / beta : null;
+        const scaledHeight = onAxis ? y1 * Math.sqrt(kappa2) : null;
+        return { q, zRoots, hRoots, onAxis, kappa2, y1, scaledHeight };
+      }
+
+      function cSqrt(re, im) {
+        const r = Math.hypot(re, im);
+        const u = Math.sqrt((r + re) / 2);
+        const v = Math.sqrt(Math.max(0, (r - re) / 2));
+        return { re: u, im: im >= 0 ? v : -v };
+      }
+
+      function computeTwoMode(a, c, t, omega) {
+        // Exact quartic Q(y) = (ac)^2 y^2 + ((a^2+c^2)w^2 + 2 a c t^2) y + (t^2+w^2)^2 = 0, y = h^2
+        const w2 = omega * omega;
+        const t2 = t * t;
+        const B = (a * a + c * c) * w2 + 2 * a * c * t2;
+        const C = (t2 + w2) * (t2 + w2);
+        const roots = [];
+        if (Math.abs(a * c) < 1e-10) {
+          // Singular case c = 0: B y + C = 0 => y = -(t^2 + w^2)^2 / (a^2 w^2) < 0
+          const y = -C / B;
+          const s = cSqrt(y, 0);
+          roots.push(s, { re: -s.re, im: -s.im });
+          return { roots, disc: B * B, threshold: Infinity, onAxis: true, semidef: a * c >= -1e-10 };
+        }
+        const A = a * a * c * c;
+        const disc = (a - c) ** 2 * w2 * ((a + c) ** 2 * w2 + 4 * a * c * t2);
+        let ys;
+        if (disc >= -1e-12) {
+          const sd = Math.sqrt(Math.max(0, disc));
+          ys = [
+            { re: (-2 * C) / (B + sd), im: 0 },
+            { re: (-B - sd) / (2 * A), im: 0 },
+          ];
+        } else {
+          const sd = Math.sqrt(-disc);
+          ys = [
+            { re: -B / (2 * A), im: sd / (2 * A) },
+            { re: -B / (2 * A), im: -sd / (2 * A) },
+          ];
+        }
+        ys.forEach((y) => {
+          const s = cSqrt(y.re, y.im);
+          roots.push(s, { re: -s.re, im: -s.im });
+        });
+
+        const threshold = c < 0 ? (Math.abs(a + c) * omega) / (2 * Math.sqrt(a * -c)) : Infinity;
+        return { roots, disc, threshold, onAxis: disc >= -1e-12, semidef: c >= -1e-10 };
+      }
+
+      // Paper 2, Theorem 8.3. A free orbital at zero energy, uniform source, π/β = 1.
+      function zeemanRoots(field) {
+        return [-field, field].flatMap((re) => [
+          { re, im: 1 },
+          { re, im: -1 },
+        ]);
+      }
+
+      function computeTwoSiteCircle(Delta, J, beta) {
+        const raw = { "-2": 0, "-1": 0, 0: 0, 1: 0, 2: 0 };
+        const fibers = [
+          [-1, 1],
+          [0, 2],
+          [1, 1],
+        ];
+        fibers.forEach(([b, mult]) => {
+          const r = Math.hypot(Delta, J * b);
+          const ch = Math.cosh(beta * r);
+          const sh = Math.sinh(beta * r);
+          const ratio = r > 1e-12 ? (J * b) / r : 0;
+          const wa = {
+            "-1": ch - ratio * sh,
+            0: 2,
+            1: ch + ratio * sh,
+          };
+          [-1, 0, 1].forEach((a) => {
+            raw[String(a + b)] += mult * wa[String(a)];
+          });
+        });
+        const Z = raw["-2"] + raw["-1"] + raw["0"] + raw["1"] + raw["2"];
+        const p = {};
+        [-2, -1, 0, 1, 2].forEach((k) => {
+          p[k] = raw[String(k)] / Z;
+        });
+        const A = p[2];
+        const B = p[1];
+        const C = p[0] - 2 * p[2];
+        const disc = Math.max(0, B * B - 4 * A * C);
+        const t1 = (-B + Math.sqrt(disc)) / (2 * A);
+        const t2 = (-B - Math.sqrt(disc)) / (2 * A);
+        const c1 = Math.max(-1, Math.min(1, t1 / 2));
+        const c2 = Math.max(-1, Math.min(1, t2 / 2));
+        const theta1 = Math.acos(c1);
+        const theta2 = Math.acos(c2);
+        const m2 = 4 * p[-2] + p[-1] + p[1] + 4 * p[2];
+        const lb = (Math.PI * Math.PI) / (4 * theta1 * theta1);
+        const ub = (9 * 2) / (2 * Math.sqrt(7) * theta1);
+        // Paper 3, Eq. (1) and PairingLab section 5. Differentiate each conditional
+        // trace exp(bs) [2 + 2 cosh(hypot(βΔ, βJb + s))] at s = 0.
+        const second = fibers.reduce((total, [b, mult]) => {
+          const x = beta * Delta,
+            y = beta * J * b;
+          const u = Math.hypot(x, y);
+          const du = y / u;
+          return total + 2 * mult * (b * b * (1 + Math.cosh(u)) + 2 * b * du * Math.sinh(u) + du * du * Math.cosh(u) + (1 - du * du) * sinhc(u));
+        }, 0);
+        const kthScaled = second / Z;
+        return { p, Z, theta1, theta2, m2, kthScaled, lb, ub };
+      }
+
+      // Equivalent to Paper 4, Eqs. (19)–(25), using divided differences
+      // of the exponentials to avoid dividing by t² at zero hopping.
+      function computeDimer(U, t, beta) {
+        const a = U / 2,
+          R = Math.hypot(a, 2 * t);
+        const ratio = R === 0 ? 1 : a / R;
+        const Z = 2 * Math.cosh(beta * R) + 6 * Math.cosh(beta * a) + 8 * Math.cosh(beta * t);
+        const dZ = 2 * R * Math.sinh(beta * R) + 6 * a * Math.sinh(beta * a) + 8 * t * Math.sinh(beta * t);
+        let N = 0,
+          dN = 0;
+        function addTerm(weight, mean, gap) {
+          const u = beta * mean,
+            v = beta * gap;
+          const factor = weight * beta * Math.exp(u);
+          N += factor * beta * sinhc(v);
+          dN += factor * ((1 + u) * sinhc(v) + Math.cosh(v));
+        }
+        addTerm(4 * (1 + ratio), (R + a) / 2, (R - a) / 2);
+        addTerm(4 * (1 - ratio), (a - R) / 2, (R + a) / 2);
+        addTerm(8, 0, t);
+        const k2 = N / Z;
+        return { k2, dk: (dN - k2 * dZ) / Z };
+      }
+
+      // Paper 5, Eqs. (15)–(21) and (26). Hold h fixed during differentiation.
+      function computeSectorShift(beta, h, log2g) {
+        const G = 2 ** log2g,
+          u = 0.01,
+          mu = 0.01,
+          a = 1,
+          b = 2;
+        const s = Math.hypot(mu, h);
+        const x = beta * s,
+          c = Math.cosh(x);
+        const A = 1 + G * Math.exp(-beta * a),
+          B = 1 + G * Math.exp(-beta * b);
+        const qRatio = (Math.exp((-beta * u) / 2) * B) / A;
+        const dq = qRatio * (-u / 2 + (a * (A - 1)) / A - (b * (B - 1)) / B);
+        const pEven = c / (c + qRatio);
+        const scaledEven = ((beta * h) / s) * Math.tanh(x);
+        const scaledTot = pEven * scaledEven;
+        const dBeta = (beta * h * (sinhc(x) * (c + qRatio - beta * dq) + 1 + qRatio * c)) / (c + qRatio) ** 2;
+        return { scaledTot, scaledEven, pEven, qRatio, dBeta };
+      }
+
+      /* ===== SVG Drawing Helpers ===== */
+      function clearSvg(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+      function svgEl(tag, attrs, text) {
+        const n = document.createElementNS(NS, tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, String(v)));
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+
+      /* ===== Render Lab 1 ===== */
+      function renderLab1() {
+        const U = display("atomU", 5),
+          beta = display("atomBeta", 2);
+        const r = computeAtom(U, beta);
+
+        // Z-plane
+        const sz = document.getElementById("svgAtomZ");
+        clearSvg(sz);
+        const cx = 148,
+          cy = 120,
+          rad = 58;
+        sz.appendChild(svgEl("line", { x1: 14, y1: cy, x2: 246, y2: cy, stroke: "#d0d9d6", "stroke-width": 1 }));
+        sz.appendChild(svgEl("line", { x1: cx, y1: 14, x2: cx, y2: 226, stroke: "#d0d9d6", "stroke-width": 1 }));
+        sz.appendChild(svgEl("circle", { cx, cy, r: rad, fill: "none", stroke: "#0f6b58", "stroke-width": 1.6, "stroke-dasharray": "4 3" }));
+        sz.appendChild(
+          svgEl("text", { x: cx + rad + 5, y: cy - 5, "font-size": 10, fill: "#525f63", "font-family": "Roboto Mono, monospace" }, "+1")
+        );
+        sz.appendChild(
+          svgEl("text", { x: cx - rad - 18, y: cy - 5, "font-size": 10, fill: "#525f63", "font-family": "Roboto Mono, monospace" }, "−1")
+        );
+        const maxRe = Math.max(1.6, ...r.zRoots.map((p) => Math.abs(p.re)));
+        const zScale = Math.min(rad, 120 / maxRe);
+        if (zScale !== rad) {
+          clearSvg(sz);
+          sz.appendChild(svgEl("line", { x1: 14, y1: cy, x2: 246, y2: cy, stroke: "#d0d9d6", "stroke-width": 1 }));
+          sz.appendChild(svgEl("line", { x1: cx, y1: 14, x2: cx, y2: 226, stroke: "#d0d9d6", "stroke-width": 1 }));
+          sz.appendChild(svgEl("circle", { cx, cy, r: zScale, fill: "none", stroke: "#0f6b58", "stroke-width": 1.6, "stroke-dasharray": "4 3" }));
+        }
+        r.zRoots.forEach((p) => {
+          const x = cx + p.re * zScale;
+          const y = cy - p.im * zScale;
+          sz.appendChild(svgEl("circle", { cx: x, cy: y, r: 6, fill: r.onAxis ? "#0f6b58" : "#bd480a", stroke: "#ffffff", "stroke-width": 1.8 }));
+        });
+
+        // H-plane
+        const sh = document.getElementById("svgAtomH");
+        clearSvg(sh);
+        const hx = 130,
+          hy = 120;
+        if (r.onAxis) sh.appendChild(svgEl("rect", { x: hx + 1, y: 14, width: 115, height: 212, fill: "#eaf5f1", opacity: 0.65 }));
+        sh.appendChild(svgEl("line", { x1: 14, y1: hy, x2: 246, y2: hy, stroke: "#d0d9d6", "stroke-width": 1 }));
+        sh.appendChild(svgEl("line", { x1: hx, y1: 14, x2: hx, y2: 226, stroke: "#0f6b58", "stroke-width": 1.8 }));
+        if (r.onAxis)
+          sh.appendChild(
+            svgEl("text", { x: hx + 4, y: 26, "font-size": 9, fill: "#0f6b58", "font-family": "Roboto Mono, monospace" }, "Re h > 0 (zero-free)")
+          );
+        sh.appendChild(svgEl("text", { x: 18, y: hy - 6, "font-size": 10, fill: "#525f63", "font-family": "Roboto Mono, monospace" }, "Re h"));
+        const maxH = Math.max(3.6, ...r.hRoots.map((p) => Math.max(Math.abs(p.re), Math.abs(p.im)) * 1.18));
+        const hScale = 95 / maxH;
+        r.hRoots.forEach((p) => {
+          const x = hx + p.re * hScale;
+          const y = hy - p.im * hScale;
+          sh.appendChild(svgEl("circle", { cx: x, cy: y, r: 5.5, fill: r.onAxis ? "#0f6b58" : "#bd480a", stroke: "#ffffff", "stroke-width": 1.6 }));
+        });
+
+        sh.setAttribute("aria-label", r.onAxis ? "Field zeros lie on the imaginary axis" : "Off-axis field zeros in both half-planes");
+        document.getElementById("atomZBadge").textContent = r.onAxis ? "|z| = 1 (Lee–Yang)" : "|z| ≠ 1 (escaped!)";
+        document.getElementById("atomHBadge").textContent = r.onAxis ? "Re h = 0" : "Re h ≠ 0";
+        document.getElementById("atomStats").innerHTML =
+          `<div class="stat ${r.onAxis ? "ok" : "bad"}"><small>Boltzmann ratio q = e^(−βU/2)</small><b>${fmt(r.q, 4)} ${
+            r.onAxis ? "≤ 1" : "> 1"
+          }</b></div>` +
+          `<div class="stat ${r.onAxis ? "ok" : "bad"}"><small>Zero location</small><b>${
+            r.onAxis ? "Unit circle / Re h = 0" : "Off-axis (repulsive)"
+          }</b></div>` +
+          `<div class="stat"><small>Curvature κ₂(β)</small><b>${fmt(r.kappa2, 4)}</b></div>` +
+          `<div class="stat"><small>Scaled height y₁√κ₂ (limit π/2)</small><b>${r.onAxis ? fmt(r.scaledHeight, 4) : "— (off-axis)"}</b></div>`;
+      }
+
+      /* ===== Render Lab 2 ===== */
+      function renderLab2() {
+        const zeeman = !control("zeemanControls").hidden;
+        const a = display("matA", 2),
+          c = display("matC", 2),
+          t = display("matT", 2);
+        const bmax = zeeman ? display("matB", 2) : 0;
+        const omega = 1;
+        const res = zeeman ? { roots: zeemanRoots(bmax), onAxis: bmax === 0 } : computeTwoMode(a, c, t, omega);
+        const svg = document.getElementById("svgMatrix");
+        clearSvg(svg);
+        const cx = 190,
+          cy = 115;
+        const maxVal = Math.max(2.6, bmax * 1.4, ...res.roots.map((p) => Math.max(Math.abs(p.re), Math.abs(p.im)) * 1.25));
+        const sc = 92 / maxVal;
+
+        if (bmax > 0) {
+          const wStrip = bmax * sc;
+          svg.appendChild(
+            svgEl("rect", {
+              x: cx - wStrip,
+              y: 12,
+              width: 2 * wStrip,
+              height: 206,
+              fill: "#eef4fb",
+              stroke: "#1f5fa8",
+              "stroke-dasharray": "4 3",
+              "stroke-width": 1.2,
+            })
+          );
+        }
+        svg.appendChild(svgEl("line", { x1: 16, y1: cy, x2: 364, y2: cy, stroke: "#d0d9d6", "stroke-width": 1 }));
+        svg.appendChild(svgEl("line", { x1: cx, y1: 12, x2: cx, y2: 218, stroke: "#0f6b58", "stroke-width": 1.6 }));
+        svg.appendChild(svgEl("text", { x: 203, y: 21, "font-size": 13, fill: "#525f63" }, "Im h"));
+        svg.appendChild(svgEl("text", { x: 331, y: 108, "font-size": 13, fill: "#525f63" }, "Re h"));
+        res.roots.forEach((p) => {
+          svg.appendChild(
+            svgEl("circle", {
+              cx: cx + p.re * sc,
+              cy: cy - p.im * sc,
+              r: 5.5,
+              fill: res.onAxis ? "#0f6b58" : "#bd480a",
+              stroke: "#ffffff",
+              "stroke-width": 1.6,
+            })
+          );
+        });
+
+        const badge = control("matBadge"),
+          stats = control("matStats"),
+          note = control("matNote");
+        if (zeeman) {
+          badge.textContent = bmax === 0 ? "Zero field · Re h = 0" : "Zeros on the strip boundary";
+          stats.innerHTML = `<div class="stat"><small>Uniform source</small><b>A = I, t = 0</b></div>
+          <div class="stat"><small>Sharp strip</small><b>|Re h| ≤ ${fmt(bmax, 2)}</b></div>`;
+          note.textContent =
+            bmax === 0
+              ? "At zero field the strip collapses to the imaginary axis. The nearest zeros coincide in pairs at ±i."
+              : "For a free orbital at zero energy, the field moves the nearest zeros to ±b ± i. They lie on the two edges of the shaded strip.";
+        } else {
+          badge.textContent = res.semidef ? "Semidefinite · on axis" : res.onAxis ? "Indefinite · on axis" : "Off-axis zeros";
+          stats.innerHTML = `<div class="stat"><small>Matrix sign class</small><b>${res.semidef ? "Semidefinite" : "Indefinite"}</b></div>
+          <div class="stat"><small>Mixing threshold t*</small><b>${res.semidef ? "No splitting" : fmt(res.threshold, 4)}</b></div>
+          <div class="stat"><small>${c === 0 ? "Polynomial in h²" : "Discriminant Δ"}</small><b>${c === 0 ? "Linear" : fmt(res.disc, 5)}</b></div>`;
+          note.textContent =
+            c === 0
+              ? "One eigenvalue is zero. The polynomial in h² is linear, leaving two finite roots on the imaginary axis."
+              : res.semidef
+                ? "Both eigenvalues are positive. The roots stay on the imaginary axis for every hopping strength. Coincident roots share a marker."
+                : "The eigenvalues have opposite signs. Increase hopping past the threshold to split the roots into four quadrants. Coincident roots share a marker.";
+        }
+        svg.setAttribute("aria-label", badge.textContent + ". " + note.textContent);
+      }
+
+      /* ===== Render Lab 3 ===== */
+      function renderLab3() {
+        const Delta = display("circDelta", 2),
+          J = display("circJ", 1),
+          beta = display("circBeta", 6);
+        const res = computeTwoSiteCircle(Delta, J, beta);
+
+        const sc = document.getElementById("svgCircle");
+        clearSvg(sc);
+        const cx = 125,
+          cy = 115,
+          rad = 74;
+        sc.appendChild(svgEl("line", { x1: 16, y1: cy, x2: 234, y2: cy, stroke: "#d0d9d6", "stroke-width": 1 }));
+        sc.appendChild(svgEl("line", { x1: cx, y1: 14, x2: cx, y2: 216, stroke: "#d0d9d6", "stroke-width": 1 }));
+        sc.appendChild(svgEl("circle", { cx, cy, r: rad, fill: "none", stroke: "#0f6b58", "stroke-width": 1.8 }));
+        // Arc for theta1
+        const x1 = cx + rad * Math.cos(res.theta1);
+        const y1 = cy - rad * Math.sin(res.theta1);
+        sc.appendChild(svgEl("line", { x1: cx, y1: cy, x2: x1, y2: y1, stroke: "#bd480a", "stroke-width": 1.5, "stroke-dasharray": "3 2" }));
+        sc.appendChild(svgEl("circle", { cx: cx + rad, cy, r: 3.5, fill: "#12181a" }));
+        sc.appendChild(svgEl("text", { x: cx + rad + 6, y: cy + 4, "font-size": 10, fill: "#12181a", "font-family": "Roboto Mono, monospace" }, "1"));
+        [res.theta1, -res.theta1, res.theta2, -res.theta2].forEach((ang, idx) => {
+          const rx = cx + rad * Math.cos(ang);
+          const ry = cy - rad * Math.sin(ang);
+          sc.appendChild(
+            svgEl("circle", { cx: rx, cy: ry, r: idx < 2 ? 6.2 : 5, fill: idx < 2 ? "#bd480a" : "#1f5fa8", stroke: "#ffffff", "stroke-width": 1.6 })
+          );
+        });
+
+        const sp = document.getElementById("svgProbs");
+        clearSvg(sp);
+        const ks = [-2, -1, 0, 1, 2];
+        const maxP = Math.max(0.5, ...ks.map((k) => res.p[k]));
+        const baseY = 186,
+          plotH = 148;
+        sp.appendChild(svgEl("line", { x1: 24, y1: baseY, x2: 236, y2: baseY, stroke: "#12181a", "stroke-width": 1 }));
+        ks.forEach((k, i) => {
+          const bx = 36 + i * 40;
+          const bh = (res.p[k] / maxP) * plotH;
+          sp.appendChild(svgEl("rect", { x: bx, y: baseY - bh, width: 26, height: bh, fill: Math.abs(k) === 2 ? "#0f6b58" : "#6c938c", rx: 2 }));
+          sp.appendChild(
+            svgEl(
+              "text",
+              { x: bx + 13, y: baseY + 15, "text-anchor": "middle", "font-size": 10, fill: "#12181a", "font-family": "Roboto Mono, monospace" },
+              String(k)
+            )
+          );
+          sp.appendChild(
+            svgEl(
+              "text",
+              { x: bx + 13, y: baseY - bh - 5, "text-anchor": "middle", "font-size": 9, fill: "#525f63", "font-family": "Roboto Mono, monospace" },
+              res.p[k].toFixed(2)
+            )
+          );
+        });
+
+        document.getElementById("circAngleBadge").textContent = `θ₁ = ${fmt(res.theta1, 3)} rad`;
+        document.getElementById("circStats").innerHTML =
+          `<div class="stat ok"><small>Equal-time variance ⟨M²⟩</small><b>${fmt(res.m2, 4)}</b></div>` +
+          `<div class="stat"><small>Thermal κ₂ / β² (Duhamel)</small><b>${fmt(res.kthScaled, 4)}</b></div>` +
+          `<div class="stat"><small>Lower bound π²/(4θ₁²)</small><b>${fmt(res.lb, 4)}</b></div>` +
+          `<div class="stat"><small>Upper bound 9n/(2√7 θ₁)</small><b>${fmt(res.ub, 4)}</b></div>`;
+      }
+
+      /* ===== Render Lab 4 (Dual Mode) ===== */
+      // Match the plotting rectangle in both modes. Leave the top margin for the legend.
+      function coolingAxes(svg, bMin, bMax, yMin, yMax) {
+        const label = (x, y, value, anchor) =>
+          svg.appendChild(
+            svgEl("text", { x, y, "text-anchor": anchor, "font-size": 9.5, fill: "#525f63", "font-family": "Roboto Mono, monospace" }, value)
+          );
+        const scale = (value) => String(Number(value.toPrecision(2)));
+        for (const b of [bMin, bMin === 8 ? 14 : 2, bMax]) {
+          const x = 34 + ((b - bMin) / (bMax - bMin)) * 218;
+          svg.appendChild(svgEl("line", { x1: x, y1: 185, x2: x, y2: 188, stroke: "#525f63" }));
+          label(x, 199, String(b), "middle");
+        }
+        label(143, 212, "inverse temperature β", "middle");
+        label(30, 33, scale(yMax), "end");
+        label(30, 188, scale(yMin), "end");
+        const zeroY = 185 + (yMin / (yMax - yMin)) * 155;
+        if (yMin < 0 && zeroY < 172 && zeroY > 43) label(30, zeroY + 3, "0", "end");
+      }
+      let lab4Mode = "shift";
+      function renderLab4() {
+        const sL = document.getElementById("svgCoolLeft");
+        const sR = document.getElementById("svgCoolRight");
+        clearSvg(sL);
+        clearSvg(sR);
+
+        if (lab4Mode === "shift") {
+          const log2g = display("shiftLogG", 0);
+          const h = display("shiftH", 3),
+            probe = display("shiftBeta", 6);
+          const reference = log2g === 20 && h === 0.01;
+          const certified = reference && Math.abs(probe - beta0) <= 0.01 + 1e-12;
+          const label = control("certificate");
+          label.textContent = certified
+            ? "Inside Theorem 4.2’s certified interval · Dβ < −0.009."
+            : "Exploration only. Choose Paper 5 or an endpoint to restore G = 2²⁰, h = 0.01 and |β − 20 ln 2| ≤ 0.01.";
+          label.classList.toggle("caution", !certified);
+          const bMin = 8,
+            bMax = 20,
+            N = 240;
+          const pts = [];
+          for (let i = 0; i <= N; i++) {
+            const b = bMin + ((bMax - bMin) * i) / N;
+            pts.push({ b, ...computeSectorShift(b, h, log2g) });
+          }
+          const cur = computeSectorShift(probe, h, log2g);
+          const maxY = Math.max(0.4, ...pts.map((d) => d.scaledEven)) * 1.1;
+          const xMap = (b) => 34 + ((b - bMin) / (bMax - bMin)) * 218;
+          const yMapL = (v) => 185 - (v / maxY) * 155;
+
+          // Left SVG: total vs even-sector scaled polarization
+          sL.appendChild(svgEl("line", { x1: 34, y1: 185, x2: 252, y2: 185, stroke: "#12181a", "stroke-width": 1 }));
+          sL.appendChild(svgEl("line", { x1: 34, y1: 22, x2: 34, y2: 185, stroke: "#12181a", "stroke-width": 1 }));
+          const polyEven = pts.map((d) => `${xMap(d.b).toFixed(1)},${yMapL(d.scaledEven).toFixed(1)}`).join(" ");
+          const polyTot = pts.map((d) => `${xMap(d.b).toFixed(1)},${yMapL(d.scaledTot).toFixed(1)}`).join(" ");
+          sL.appendChild(svgEl("polyline", { fill: "none", stroke: "#1f5fa8", "stroke-width": 1.8, "stroke-dasharray": "4 3", points: polyEven }));
+          sL.appendChild(svgEl("polyline", { fill: "none", stroke: "#bd480a", "stroke-width": 2.6, points: polyTot }));
+          const px = xMap(probe);
+          sL.appendChild(svgEl("line", { x1: px, y1: 22, x2: px, y2: 185, stroke: "#8a999e", "stroke-dasharray": "2 2" }));
+          sL.appendChild(svgEl("circle", { cx: px, cy: yMapL(cur.scaledTot), r: 4.5, fill: "#bd480a", stroke: "#fff", "stroke-width": 1.5 }));
+          sL.appendChild(
+            svgEl("text", { x: 34, y: 13, "font-size": 10.5, fill: "#1f5fa8", "font-family": "Roboto Mono, monospace" }, "-- even sector")
+          );
+          sL.appendChild(svgEl("text", { x: 158, y: 13, "font-size": 10.5, fill: "#bd480a", "font-family": "Roboto Mono, monospace" }, "— total"));
+          coolingAxes(sL, bMin, bMax, 0, maxY);
+
+          // Right SVG: the shaded region lies below the zero line.
+          const minD = Math.min(-0.04, ...pts.map((d) => d.dBeta));
+          const maxD = Math.max(0.08, ...pts.map((d) => d.dBeta));
+          const yMapR = (v) => 185 - ((v - minD) / (maxD - minD)) * 155;
+          const zeroY = yMapR(0);
+          sR.appendChild(svgEl("rect", { x: 34, y: zeroY, width: 218, height: Math.max(0, 185 - zeroY), fill: "#fdf1ea" }));
+          sR.appendChild(svgEl("line", { x1: 34, y1: zeroY, x2: 252, y2: zeroY, stroke: "#bd480a", "stroke-width": 1.2, "stroke-dasharray": "3 2" }));
+          sR.appendChild(svgEl("line", { x1: 34, y1: 22, x2: 34, y2: 185, stroke: "#12181a", "stroke-width": 1 }));
+          const polyD = pts.map((d) => `${xMap(d.b).toFixed(1)},${yMapR(d.dBeta).toFixed(1)}`).join(" ");
+          sR.appendChild(svgEl("polyline", { fill: "none", stroke: "#12181a", "stroke-width": 2.3, points: polyD }));
+          sR.appendChild(svgEl("line", { x1: px, y1: 22, x2: px, y2: 185, stroke: "#8a999e", "stroke-dasharray": "2 2" }));
+          sR.appendChild(
+            svgEl("circle", {
+              cx: px,
+              cy: yMapR(cur.dBeta),
+              r: 4.5,
+              fill: cur.dBeta < 0 ? "#bd480a" : "#0f6b58",
+              stroke: "#fff",
+              "stroke-width": 1.5,
+            })
+          );
+          sR.appendChild(
+            svgEl(
+              "text",
+              { x: 34, y: 13, "font-size": 10, fill: "#bd480a", "font-family": "Roboto Mono, monospace" },
+              "Shading marks a negative slope"
+            )
+          );
+          coolingAxes(sR, bMin, bMax, minD, maxD);
+
+          document.getElementById("coolLeftTitle").textContent = "Scaled polarization β⟨M⟩";
+          document.getElementById("coolLeftBadge").textContent = `q(β) = ${fmt(cur.qRatio, 3)} < 1`;
+          document.getElementById("coolRightTitle").textContent = "Cooling slope Dβ(h)";
+          document.getElementById("coolRightBadge").textContent = cur.dBeta < 0 ? "Dβ < 0" : "Dβ ≥ 0";
+          document.getElementById("coolStats").innerHTML =
+            `<div class="stat ${cur.dBeta < 0 ? "bad" : "ok"}"><small>Slope Dβ(h) at β = ${probe.toFixed(6)}</small><b>${
+              cur.dBeta >= 0 ? "+" : ""
+            }${fmt(cur.dBeta, 6)}</b></div>` +
+            `<div class="stat ok"><small>Lee–Yang ratio q(β)</small><b>${fmt(cur.qRatio, 6)} &lt; 1 (all Re h = 0)</b></div>` +
+            `<div class="stat"><small>Even-sector probability</small><b>${(cur.pEven * 100).toFixed(4)}%</b></div>` +
+            `<div class="stat"><small>Even-sector response</small><b>${fmt(cur.scaledEven, 6)}</b></div>
+             <div class="stat"><small>Total β⟨M⟩</small><b>${fmt(cur.scaledTot, 6)}</b></div>`;
+          document.getElementById("coolNote").textContent =
+            cur.dBeta < 0
+              ? "The active sector responds more strongly as it cools. Its falling probability more than offsets that gain, so the total scaled response falls despite purely imaginary zeros."
+              : "The total scaled response is locally nondecreasing here. Its slope depends on both the even-sector response and the probability of occupying that sector.";
+          sL.setAttribute("aria-label", "Scaled polarization in the even sector and in the whole system");
+          sR.setAttribute(
+            "aria-label",
+            "Cooling slope versus inverse temperature. The marker gives the selected slope and the shading indicates negative values."
+          );
+        } else {
+          const U = parseFloat(document.getElementById("dimerU").value);
+          const t = parseFloat(document.getElementById("dimerT").value);
+          document.getElementById("dimerUOut").textContent = U.toFixed(1);
+          document.getElementById("dimerTOut").textContent = t.toFixed(1);
+
+          const bMin = 0.05,
+            bMax = 4.0,
+            N = 80;
+          const pts = [];
+          for (let i = 0; i <= N; i++) {
+            const b = bMin + ((bMax - bMin) * i) / N;
+            pts.push({ b, ...computeDimer(U, t, b) });
+          }
+          const xMap = (b) => 34 + ((b - bMin) / (bMax - bMin)) * 218;
+          const maxK = Math.max(1, ...pts.map((d) => d.k2)) * 1.08;
+          const maxDk = Math.max(1, ...pts.map((d) => d.dk)) * 1.1;
+
+          sL.appendChild(svgEl("line", { x1: 34, y1: 185, x2: 252, y2: 185, stroke: "#12181a", "stroke-width": 1 }));
+          sL.appendChild(svgEl("line", { x1: 34, y1: 22, x2: 34, y2: 185, stroke: "#12181a", "stroke-width": 1 }));
+          sL.appendChild(
+            svgEl("polyline", {
+              fill: "none",
+              stroke: "#0f6b58",
+              "stroke-width": 2.6,
+              points: pts.map((d) => `${xMap(d.b).toFixed(1)},${(185 - (d.k2 / maxK) * 155).toFixed(1)}`).join(" "),
+            })
+          );
+          coolingAxes(sL, bMin, bMax, 0, maxK);
+
+          sR.appendChild(svgEl("line", { x1: 34, y1: 185, x2: 252, y2: 185, stroke: "#12181a", "stroke-width": 1 }));
+          sR.appendChild(svgEl("line", { x1: 34, y1: 22, x2: 34, y2: 185, stroke: "#12181a", "stroke-width": 1 }));
+          sR.appendChild(
+            svgEl("polyline", {
+              fill: "none",
+              stroke: "#1f5fa8",
+              "stroke-width": 2.4,
+              points: pts.map((d) => `${xMap(d.b).toFixed(1)},${(185 - (d.dk / maxDk) * 155).toFixed(1)}`).join(" "),
+            })
+          );
+          coolingAxes(sR, bMin, bMax, 0, maxDk);
+
+          const minSlope = Math.min(...pts.map((d) => d.dk));
+          const kMid = computeDimer(U, t, 1.5).k2;
+          sL.setAttribute("aria-label", "Dimer curvature versus inverse temperature");
+          sR.setAttribute("aria-label", "Positive dimer slope versus inverse temperature");
+          document.getElementById("coolLeftTitle").textContent = "16-state Hubbard dimer curvature κ₂(β)";
+          document.getElementById("coolLeftBadge").textContent = "Dimer.all_coupling";
+          document.getElementById("coolRightTitle").textContent = "Cooling derivative κ₂'(β)";
+          document.getElementById("coolRightBadge").textContent = "κ₂'(β) > 0";
+          document.getElementById("coolStats").innerHTML =
+            `<div class="stat ok"><small>Smallest of 81 sampled slopes</small><b>+${fmt(minSlope, 4)} &gt; 0</b></div>` +
+            `<div class="stat"><small>Curvature κ₂(1.5)</small><b>${fmt(kMid, 4)}</b></div>` +
+            `<div class="stat"><small>4-site chain certificate</small><b>3,199 steps (K = 3200)</b></div>` +
+            `<div class="stat ok"><small>Lean 4 theorem</small><b>Dimer.all_coupling</b></div>`;
+          document.getElementById("coolNote").textContent =
+            "Exact closed-form 16-state dimer curvature via Duhamel spectral weights (smooth even at t = 0, where κ₂ equals twice the single-atom curvature). For this centered dimer with uniform attraction, the Lean proof covers every real t, U ≥ 0 and β > 0.";
+        }
+      }
+
+      /* ===== Event Binding ===== */
+      if (typeof document !== "undefined") {
+        // Measure the wrapped sticky navigation as fonts and viewport size change.
+        const bar = document.querySelector(".topbar");
+        new ResizeObserver(() => document.documentElement.style.setProperty("--bar-height", bar.offsetHeight + 8 + "px")).observe(bar);
+        function watch(ids, render) {
+          for (const id of ids)
+            control(id).addEventListener("input", (event) => {
+              delete event.target.dataset.exact;
+              render();
+            });
+        }
+        watch(["atomU", "atomBeta"], renderLab1);
+        function selectAtom(q) {
+          setPreset("atomU", -2 * Math.log(q));
+          setPreset("atomBeta", 1);
+          renderLab1();
+        }
+        document
+          .querySelectorAll("[data-atom-preset]")
+          .forEach((btn) => btn.addEventListener("click", () => selectAtom(Number(btn.dataset.atomPreset))));
+        control("atomPaper").addEventListener("click", () => selectAtom(Math.E));
+        watch(["matA", "matC", "matT", "matB"], renderLab2);
+        function matrixMode(zeeman) {
+          control("mixControls").hidden = zeeman;
+          control("zeemanControls").hidden = !zeeman;
+          control("zeemanMode").setAttribute("aria-pressed", String(zeeman));
+          renderLab2();
+        }
+        document.querySelectorAll("[data-mat-preset]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            btn.dataset.matPreset.split(",").forEach((value, index) => setPreset(["matA", "matC", "matT"][index], Number(value)));
+            matrixMode(false);
+          })
+        );
+        control("zeemanMode").addEventListener("click", () => matrixMode(true));
+        watch(["circDelta", "circJ", "circBeta"], renderLab3);
+        function selectCircle(btn) {
+          const [delta, j, beta] = btn.dataset.cPreset.split(",");
+          setPreset("circDelta", Number(delta));
+          setPreset("circJ", Number(j));
+          setPreset("circBeta", beta === "ln2" ? Math.LN2 : Number(beta));
+          renderLab3();
+        }
+        document.querySelectorAll("[data-c-preset]").forEach((btn) => btn.addEventListener("click", () => selectCircle(btn)));
+        watch(["shiftLogG", "shiftH", "shiftBeta", "dimerU", "dimerT"], renderLab4);
+        function selectWitness(offset) {
+          setPreset("shiftLogG", 20);
+          setPreset("shiftH", 0.01);
+          setPreset("shiftBeta", beta0 + offset);
+          renderLab4();
+        }
+        document.querySelectorAll("[data-witness]").forEach((btn) => btn.addEventListener("click", () => selectWitness(Number(btn.dataset.witness))));
+        function coolingMode(dimer) {
+          lab4Mode = dimer ? "dimer" : "shift";
+          control("modeDimerBtn").setAttribute("aria-pressed", String(dimer));
+          control("modeShiftBtn").setAttribute("aria-pressed", String(!dimer));
+          control("shiftControls").hidden = dimer;
+          control("dimerControls").hidden = !dimer;
+          renderLab4();
+        }
+        control("modeShiftBtn").addEventListener("click", () => coolingMode(false));
+        control("modeDimerBtn").addEventListener("click", () => coolingMode(true));
+        control("openDimer").addEventListener("click", () => coolingMode(true));
+        function syncSection() {
+          if (location.hash === "#thermal-cooling") coolingMode(true);
+          if (location.hash === "#monotonicity-counterexample") coolingMode(false);
+        }
+        window.addEventListener("hashchange", syncSection);
+        selectAtom(0.5);
+        renderLab2();
+        selectCircle(document.querySelector("[data-c-preset]"));
+        selectWitness(0);
+        syncSection();
+
+        window.addEventListener("DOMContentLoaded", () => {
+          if (window.renderMathInElement) {
+            renderMathInElement(document.body, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+              ],
+              throwOnError: false,
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

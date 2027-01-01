@@ -20,16 +20,23 @@ PROJECT_PAGES = %w[
   /gauge-floors/
   /ghosts-of-softmax/
   /neumanOpt/
+  /pairing-lab/
   /random-projection-geometry/
 ].map { |path| ORIGIN + path }.freeze
+
+# Only these explicitly linked files are outside the local Pages build.
+PROJECT_FILES = %w[
+  /pairing-lab/reader/PairingLab.html
+  /pairing-lab/reader/PairingLab.ipynb
+].map { |path| ORIGIN + path }.freeze
+LEE_YANG = '/publications/lee-yang-fermions/'
 
 def meta(doc, name)
   doc.css("meta[name='#{name}'],meta[property='#{name}']").map { |n| n['content'].to_s.strip }
 end
 
 def references(doc)
-  # These exact anchors are served by separate GitHub Pages repositories.
-  links = doc.css('a[href]').map { |n| n['href'] } - PROJECT_PAGES
+  links = doc.css('a[href]').map { |n| n['href'] } - PROJECT_PAGES - PROJECT_FILES
   links.concat(doc.css('img[src], script[src], link[rel=stylesheet]').map { |n| n['href'] || n['src'] })
   doc.css('source[srcset], img[srcset]').each do |n|
     links.concat(n['srcset'].split(',').filter_map { |item| item.split.first })
@@ -62,7 +69,7 @@ Dir.glob('**/*.html', base: root).each do |file|
   end
   docs[path] = doc unless file.start_with?('assets/')
 end
-['/', NEWS, PREPRINT, *COMPANIONS.keys, '/404.html'].each { |path| abort "Missing #{path}" unless docs.key?(path) }
+['/', NEWS, PREPRINT, LEE_YANG, '/projects/10_leeyang/', *COMPANIONS.keys, '/404.html'].each { |path| abort "Missing #{path}" unless docs.key?(path) }
 (urls - docs.keys.map { |path| ORIGIN + path }).each { |url| errors << "Unexpected sitemap URL #{url}" }
 
 archive_links = docs.flat_map do |path, doc|
@@ -156,7 +163,57 @@ COMPANIONS.each do |path, (author_count, filename, expected_doi)|
   end
 end
 
+guide = docs.fetch(LEE_YANG)
+errors << 'A multi-paper guide should not cite only one paper as its identity' if guide.at_css('meta[name^="citation_"]')
+results = docs.fetch('/projects/10_leeyang/').at_css('#five-core-results + ol')
+unless results && results.xpath('./li').size == 5 && results.css('table').empty?
+  errors << 'Expected five intact Lee–Yang project results without table cells'
+end
+# A single landing page introduces all five papers. Match the links to the
+# publication entries themselves rather than a fixed-length HTML substring.
+publications = docs.fetch('/publications/')
+expected_sections = {
+  'sao2026pairing' => 'onsite-theorem',
+  'sao2026semidefinite' => 'matrix-classification',
+  'sao2026circle' => 'measurement-circle',
+  'sao2026curvature' => 'thermal-cooling',
+  'sao2026monotonicity' => 'monotonicity-counterexample'
+}
+collection = guide.css('script[type="application/ld+json"]').flat_map { |n| JSON.parse(n.content).fetch('@graph', []) }
+items = collection.find { |entry| entry['@type'] == 'ItemList' }&.fetch('itemListElement', []) || []
+errors << 'Expected a collection page with five preprints' unless collection.any? { |e| e['@type'] == 'CollectionPage' } && items.size == 5
+expected_sections.each_with_index do |(key, section), i|
+  hrefs = publications.css("##{key} .links a[href]").map { |a| a['href'] }
+  errors << "Wrong guide section for #{key}" unless hrefs.include?("#{LEE_YANG}##{section}")
+  item = items[i]&.fetch('item', nil) || {}
+  unless hrefs.include?(item['identifier']) && hrefs.include?(item.dig('encoding', 'contentUrl'))
+    errors << "Guide DOI or PDF differs from the bibliography for #{key}"
+  end
+end
+badges = {
+  'pairing-lab' => %w[sao2026pairing sao2026semidefinite sao2026circle sao2026curvature],
+  'forsee' => %w[sao2026rounding sao2026nuclearnorm sao2026secondmoment sao2026contraction]
+}
+badges.each do |project, keys|
+  keys.each do |key|
+    first = publications.at_css("##{key} .links a")
+    unless first && first['class'].to_s.split.include?('lean-badge-btn') && first['href'] == "#{ORIGIN}/#{project}/" &&
+           first.at_css('img[src="/assets/img/lean-badge.png"]')
+      errors << "Expected #{project} badge first for #{key}"
+    end
+  end
+end
+errors << 'Paper 5 is outside PairingLab' if publications.at_css('#sao2026monotonicity .lean-badge-btn')
+PROJECT_FILES.each do |url|
+  errors << "Guide missing #{url}" unless guide.at_css("a[href='#{url}']")
+end
+
 if check_projects
+  PROJECT_FILES.each do |url|
+    code, status = Open3.capture2('curl', '--silent', '--show-error', '--head', '--output', File::NULL,
+                                 '--max-time', '20', '--retry', '2', '--write-out', '%{http_code}', url)
+    errors << "Expected HTTP 200 from #{url}, got #{code}" unless status.success? && code == '200'
+  end
   PROJECT_PAGES.each do |base|
     [base, "#{base}sitemap.xml"].each do |url|
       response, status = Open3.capture2('curl', '--silent', '--show-error', '--max-time', '20', '--retry', '2',

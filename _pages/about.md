@@ -18,7 +18,9 @@ selected_papers: true
 social: true
 ---
 
-I design algorithms for supercomputers. I study how to solve large systems of equations, search graphs and train machine learning models with less computation and less data movement.
+I design parallel algorithms and lead the effort to scale them to thousands of GPUs. How much data must processors exchange to solve a large system of equations? I use mathematical bounds on that communication to design [sparse solvers]({{ '/projects/2_superlu/' | relative_url }}) that move less data.
+
+I led development and scaling of the [shortest-path solver]({{ '/projects/6_knowledgegraphs/' | relative_url }}) used in two ACM Gordon Bell Prize finalist projects. By overlapping communication with computation, we kept GPUs working while data moved between nodes. On Frontier, the solver sustained **1.004 exaflops** across 9,200 nodes.
 
 <div class="frontier-highlight" markdown="1">
 ## Frontier takes first place in Graph500
@@ -29,7 +31,9 @@ I led the end-to-end algorithm and implementation behind Frontier’s breadth-fi
 
 </div>
 
-At ORNL’s [Computer Science and Mathematics Division](https://www.ornl.gov/division/csmd), I work on sparse linear solvers, graph traversal, shortest paths and clustering. My algorithms are part of [SuperLU_DIST]({{ '/projects/2_superlu/' | relative_url }}) and [ArborX]({{ '/projects/3_arborx/' | relative_url }}).
+At ORNL’s [Computer Science and Mathematics Division](https://www.ornl.gov/division/csmd), I work on sparse linear algebra, graph algorithms and [machine learning optimization]({{ '/publications/amplitude-decoupling/' | relative_url }}). My algorithms are part of [SuperLU_DIST]({{ '/projects/2_superlu/' | relative_url }}) and [ArborX]({{ '/projects/3_arborx/' | relative_url }}).
+
+I also study [the mathematics of superconductivity]({{ '/projects/10_leeyang/' | relative_url }}). In a family of finite models, I classified which pairing fields keep all the zeros of the partition function on the imaginary axis. I then constructed a [counterexample]({{ '/publications/lee-yang-fermions/#monotonicity-counterexample' | relative_url }}) showing why that property alone cannot guarantee a stronger response to cooling.
 
 I studied at [IIT Madras](https://www.iitm.ac.in/) and earned my PhD at [Georgia Tech](https://cse.gatech.edu/), where I worked with [Richard Vuduc](https://vuduc.org/) in the [HPC Garage](https://hpcgarage.org/).
 

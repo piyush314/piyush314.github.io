@@ -186,6 +186,28 @@
     <!-- Links/Buttons -->
     {% assign clean_entry_title = entry.title | strip_html | strip | escape %}
     <div class="links">
+      {% if entry.lean %}
+        {% assign lean_url = entry.lean %}
+        {% unless lean_url contains '://' %}
+          {% assign lean_url = lean_url | relative_url %}
+        {% endunless %}
+        {% assign resolved_lean_label = entry.lean_label | default: 'Lean 4 formalization' %}
+        <a
+          href="{{ lean_url }}"
+          class="btn btn-sm z-depth-0 lean-badge-btn"
+          title="{{ resolved_lean_label | escape }}"
+          aria-label="{{ resolved_lean_label | escape }}: {{ clean_entry_title }}"
+        >
+          <img
+            src="{{ '/assets/img/lean-badge.png' | relative_url }}"
+            alt="{{ resolved_lean_label | escape }}"
+            class="lean-badge-img"
+            width="70"
+            height="25"
+            loading="lazy"
+          >
+        </a>
+      {% endif %}
       {% if entry.award %}
         <a class="award btn btn-sm z-depth-0" role="button">
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
@@ -384,7 +406,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

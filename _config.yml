@@ -286,6 +286,7 @@ jekyll-minifier:
     # Preserve inline SVG templates and whitespace around CSS clamp() operators.
     - "publications/parallelfw/index.html"
     - "publications/superfw/index.html"
+    - "publications/lee-yang-fermions/index.html"
   uglifier_args:
     harmony: true
   compress_html: false
@@ -359,6 +360,8 @@ filtered_bibtex_keywords:
     code,
     html,
     html_label,
+    lean,
+    lean_label,
     pdf,
     pdf_label,
     poster,

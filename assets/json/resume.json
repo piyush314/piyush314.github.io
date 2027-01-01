@@ -7,7 +7,7 @@
     "ornlEmail": "saopk@ornl.gov",
     "phone": "",
     "url": "https://piyushsao.org",
-    "summary": "I develop parallel algorithms for graph search, sparse linear algebra and machine learning on large CPU and GPU systems.",
+    "summary": "I develop mathematical bounds and algorithms for sparse linear algebra, graph search and machine learning. I led the implementation of Frontier’s Graph500 breadth-first search and the development and scaling of the shortest-path solver used in two ACM Gordon Bell Prize finalist projects.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -665,6 +665,6 @@
   "meta": {
     "canonical": "https://piyushsao.org/assets/json/resume.json",
     "version": "v1.0.5",
-    "lastModified": "2026-12-31T10:19:51Z"
+    "lastModified": "2027-01-01T05:18:59Z"
   }
 }

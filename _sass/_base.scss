@@ -1000,6 +1000,11 @@ footer.sticky-bottom {
       }
 
       .links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+
         a.btn {
           color: var(--global-text-color);
           border: 1px solid var(--global-text-color);
@@ -1008,10 +1013,43 @@ footer.sticky-bottom {
           padding-top: 0.25rem;
           padding-bottom: 0.25rem;
           margin-left: 0;
+          margin-right: 0;
 
           &:hover {
             color: var(--global-theme-color);
             border-color: var(--global-theme-color);
+          }
+        }
+
+        a.btn.lean-badge-btn {
+          display: inline-flex;
+          align-items: center;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          line-height: 0;
+          border-radius: 0.3rem;
+          overflow: hidden;
+          vertical-align: middle;
+
+          .lean-badge-img {
+            display: block;
+            height: 1.75rem;
+            width: auto;
+            border-radius: 0.3rem;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+            transition:
+              transform 0.14s ease,
+              filter 0.14s ease;
+          }
+
+          &:hover {
+            border-color: transparent;
+
+            .lean-badge-img {
+              transform: translateY(-1px);
+              filter: brightness(1.08);
+            }
           }
         }
       }
