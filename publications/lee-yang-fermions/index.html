@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore five Lee–Yang preprints through four interactive labs on pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.">
+    <meta name="description" content="Explore five Lee–Yang preprints through five interactive labs on Hubbard Fock-space matrices, pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.">
     <meta name="keywords" content="Lee-Yang theorem, fermionic Lee-Yang zeros, attractive Hubbard model, superconductivity, pairing susceptibility, cond-mat.supr-con, Bogoliubov-de Gennes, equal-time pair order, thermal monotonicity, Lean 4 formalization, PairingLab">
     <meta name="author" content="Piyush Sao">
     
@@ -15,13 +15,13 @@
     <meta property="og:site_name" content="Piyush K. Sao">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Lee–Yang Zeros for Superconducting Fermions in Attractive Hubbard Models | Piyush K. Sao">
-    <meta property="og:description" content="Explore five Lee–Yang preprints through four interactive labs on pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.">
+    <meta property="og:description" content="Explore five Lee–Yang preprints through five interactive labs on Hubbard Fock-space matrices, pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.">
     <meta property="og:url" content="https://piyushsao.org/publications/lee-yang-fermions/">
     <meta property="og:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
     <meta property="og:locale" content="en">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Lee–Yang Zeros for Superconducting Fermions in Attractive Hubbard Models">
-    <meta name="twitter:description" content="Explore five Lee–Yang preprints through four interactive labs on pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.">
+    <meta name="twitter:description" content="Explore five Lee–Yang preprints through five interactive labs on Hubbard Fock-space matrices, pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.">
     <meta name="twitter:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
     
     <meta name="twitter:site" content="@piyusch">
@@ -37,7 +37,7 @@
             "@id": "https://piyushsao.org/publications/lee-yang-fermions/",
             "url": "https://piyushsao.org/publications/lee-yang-fermions/",
             "name": "Lee–Yang Zeros for Superconducting Fermions in Attractive Hubbard Models",
-            "description": "Explore five Lee–Yang preprints through four interactive labs on pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.",
+            "description": "Explore five Lee–Yang preprints through five interactive labs on Hubbard Fock-space matrices, pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.",
             "inLanguage": "en",
             "dateModified": "2027-01-01",
             "about": [
@@ -779,6 +779,399 @@
         color: var(--muted);
       }
 
+      /* 2-Site Hubbard Fock-Space Explorer (Act I Worked Example) */
+      .fock-section {
+        margin-top: 2.35rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--rule);
+      }
+      .fock-intro {
+        max-width: 74ch;
+        margin-bottom: 1.2rem;
+      }
+      .fock-intro h3 {
+        margin-top: 0.3rem;
+        margin-bottom: 0.65rem;
+        font-size: clamp(1.28rem, 1.08rem + 0.65vw, 1.62rem);
+      }
+      .fock-op-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin: 1.1rem 0 1.35rem;
+      }
+      .fock-op-card {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-top: 3px solid var(--data-4);
+        border-radius: 6px;
+        padding: 0.8rem 0.95rem;
+        font-family: var(--font-head);
+        font-size: 0.85rem;
+        line-height: 1.46;
+        color: var(--muted);
+      }
+      .fock-op-card.op-m {
+        border-top-color: var(--data-3);
+      }
+      .fock-op-card.op-k {
+        border-top-color: var(--data-1);
+      }
+      .fock-op-card strong {
+        display: block;
+        color: var(--ink);
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+      }
+      .fock-ctrl-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.65rem;
+        margin-bottom: 1rem;
+        padding: 0.65rem 0.8rem;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+      }
+      .fock-ctrl-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.38rem;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .fock-ctrl-label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-right: 0.05rem;
+      }
+      .fock-segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.18rem;
+        background: #ffffff;
+        border: 1px solid #bdcac5;
+        border-radius: 6px;
+        padding: 0.18rem;
+        max-width: 100%;
+      }
+      .fock-seg-btn {
+        font-family: var(--font-head);
+        font-size: 0.77rem;
+        font-weight: 600;
+        padding: 0.3rem 0.55rem;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        max-width: 100%;
+        line-height: 1.3;
+        transition:
+          background 0.14s ease,
+          color 0.14s ease;
+      }
+      .fock-seg-btn:hover {
+        color: var(--ink);
+        background: var(--surface-2);
+      }
+      .fock-seg-btn[aria-pressed="true"] {
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .fock-op-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        font-family: var(--font-head);
+        font-size: 0.77rem;
+        font-weight: 600;
+        padding: 0.32rem 0.56rem;
+        border-radius: 5px;
+        border: 1.5px solid #bdcac5;
+        background: #ffffff;
+        color: var(--muted);
+        cursor: pointer;
+        max-width: 100%;
+        line-height: 1.3;
+        transition:
+          border-color 0.14s ease,
+          background 0.14s ease,
+          color 0.14s ease;
+      }
+      .fock-op-toggle:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .fock-op-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 2px;
+        flex-shrink: 0;
+        opacity: 0.35;
+        transition: opacity 0.14s ease;
+      }
+      .fock-op-toggle[aria-pressed="true"] .fock-op-dot {
+        opacity: 1;
+      }
+      .fock-op-toggle.op-u[aria-pressed="true"] {
+        border-color: var(--data-4);
+        background: var(--tint-4);
+        color: #532570;
+      }
+      .fock-op-toggle.op-m[aria-pressed="true"] {
+        border-color: var(--data-3);
+        background: var(--tint-3);
+        color: #094a3c;
+      }
+      .fock-op-toggle.op-k[aria-pressed="true"] {
+        border-color: var(--data-1);
+        background: var(--tint-1);
+        color: #8c3305;
+      }
+      @keyframes fockPulseHop {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(189, 72, 10, 0.32);
+          border-color: rgba(189, 72, 10, 0.72);
+        }
+        50% {
+          box-shadow: 0 0 0 5px rgba(189, 72, 10, 0);
+          border-color: var(--data-1);
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .fock-op-toggle.op-k.pulse-cue {
+          animation: fockPulseHop 2.2s infinite;
+          color: #8c3305;
+        }
+      }
+      .fock-phase-btn {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 0.34rem 0.54rem;
+        border-radius: 5px;
+        border: 1px solid #bdcac5;
+        background: #ffffff;
+        color: var(--muted);
+        cursor: pointer;
+        max-width: 100%;
+        line-height: 1.3;
+      }
+      .fock-phase-btn:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .fock-phase-btn[aria-pressed="true"] {
+        border-color: var(--data-1);
+        background: var(--tint-1);
+        color: #8c3305;
+        font-weight: 600;
+      }
+      .fock-trace-btn {
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+        font-weight: 600;
+        padding: 0.34rem 0.62rem;
+        border-radius: 5px;
+        border: 1.5px solid var(--data-2);
+        background: var(--tint-2);
+        color: #164982;
+        cursor: pointer;
+        max-width: 100%;
+        line-height: 1.3;
+      }
+      .fock-trace-btn:hover {
+        background: #dceaf8;
+      }
+      .fock-trace-btn[aria-pressed="true"] {
+        background: var(--data-2);
+        color: #ffffff;
+      }
+      .fock-workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.92fr);
+        gap: 1rem;
+        align-items: start;
+      }
+      .fock-workspace > * {
+        min-width: 0;
+      }
+      .fock-matrix-svg {
+        width: 100%;
+        max-width: 560px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        user-select: none;
+      }
+      .fock-cell-hit {
+        cursor: pointer;
+      }
+      .fock-cell-hit:hover {
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      .fock-legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem 0.95rem;
+        margin-top: 0.6rem;
+        padding-top: 0.55rem;
+        border-top: 1px solid var(--rule);
+        font-family: var(--font-head);
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+      .fock-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+      }
+      .fock-legend-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+      .fock-inspector {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .fock-transition-svg {
+        width: 100%;
+        max-width: 390px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+      }
+      .fock-op-readout {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.7rem 0.85rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+      }
+      .fock-op-term {
+        font-family: var(--font-body);
+        font-size: 0.96rem;
+        color: var(--ink);
+        min-width: 0;
+      }
+      .fock-op-val {
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        font-weight: 600;
+        padding: 0.2rem 0.58rem;
+        border-radius: 4px;
+        background: #ffffff;
+        border: 1px solid var(--rule);
+        color: var(--ink);
+      }
+      .fock-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+        gap: 0.65rem;
+      }
+      .fock-meta-card {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.65rem 0.78rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        min-width: 0;
+      }
+      .fock-meta-label {
+        font-family: var(--font-mono);
+        font-size: 0.69rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .fock-meta-vals {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .fock-pill {
+        align-self: flex-start;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 0.14rem 0.5rem;
+        border-radius: 999px;
+        letter-spacing: 0.04em;
+      }
+      .fock-pill.preserved {
+        background: var(--tint-3);
+        color: var(--data-3);
+        border: 1px solid #b8dcd0;
+      }
+      .fock-pill.changed {
+        background: var(--tint-1);
+        color: var(--data-1);
+        border: 1px solid #ebc9b4;
+      }
+      .fock-summary {
+        background: var(--surface);
+        border-left: 3px solid var(--data-2);
+        border-radius: 0 6px 6px 0;
+        padding: 0.65rem 0.82rem;
+        font-family: var(--font-head);
+        font-size: 0.82rem;
+        line-height: 1.48;
+        color: #263438;
+      }
+      .fock-trace-strip {
+        background: var(--tint-2);
+        border: 1px solid #c6daf0;
+        border-radius: 6px;
+        padding: 0.65rem 0.78rem;
+      }
+      .fock-col-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.4rem;
+      }
+      .fock-step-chip {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        padding: 0.28rem 0.58rem;
+        border-radius: 4px;
+        border: 1px solid #b8cce2;
+        background: #ffffff;
+        color: var(--ink);
+        cursor: pointer;
+        max-width: 100%;
+      }
+      .fock-step-chip:hover {
+        border-color: var(--data-2);
+        color: var(--data-2);
+      }
+      .fock-step-chip[aria-pressed="true"] {
+        border-color: var(--data-2);
+        background: var(--data-2);
+        color: #ffffff;
+        font-weight: 600;
+      }
+
       /* Verification & Papers Grid */
       .verify-grid {
         display: grid;
@@ -878,7 +1271,9 @@
         }
         .two-col,
         .verify-grid,
-        .paper-item {
+        .paper-item,
+        .fock-workspace,
+        .fock-op-cards {
           grid-template-columns: minmax(0, 1fr);
         }
       }
@@ -926,6 +1321,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/assets/css/publication-buttons.css?2e98aef9ebecc637d13a1d69cfa285fc">
   </head>
   <body>
     <header class="topbar">
@@ -973,8 +1369,8 @@
             <a href="#lab-atom">one atom</a> below.
           </p>
           <p>
-            Four labs accompany the five preprints. <a href="#lean-verification">PairingLab</a> checks selected arguments in Papers 1–4. Paper 5 gives
-            a separate analytic proof.
+            Five interactive labs accompany the five preprints—including a <a href="#lab-fock">two-site Fock-space matrix explorer</a> for $U$, $M$,
+            and $K$. <a href="#lean-verification">PairingLab</a> checks selected arguments in Papers 1–4. Paper 5 gives a separate analytic proof.
           </p>
         </div>
         <div class="hero-meta">
@@ -985,9 +1381,9 @@
           <a class="lean-pill-link" href="https://piyushsao.org/pairing-lab/" title="PairingLab Lean 4 formalization (1,375 statements across 183 modules)" aria-label="Lean 4 formalization: PairingLab">
             <img src="/assets/img/lean-badge.png" alt="Lean 4 verified: PairingLab" width="101" height="36">
           </a>
-          <a class="btn teal" href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">Launch Full Browser SymPy + Lean Lab →</a>
-          <a class="btn" href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb">Download PairingLab.ipynb ↓</a>
-          <a class="btn" href="https://github.com/piyush314/pairing-lab" rel="noopener" target="_blank">GitHub (183 Lean Modules) ↗</a>
+          <a class="btn teal" href="https://piyushsao.org/pairing-lab/reader/PairingLab.html"><img src="/assets/img/publication-buttons/web.svg" alt="" width="24" height="20">Launch Full Browser SymPy + Lean Lab →</a>
+          <a class="btn" href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb"><img src="/assets/img/publication-buttons/notebook.svg" alt="" width="24" height="20">Download PairingLab.ipynb ↓</a>
+          <a class="btn" href="https://github.com/piyush314/pairing-lab" rel="noopener" target="_blank"><img src="/assets/img/publication-buttons/code.svg" alt="" width="24" height="20">GitHub (183 Lean Modules) ↗</a>
           <a class="btn" href="#papers-list">All 5 Preprints ↓</a>
         </div>
 
@@ -1130,6 +1526,147 @@
               <p class="lab-sources">
                 <a href="https://zenodo.org/records/22776588/files/main.pdf#page=8" rel="external nofollow noopener" target="_blank">Paper 1, equation (11)</a> ·
                 <a href="https://zenodo.org/records/22776588/files/main.pdf#page=11" rel="external nofollow noopener" target="_blank">Proposition 4.3</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- WORKED EXAMPLE: 2-SITE FOCK-SPACE MATRIX EXPLORER (U, M, K) -->
+        <div class="fock-section" id="fock-matrix-explorer">
+          <div class="fock-intro">
+            <span class="eyebrow">Worked Two-Site Example · Concrete Operator Anatomy</span>
+            <h3>Seeing $U$, $M$, and $K$ Together in a $16 \times 16$ Fock Space</h3>
+            <p>
+              To see why lattice hopping makes the Lee–Yang proof nontrivial, step up from one orbital ($4$ states) to two sites ($4^2 = 16$ Fock
+              states). In the occupation basis $|s_1, s_2\rangle$ with $s_i \in \{0, \uparrow, \downarrow, \uparrow\downarrow\}$, the attractive
+              Hubbard generator $H - hM$ splits into three disjoint matrices whose entries never overlap:
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Two-Site Hubbard Operators · Non-Overlapping Fock-Space Structure</span>
+              $$\begin{gathered}H - hM = \underbrace{T_{\mathrm{hop}}(K)}_{\text{flips } (p_1, p_2)} + \underbrace{V_U(U)}_{\text{diagonal}} - h
+              \underbrace{(M_1 + M_2)}_{\text{stays inside } (p_1, p_2)}.\end{gathered}$$
+            </div>
+          </div>
+
+          <div class="fock-op-cards">
+            <div class="fock-op-card">
+              <strong>$U$ · Onsite Attraction ($V_U$, diagonal)</strong>
+              $V_U = -\sum_{i=1}^2 U_i(n_{i\uparrow} - \tfrac{1}{2})(n_{i\downarrow} - \tfrac{1}{2})$ lowers local empty/paired states $(E,E)$ to
+              $-0.5$ and raises singly occupied states $(O,O)$ to $+0.5$ (canceling on mixed parity when $U_1 = U_2 = 1$).
+            </div>
+            <div class="fock-op-card op-m">
+              <strong>$M$ · Local Pairing ($M_1 + M_2$, intra-block)</strong>
+              $M_i = c_{i\downarrow}c_{i\uparrow} + c_{i\uparrow}^\dagger c_{i\downarrow}^\dagger$ toggles $|0\rangle \leftrightarrow
+              |{\uparrow\downarrow}\rangle$ on one site. Ordered by local parity $(p_1, p_2)$, both $U$ and $M$ stay trapped inside four $4 \times 4$
+              blocks—and at $\mu = 0$ they commute ($[V_U, M] = 0$).
+            </div>
+            <div class="fock-op-card op-k">
+              <strong>$K$ · Conjugate Hopping ($T_{\mathrm{hop}}$, mixes blocks)</strong>
+              $K_{12} c_{1\uparrow}^\dagger c_{2\uparrow} + \overline{K}_{12} c_{1\downarrow}^\dagger c_{2\downarrow} + \mathrm{h.c.}$ moves one
+              electron between sites, flipping both parities and coupling $|{\uparrow\downarrow}, 0\rangle$ out of $(E,E)$ into $(O,O)$—breaking
+              commutation with $M$ and $V_U$ while conserving total spin $S_z$.
+            </div>
+          </div>
+
+          <div class="lab" id="lab-fock">
+            <div class="lab-header">
+              <div>
+                <span class="eyebrow">Interactive Example · 2-Site Hubbard Fock Space (16 × 16)</span>
+                <h3>Toggle $U$, $M$, and $K$ Across Local-Parity and Total-Spin Bases</h3>
+              </div>
+              <span class="mono" style="font-size: 0.75rem; color: #9be4cd">K↓ = conj(K↑) · [V_U, M] = 0 · [K, M] ≠ 0</span>
+            </div>
+            <div class="lab-body">
+              <div class="fock-ctrl-bar">
+                <div class="fock-ctrl-group">
+                  <span class="fock-ctrl-label">Basis</span>
+                  <div class="fock-segmented" role="group" aria-label="Fock basis permutation">
+                    <button type="button" class="fock-seg-btn" id="fockBtnParity" aria-pressed="true">Local Parity (p₁, p₂)</button>
+                    <button type="button" class="fock-seg-btn" id="fockBtnSz" aria-pressed="false">Total Spin S_z</button>
+                  </div>
+                </div>
+
+                <div class="fock-ctrl-group">
+                  <span class="fock-ctrl-label">Operators</span>
+                  <button type="button" class="fock-op-toggle op-u" id="fockTogU" aria-pressed="true">
+                    <span class="fock-op-dot" style="background: var(--data-4)"></span>
+                    U (Attraction)
+                  </button>
+                  <button type="button" class="fock-op-toggle op-m" id="fockTogM" aria-pressed="true">
+                    <span class="fock-op-dot" style="background: var(--data-3)"></span>
+                    M (Pairing)
+                  </button>
+                  <button type="button" class="fock-op-toggle op-k pulse-cue" id="fockTogK" aria-pressed="false">
+                    <span class="fock-op-dot" style="background: var(--data-1)"></span>
+                    K (Hopping)
+                  </button>
+                  <button type="button" class="fock-phase-btn" id="fockBtnPhase" aria-pressed="false" title="Switch between real hopping K = −1 and time-reversal-conjugate complex phase K = −e^{±iπ/3}">
+                    K: Real (−1)
+                  </button>
+                </div>
+
+                <div class="fock-ctrl-group">
+                  <button type="button" class="fock-trace-btn" id="fockBtnTrace" aria-pressed="false">Trace |↑↓, 0⟩</button>
+                </div>
+              </div>
+
+              <div class="fock-workspace">
+                <div class="svg-card">
+                  <div class="svg-cap">
+                    <span>16 × 16 Fock-space sparsity pattern</span>
+                    <span id="fockBasisTag">Blocks: (E,E) · (O,O) · (E,O) · (O,E)</span>
+                  </div>
+                  <div id="fockMatrixWrap"></div>
+                  <div class="fock-legend">
+                    <span class="fock-legend-item"><span class="fock-legend-swatch" style="background: var(--data-4)"></span>U (Diagonal attraction)</span>
+                    <span class="fock-legend-item"><span class="fock-legend-swatch" style="background: var(--data-3)"></span>M (Local pairing)</span>
+                    <span class="fock-legend-item"><span class="fock-legend-swatch" style="background: var(--data-1)"></span>K (Intersite hopping)</span>
+                    <span class="fock-legend-item"><span class="fock-legend-swatch" style="background: var(--tint-2); border: 1.5px dashed var(--data-2)"></span>(E,E) Local-pair
+                      block</span>
+                  </div>
+                </div>
+
+                <div class="fock-inspector">
+                  <div class="svg-card">
+                    <div class="svg-cap">
+                      <span>2-Site state transition</span>
+                      <span id="fockCellCoord">|↑↓,0⟩ → |↑↓,0⟩</span>
+                    </div>
+                    <div id="fockTransitionWrap"></div>
+                  </div>
+
+                  <div class="fock-op-readout" aria-live="polite">
+                    <div class="fock-op-term" id="fockOpTerm">Select a matrix entry</div>
+                    <div class="fock-op-val" id="fockOpVal">—</div>
+                  </div>
+
+                  <div class="fock-meta-grid" aria-live="polite">
+                    <div class="fock-meta-card">
+                      <span class="fock-meta-label">Local Parity (p₁, p₂)</span>
+                      <span class="fock-meta-vals" id="fockParityVals">—</span>
+                      <span class="fock-pill preserved" id="fockParityPill">—</span>
+                    </div>
+                    <div class="fock-meta-card">
+                      <span class="fock-meta-label">Total Spin S_z</span>
+                      <span class="fock-meta-vals" id="fockSzVals">—</span>
+                      <span class="fock-pill preserved" id="fockSzPill">—</span>
+                    </div>
+                  </div>
+
+                  <div class="fock-summary" id="fockSummary" aria-live="polite"></div>
+
+                  <div class="fock-trace-strip" id="fockTraceStrip" hidden>
+                    <span class="fock-meta-label">Nonzero transitions from |↑↓, 0⟩</span>
+                    <div class="fock-col-steps" id="fockColSteps"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="lab-note">
+                Click any square in the $16 \times 16$ grid to inspect its exact fermionic sign and orbital transition. Start with $U$ and $M$ active
+                in the local-parity basis, then toggle <strong>K (Hopping)</strong> to watch off-block transitions leak out of $(E,E)$, switch to
+                <strong>Total Spin $S_z$</strong> to re-block all three operators together, or toggle complex Peierls phases to verify $K_{\downarrow}
+                = \overline{K}_{\uparrow}$.
               </p>
             </div>
           </div>
@@ -1628,9 +2165,9 @@
           <a class="lean-pill-link" href="https://piyushsao.org/pairing-lab/" aria-label="Open PairingLab Lean companion site">
             <img src="/assets/img/lean-badge.png" alt="Lean 4 verified: PairingLab" width="101" height="36">
           </a>
-          <a class="btn teal" href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">Open Browser SymPy + Lean Reader (19 MB) →</a>
-          <a class="btn" href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb">Download PairingLab.ipynb ↓</a>
-          <a class="btn" href="https://github.com/piyush314/pairing-lab/blob/main/Coverage.md" rel="noopener" target="_blank">Read Coverage.md ↗</a>
+          <a class="btn teal" href="https://piyushsao.org/pairing-lab/reader/PairingLab.html"><img src="/assets/img/publication-buttons/web.svg" alt="" width="24" height="20">Open Browser SymPy + Lean Reader (19 MB) →</a>
+          <a class="btn" href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb"><img src="/assets/img/publication-buttons/notebook.svg" alt="" width="24" height="20">Download PairingLab.ipynb ↓</a>
+          <a class="btn" href="https://github.com/piyush314/pairing-lab/blob/main/Coverage.md" rel="noopener" target="_blank"><img src="/assets/img/publication-buttons/code.svg" alt="" width="24" height="20">Read Coverage.md ↗</a>
         </div>
       </section>
 
@@ -1675,7 +2212,14 @@
             <div class="paper-links">
               <a class="lean-pill-link sm" href="https://piyushsao.org/pairing-lab/" aria-label="Lean 4 formalization for A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems"><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"></a>
               <a class="btn" href="https://doi.org/10.5281/zenodo.22776588" rel="noopener" target="_blank">DOI ↗</a>
-              <a class="btn" href="https://zenodo.org/records/22776588/files/main.pdf" rel="noopener" target="_blank">PDF ↗</a>
+              
+
+<a href="https://zenodo.org/records/22776588/files/main.pdf" class="publication-badge btn btn-sm z-depth-0 pdf-badge" title="Paper (PDF)" aria-label="Paper (PDF): Onsite
+              sources" rel="external nofollow noopener" target="_blank">
+  <img src="/assets/img/publication-buttons/pdf.svg" width="24" height="20" alt="PDF">
+  <span>Paper</span>
+</a>
+
             </div>
           </article>
 
@@ -1687,7 +2231,14 @@
             <div class="paper-links">
               <a class="lean-pill-link sm" href="https://piyushsao.org/pairing-lab/" aria-label="Lean 4 formalization for Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros"><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"></a>
               <a class="btn" href="https://doi.org/10.5281/zenodo.22841847" rel="noopener" target="_blank">DOI ↗</a>
-              <a class="btn" href="https://zenodo.org/records/22841847/files/paper.pdf" rel="noopener" target="_blank">PDF ↗</a>
+              
+
+<a href="https://zenodo.org/records/22841847/files/paper.pdf" class="publication-badge btn btn-sm z-depth-0 pdf-badge" title="Paper (PDF)" aria-label="Paper (PDF): Extended
+              sources" rel="external nofollow noopener" target="_blank">
+  <img src="/assets/img/publication-buttons/pdf.svg" width="24" height="20" alt="PDF">
+  <span>Paper</span>
+</a>
+
             </div>
           </article>
 
@@ -1699,7 +2250,14 @@
             <div class="paper-links">
               <a class="lean-pill-link sm" href="https://piyushsao.org/pairing-lab/" aria-label="Lean 4 formalization for A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements"><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"></a>
               <a class="btn" href="https://doi.org/10.5281/zenodo.22883706" rel="noopener" target="_blank">DOI ↗</a>
-              <a class="btn" href="https://zenodo.org/records/22883706/files/main.pdf" rel="noopener" target="_blank">PDF ↗</a>
+              
+
+<a href="https://zenodo.org/records/22883706/files/main.pdf" class="publication-badge btn btn-sm z-depth-0 pdf-badge" title="Paper (PDF)" aria-label="Paper (PDF): Equal-time
+              measurements" rel="external nofollow noopener" target="_blank">
+  <img src="/assets/img/publication-buttons/pdf.svg" width="24" height="20" alt="PDF">
+  <span>Paper</span>
+</a>
+
             </div>
           </article>
 
@@ -1712,7 +2270,14 @@
             <div class="paper-links">
               <a class="lean-pill-link sm" href="https://piyushsao.org/pairing-lab/" aria-label="Lean 4 formalization for Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature"><img src="/assets/img/lean-badge.png" alt="Lean 4 verified" width="73" height="26"></a>
               <a class="btn" href="https://doi.org/10.5281/zenodo.22801773" rel="noopener" target="_blank">DOI ↗</a>
-              <a class="btn" href="https://zenodo.org/records/22801773/files/main.pdf" rel="noopener" target="_blank">PDF ↗</a>
+              
+
+<a href="https://zenodo.org/records/22801773/files/main.pdf" class="publication-badge btn btn-sm z-depth-0 pdf-badge" title="Paper (PDF)" aria-label="Paper (PDF): Cooling
+              certificates" rel="external nofollow noopener" target="_blank">
+  <img src="/assets/img/publication-buttons/pdf.svg" width="24" height="20" alt="PDF">
+  <span>Paper</span>
+</a>
+
             </div>
           </article>
 
@@ -1726,7 +2291,14 @@
             </div>
             <div class="paper-links">
               <a class="btn" href="https://doi.org/10.5281/zenodo.22923019" rel="noopener" target="_blank">DOI ↗</a>
-              <a class="btn" href="https://zenodo.org/records/22923019/files/paper.pdf" rel="noopener" target="_blank">PDF ↗</a>
+              
+
+<a href="https://zenodo.org/records/22923019/files/paper.pdf" class="publication-badge btn btn-sm z-depth-0 pdf-badge" title="Paper (PDF)" aria-label="Paper (PDF): Thermal
+              monotonicity counterexample" rel="external nofollow noopener" target="_blank">
+  <img src="/assets/img/publication-buttons/pdf.svg" width="24" height="20" alt="PDF">
+  <span>Paper</span>
+</a>
+
             </div>
           </article>
         </div>
@@ -1996,6 +2568,232 @@
         return { scaledTot, scaledEven, pEven, qRatio, dBeta };
       }
 
+      /* ===== 2-Site Hubbard Fock-Space Algebra (16-state exact bitmask basis) ===== */
+      // Modes: 0 = (site 1, ↑), 1 = (site 1, ↓), 2 = (site 2, ↑), 3 = (site 2, ↓)
+      function fockPopcount(x) {
+        let c = 0;
+        while (x) {
+          c += x & 1;
+          x >>= 1;
+        }
+        return c;
+      }
+
+      function fockFermiSign(mask, mode) {
+        const leftBits = mask & ((1 << mode) - 1);
+        return fockPopcount(leftBits) % 2 === 0 ? 1 : -1;
+      }
+
+      function fockAnnihilate(mask, mode) {
+        if ((mask & (1 << mode)) === 0) return null;
+        return { mask: mask ^ (1 << mode), sign: fockFermiSign(mask, mode) };
+      }
+
+      function fockCreate(mask, mode) {
+        if ((mask & (1 << mode)) !== 0) return null;
+        return { mask: mask | (1 << mode), sign: fockFermiSign(mask, mode) };
+      }
+
+      function fockSiteLabel(up, dn) {
+        if (up && dn) return "↑↓";
+        if (up) return "↑";
+        if (dn) return "↓";
+        return "0";
+      }
+
+      function fockKetLabel(mask) {
+        const s1 = fockSiteLabel((mask >> 0) & 1, (mask >> 1) & 1);
+        const s2 = fockSiteLabel((mask >> 2) & 1, (mask >> 3) & 1);
+        return `|${s1},${s2}⟩`;
+      }
+
+      function fockLocalParity(mask) {
+        const p1 = (((mask >> 0) & 1) + ((mask >> 1) & 1)) % 2 === 0 ? "E" : "O";
+        const p2 = (((mask >> 2) & 1) + ((mask >> 3) & 1)) % 2 === 0 ? "E" : "O";
+        return [p1, p2];
+      }
+
+      function fockTotalSz(mask) {
+        const nUp = ((mask >> 0) & 1) + ((mask >> 2) & 1);
+        const nDn = ((mask >> 1) & 1) + ((mask >> 3) & 1);
+        return (nUp - nDn) / 2;
+      }
+
+      function fockFormatSz(sz) {
+        if (sz === 1) return "+1";
+        if (sz === 0.5) return "+1/2";
+        if (sz === 0) return "0";
+        if (sz === -0.5) return "−1/2";
+        if (sz === -1) return "−1";
+        return String(sz);
+      }
+
+      function fockBuildOperators(complexPhase) {
+        const U = Array.from({ length: 16 }, () => Array(16).fill(null));
+        const M = Array.from({ length: 16 }, () => Array(16).fill(null));
+        const K = Array.from({ length: 16 }, () => Array(16).fill(null));
+
+        // 1) Onsite Attraction V_U = -sum_i U_i (n_{i↑}-1/2)(n_{i↓}-1/2), U_1 = U_2 = 1
+        for (let j = 0; j < 16; j++) {
+          const n1u = (j >> 0) & 1,
+            n1d = (j >> 1) & 1;
+          const n2u = (j >> 2) & 1,
+            n2d = (j >> 3) & 1;
+          const val = -((n1u - 0.5) * (n1d - 0.5) + (n2u - 0.5) * (n2d - 0.5));
+          if (Math.abs(val) > 1e-12) {
+            U[j][j] = {
+              valStr: val > 0 ? `+${val.toFixed(1)}` : `−${Math.abs(val).toFixed(1)}`,
+              valRe: val,
+              valIm: 0,
+              opType: "U",
+              termHtml: "−∑ U<sub>i</sub>(n<sub>i↑</sub>−½)(n<sub>i↓</sub>−½)",
+            };
+          }
+        }
+
+        // 2) Pairing Source M = M_1 + M_2, M_i = c_{i↓} c_{i↑} + c†_{i↑} c†_{i↓}
+        const pairTerms = [
+          { site: 1, u: 0, d: 1 },
+          { site: 2, u: 2, d: 3 },
+        ];
+        for (let j = 0; j < 16; j++) {
+          for (const { site, u, d } of pairTerms) {
+            let step1 = fockAnnihilate(j, u);
+            if (step1) {
+              const step2 = fockAnnihilate(step1.mask, d);
+              if (step2) {
+                const s = step1.sign * step2.sign;
+                M[step2.mask][j] = {
+                  valStr: s > 0 ? "+1" : "−1",
+                  valRe: s,
+                  valIm: 0,
+                  opType: "M",
+                  termHtml: `M<sub>${site}</sub>: c<sub>${site}↓</sub>c<sub>${site}↑</sub>`,
+                };
+              }
+            }
+            step1 = fockCreate(j, d);
+            if (step1) {
+              const step2 = fockCreate(step1.mask, u);
+              if (step2) {
+                const s = step1.sign * step2.sign;
+                M[step2.mask][j] = {
+                  valStr: s > 0 ? "+1" : "−1",
+                  valRe: s,
+                  valIm: 0,
+                  opType: "M",
+                  termHtml: `M<sub>${site}</sub>: c<sup>†</sup><sub>${site}↑</sub>c<sup>†</sup><sub>${site}↓</sub>`,
+                };
+              }
+            }
+          }
+        }
+
+        // 3) Conjugate-Spin Hopping T_hop: K_12 = -e^{+iπ/3}, K_21 = conj(K_12), K_↓ = conj(K_↑)
+        const c60 = Math.cos(Math.PI / 3);
+        const s60 = Math.sin(Math.PI / 3);
+        const hopTerms = [
+          {
+            from: 2,
+            to: 0,
+            label: "K<sub>12</sub> c<sup>†</sup><sub>1↑</sub>c<sub>2↑</sub>",
+            re: -c60,
+            im: -s60,
+            valCplxPos: "−e<sup>+iπ/3</sup>",
+            valCplxNeg: "+e<sup>+iπ/3</sup>",
+          },
+          {
+            from: 0,
+            to: 2,
+            label: "K<sub>21</sub> c<sup>†</sup><sub>2↑</sub>c<sub>1↑</sub>",
+            re: -c60,
+            im: s60,
+            valCplxPos: "−e<sup>−iπ/3</sup>",
+            valCplxNeg: "+e<sup>−iπ/3</sup>",
+          },
+          {
+            from: 3,
+            to: 1,
+            label: "K̄<sub>12</sub> c<sup>†</sup><sub>1↓</sub>c<sub>2↓</sub>",
+            re: -c60,
+            im: s60,
+            valCplxPos: "−e<sup>−iπ/3</sup>",
+            valCplxNeg: "+e<sup>−iπ/3</sup>",
+          },
+          {
+            from: 1,
+            to: 3,
+            label: "K̄<sub>21</sub> c<sup>†</sup><sub>2↓</sub>c<sub>1↓</sub>",
+            re: -c60,
+            im: -s60,
+            valCplxPos: "−e<sup>+iπ/3</sup>",
+            valCplxNeg: "+e<sup>+iπ/3</sup>",
+          },
+        ];
+
+        for (let j = 0; j < 16; j++) {
+          for (const t of hopTerms) {
+            const s1 = fockAnnihilate(j, t.from);
+            if (!s1) continue;
+            const s2 = fockCreate(s1.mask, t.to);
+            if (!s2) continue;
+            const fSign = s1.sign * s2.sign;
+            const valRe = complexPhase ? fSign * t.re : -fSign;
+            const valIm = complexPhase ? fSign * t.im : 0;
+            const valStr = complexPhase ? (fSign > 0 ? t.valCplxPos : t.valCplxNeg) : valRe > 0 ? "+1" : "−1";
+            K[s2.mask][j] = {
+              valStr,
+              valRe,
+              valIm,
+              opType: "K",
+              termHtml: t.label,
+            };
+          }
+        }
+
+        return { U, M, K };
+      }
+
+      function fockParityBasis() {
+        const groups = { EE: [], OO: [], EO: [], OE: [] };
+        for (let m = 0; m < 16; m++) {
+          const [p1, p2] = fockLocalParity(m);
+          groups[p1 + p2].push(m);
+        }
+        return {
+          order: [...groups.EE, ...groups.OO, ...groups.EO, ...groups.OE],
+          blocks: [
+            { label: "(E,E)", start: 0, size: 4, highlight: true },
+            { label: "(O,O)", start: 4, size: 4, highlight: false },
+            { label: "(E,O)", start: 8, size: 4, highlight: false },
+            { label: "(O,E)", start: 12, size: 4, highlight: false },
+          ],
+          tag: "Blocks: (E,E) · (O,O) · (E,O) · (O,E)",
+        };
+      }
+
+      function fockSzBasis() {
+        const buckets = [1, 0.5, 0, -0.5, -1];
+        const order = [];
+        const blocks = [];
+        let cursor = 0;
+        for (const sz of buckets) {
+          const items = [];
+          for (let m = 0; m < 16; m++) {
+            if (fockTotalSz(m) === sz) items.push(m);
+          }
+          blocks.push({
+            label: fockFormatSz(sz).replace("/2", "½").replace("1½", "½"),
+            start: cursor,
+            size: items.length,
+            highlight: false,
+          });
+          order.push(...items);
+          cursor += items.length;
+        }
+        return { order, blocks, tag: "Blocks: S_z = +1 · +½ · 0 · −½ · −1" };
+      }
+
       /* ===== SVG Drawing Helpers ===== */
       function clearSvg(el) {
         while (el.firstChild) el.removeChild(el.firstChild);
@@ -2005,6 +2803,273 @@
         Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, String(v)));
         if (text !== undefined) n.textContent = text;
         return n;
+      }
+
+      /* ===== Render 2-Site Fock-Space Matrix Explorer ===== */
+      const FOCK_MASK_UPDN_0 = 3;
+      const FOCK_COLORS = { U: "#7b3fa0", M: "#0f6b58", K: "#bd480a" };
+      const fockState = {
+        basisMode: "parity",
+        showU: true,
+        showM: true,
+        showK: false,
+        complexPhase: false,
+        traceColMask: null,
+        selectedRowMask: FOCK_MASK_UPDN_0,
+        selectedColMask: FOCK_MASK_UPDN_0,
+      };
+      let fockOps = fockBuildOperators(false);
+
+      function fockActiveEntry(rowMask, colMask) {
+        if (fockState.showU && fockOps.U[rowMask][colMask]) return fockOps.U[rowMask][colMask];
+        if (fockState.showM && fockOps.M[rowMask][colMask]) return fockOps.M[rowMask][colMask];
+        if (fockState.showK && fockOps.K[rowMask][colMask]) return fockOps.K[rowMask][colMask];
+        return null;
+      }
+
+      function renderFockMatrix() {
+        const basis = fockState.basisMode === "parity" ? fockParityBasis() : fockSzBasis();
+        control("fockBasisTag").textContent = basis.tag;
+
+        const cell = 28;
+        const padLeft = 86;
+        const padTop = 86;
+        const gridSize = 16 * cell;
+        const W = padLeft + gridSize + 18;
+        const H = padTop + gridSize + 18;
+
+        let svg = `<svg id="svgFockMatrix" class="fock-matrix-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="16 by 16 two-site Hubbard Fock-space matrix sparsity pattern" xmlns="http://www.w3.org/2000/svg">`;
+        svg += `<rect x="${padLeft}" y="${padTop}" width="${gridSize}" height="${gridSize}" rx="4" fill="#ffffff" stroke="#cdd6d3" stroke-width="1"/>`;
+
+        if (fockState.traceColMask !== null) {
+          const colIdx = basis.order.indexOf(fockState.traceColMask);
+          if (colIdx >= 0) {
+            const cx = padLeft + colIdx * cell;
+            svg += `<rect x="${cx}" y="${padTop}" width="${cell}" height="${gridSize}" fill="#eef4fb"/>`;
+          }
+        }
+
+        for (let i = 1; i < 16; i++) {
+          const pos = i * cell;
+          svg += `<line x1="${padLeft + pos}" y1="${padTop}" x2="${padLeft + pos}" y2="${padTop + gridSize}" stroke="#e7ecea" stroke-width="1"/>`;
+          svg += `<line x1="${padLeft}" y1="${padTop + pos}" x2="${padLeft + gridSize}" y2="${padTop + pos}" stroke="#e7ecea" stroke-width="1"/>`;
+        }
+
+        basis.blocks.forEach((b) => {
+          const x = padLeft + b.start * cell;
+          const y = padTop + b.start * cell;
+          const sz = b.size * cell;
+          if (b.highlight) {
+            svg += `<rect x="${x + 1}" y="${y + 1}" width="${sz - 2}" height="${
+              sz - 2
+            }" fill="rgba(31, 95, 168, 0.05)" stroke="#1f5fa8" stroke-width="1.7" stroke-dasharray="5 3" rx="3"/>`;
+          } else {
+            svg += `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="none" stroke="#9fb0ab" stroke-width="1.15"/>`;
+          }
+
+          const midX = x + sz / 2;
+          svg += `<line x1="${x + 3}" y1="22" x2="${x + sz - 3}" y2="22" stroke="${b.highlight ? "#1f5fa8" : "#95a5a0"}" stroke-width="1.4"/>`;
+          svg += `<text x="${midX}" y="15" text-anchor="middle" fill="${
+            b.highlight ? "#1f5fa8" : "#525f63"
+          }" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="${b.highlight ? "700" : "500"}">${b.label}</text>`;
+
+          const midY = y + sz / 2;
+          svg += `<line x1="22" y1="${y + 3}" x2="22" y2="${y + sz - 3}" stroke="${b.highlight ? "#1f5fa8" : "#95a5a0"}" stroke-width="1.4"/>`;
+          svg += `<text x="15" y="${midY}" text-anchor="middle" fill="${
+            b.highlight ? "#1f5fa8" : "#525f63"
+          }" font-family="Roboto Mono, monospace" font-size="9" font-weight="${b.highlight ? "700" : "500"}" transform="rotate(-90 15 ${midY})">${
+            b.label
+          }</text>`;
+        });
+
+        basis.order.forEach((mask, idx) => {
+          const lbl = fockKetLabel(mask);
+          const isTracedCol = fockState.traceColMask === mask;
+          const isSelRow = fockState.selectedRowMask === mask;
+          const isSelCol = fockState.selectedColMask === mask;
+
+          const cx = padLeft + idx * cell + cell / 2;
+          svg += `<text x="${cx}" y="${padTop - 8}" text-anchor="start" fill="${
+            isTracedCol || isSelCol ? "#1f5fa8" : "#525f63"
+          }" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="${
+            isTracedCol || isSelCol ? "700" : "400"
+          }" transform="rotate(-48 ${cx} ${padTop - 8})">${lbl}</text>`;
+
+          const ry = padTop + idx * cell + cell / 2 + 3.5;
+          svg += `<text x="${padLeft - 7}" y="${ry}" text-anchor="end" fill="${
+            isSelRow ? "#1f5fa8" : "#525f63"
+          }" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="${isSelRow ? "700" : "400"}">${lbl}</text>`;
+        });
+
+        for (let r = 0; r < 16; r++) {
+          const rMask = basis.order[r];
+          for (let c = 0; c < 16; c++) {
+            const cMask = basis.order[c];
+            const entry = fockActiveEntry(rMask, cMask);
+            const x = padLeft + c * cell;
+            const y = padTop + r * cell;
+            const isSelected = rMask === fockState.selectedRowMask && cMask === fockState.selectedColMask;
+
+            if (entry) {
+              const col = FOCK_COLORS[entry.opType];
+              svg += `<rect class="fock-tile" data-op="${entry.opType}" x="${x + 4}" y="${y + 4}" width="${cell - 8}" height="${
+                cell - 8
+              }" rx="3.5" fill="${col}" fill-opacity="0.9"/>`;
+            }
+
+            svg += `<rect class="fock-cell-hit" data-r="${rMask}" data-c="${cMask}" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="transparent" stroke="${
+              isSelected ? "#12181a" : "none"
+            }" stroke-width="${isSelected ? "2.1" : "0"}" rx="2"/>`;
+          }
+        }
+
+        svg += "</svg>";
+        const wrap = control("fockMatrixWrap");
+        wrap.innerHTML = svg;
+
+        wrap.querySelectorAll(".fock-cell-hit").forEach((el) => {
+          el.addEventListener("click", () => {
+            fockState.selectedRowMask = Number(el.getAttribute("data-r"));
+            fockState.selectedColMask = Number(el.getAttribute("data-c"));
+            renderFockMatrix();
+            renderFockInspector();
+          });
+        });
+      }
+
+      function fockDrawSiteOrbital(cx, cy, siteNum, hasUp, hasDn) {
+        let g = "<g>";
+        g += `<circle cx="${cx}" cy="${cy}" r="24" fill="#ffffff" stroke="#8a9c9f" stroke-width="1.6"/>`;
+        g += `<text x="${cx}" y="${
+          cy + 38
+        }" text-anchor="middle" fill="#525f63" font-family="Roboto Mono, monospace" font-size="10">Site ${siteNum}</text>`;
+        if (hasUp) {
+          const ax = hasDn ? cx - 8 : cx;
+          g += `<line x1="${ax}" y1="${cy + 11}" x2="${ax}" y2="${cy - 10}" stroke="#bd480a" stroke-width="2.6" stroke-linecap="round"/>`;
+          g += `<polygon points="${ax},${cy - 15} ${ax - 5},${cy - 6} ${ax + 5},${cy - 6}" fill="#bd480a"/>`;
+        }
+        if (hasDn) {
+          const ax = hasUp ? cx + 8 : cx;
+          g += `<line x1="${ax}" y1="${cy - 11}" x2="${ax}" y2="${cy + 10}" stroke="#1f5fa8" stroke-width="2.6" stroke-linecap="round"/>`;
+          g += `<polygon points="${ax},${cy + 15} ${ax - 5},${cy + 6} ${ax + 5},${cy + 6}" fill="#1f5fa8"/>`;
+        }
+        if (!hasUp && !hasDn) {
+          g += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#8a999e" font-family="Roboto Mono, monospace" font-size="11">0</text>`;
+        }
+        g += "</g>";
+        return g;
+      }
+
+      function renderFockInspector() {
+        const colMask = fockState.selectedColMask;
+        const rowMask = fockState.selectedRowMask;
+        const entry = fockActiveEntry(rowMask, colMask);
+
+        control("fockCellCoord").textContent = `${fockKetLabel(colMask)} → ${fockKetLabel(rowMask)}`;
+
+        const b1u = (colMask >> 0) & 1,
+          b1d = (colMask >> 1) & 1;
+        const b2u = (colMask >> 2) & 1,
+          b2d = (colMask >> 3) & 1;
+        const a1u = (rowMask >> 0) & 1,
+          a1d = (rowMask >> 1) & 1;
+        const a2u = (rowMask >> 2) & 1,
+          a2d = (rowMask >> 3) & 1;
+
+        const opColor = entry ? FOCK_COLORS[entry.opType] : "#8a999e";
+        control("fockTransitionWrap").innerHTML =
+          `<svg id="svgFockTransition" class="fock-transition-svg" viewBox="0 0 380 156" role="img" aria-label="Two-site physical spin transition diagram" xmlns="http://www.w3.org/2000/svg">` +
+          `<text x="82" y="18" text-anchor="middle" fill="#525f63" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="600">BEFORE ${fockKetLabel(
+            colMask
+          )}</text>` +
+          `<line x1="50" y1="74" x2="114" y2="74" stroke="#c7d2cf" stroke-width="2"/>` +
+          fockDrawSiteOrbital(44, 74, 1, b1u, b1d) +
+          fockDrawSiteOrbital(120, 74, 2, b2u, b2d) +
+          `<line x1="158" y1="74" x2="214" y2="74" stroke="${opColor}" stroke-width="2.4" stroke-dasharray="${entry ? "none" : "4 3"}"/>` +
+          `<polygon points="222,74 212,68 212,80" fill="${opColor}"/>` +
+          `<text x="190" y="62" text-anchor="middle" fill="${opColor}" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="700">${
+            entry ? entry.opType : "0"
+          }</text>` +
+          `<text x="298" y="18" text-anchor="middle" fill="#1f5fa8" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="700">AFTER ${fockKetLabel(
+            rowMask
+          )}</text>` +
+          `<line x1="266" y1="74" x2="330" y2="74" stroke="#c7d2cf" stroke-width="2"/>` +
+          fockDrawSiteOrbital(260, 74, 1, a1u, a1d) +
+          fockDrawSiteOrbital(336, 74, 2, a2u, a2d) +
+          "</svg>";
+
+        const opTermEl = control("fockOpTerm");
+        const opValEl = control("fockOpVal");
+        if (entry) {
+          opTermEl.innerHTML = entry.termHtml;
+          opValEl.innerHTML = entry.valStr;
+          opValEl.style.color = opColor;
+          opValEl.style.borderColor = opColor;
+        } else {
+          opTermEl.textContent = "Zero matrix element (no active coupling)";
+          opValEl.textContent = "0";
+          opValEl.style.color = "#525f63";
+          opValEl.style.borderColor = "#dce2e0";
+        }
+
+        const [bp1, bp2] = fockLocalParity(colMask);
+        const [ap1, ap2] = fockLocalParity(rowMask);
+        const paritySame = bp1 === ap1 && bp2 === ap2;
+        control("fockParityVals").textContent = `(${bp1},${bp2}) → (${ap1},${ap2})`;
+        const pPill = control("fockParityPill");
+        pPill.textContent = paritySame ? "PRESERVED" : "CHANGED";
+        pPill.className = `fock-pill ${paritySame ? "preserved" : "changed"}`;
+
+        const bSz = fockTotalSz(colMask);
+        const aSz = fockTotalSz(rowMask);
+        const szSame = bSz === aSz;
+        control("fockSzVals").textContent = `${fockFormatSz(bSz)} → ${fockFormatSz(aSz)}`;
+        const sPill = control("fockSzPill");
+        sPill.textContent = szSame ? "PRESERVED" : "CHANGED";
+        sPill.className = `fock-pill ${szSame ? "preserved" : "changed"}`;
+
+        const nnz = (fockState.showU ? 8 : 0) + (fockState.showM ? 16 : 0) + (fockState.showK ? 16 : 0);
+        const summaryEl = control("fockSummary");
+        if (nnz === 0) {
+          summaryEl.textContent = "No operator layers active. Toggle U, M, or K above to inspect the 16 × 16 Fock-space matrix.";
+        } else if (!fockState.showK) {
+          summaryEl.textContent =
+            fockState.basisMode === "parity"
+              ? `${nnz} nonzero entries — strictly block-diagonal in local parity (p₁, p₂), keeping the (E,E) pair sector isolated. Toggle K (Hopping) to see intersite hopping break these blocks.`
+              : `${nnz} nonzero entries — block-diagonal in both local parity and total spin S_z. Turn on K (Hopping) to compare how S_z stays conserved while local parity breaks.`;
+        } else {
+          summaryEl.textContent =
+            fockState.basisMode === "parity"
+              ? `${nnz} nonzero entries — K adds 16 off-block transitions coupling (E,E) ↔ (O,O) and (E,O) ↔ (O,E), breaking local parity and commutation with M and V_U. Switch to Total Spin S_z to re-block all three matrices.`
+              : `${nnz} nonzero entries — even with K active (${
+                  fockState.complexPhase ? "conjugate complex phase K↓ = conj(K↑)" : "real K = −1"
+                }), U, M, and K all stay block-diagonal in total spin S_z (sizes 1, 4, 6, 4, 1).`;
+        }
+
+        const traceStrip = control("fockTraceStrip");
+        const colSteps = control("fockColSteps");
+        if (fockState.traceColMask === FOCK_MASK_UPDN_0) {
+          traceStrip.hidden = false;
+          colSteps.innerHTML = "";
+          for (let r = 0; r < 16; r++) {
+            const e = fockActiveEntry(r, FOCK_MASK_UPDN_0);
+            if (!e) continue;
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "fock-step-chip";
+            chip.setAttribute("aria-pressed", String(fockState.selectedRowMask === r && fockState.selectedColMask === FOCK_MASK_UPDN_0));
+            chip.textContent = `${e.opType}: → ${fockKetLabel(r)}`;
+            chip.addEventListener("click", () => {
+              fockState.selectedColMask = FOCK_MASK_UPDN_0;
+              fockState.selectedRowMask = r;
+              renderFockMatrix();
+              renderFockInspector();
+            });
+            colSteps.appendChild(chip);
+          }
+        } else {
+          traceStrip.hidden = true;
+        }
       }
 
       /* ===== Render Lab 1 ===== */
@@ -2462,6 +3527,67 @@
         }
         window.addEventListener("hashchange", syncSection);
         selectAtom(0.5);
+        control("fockBtnParity").addEventListener("click", () => {
+          fockState.basisMode = "parity";
+          control("fockBtnParity").setAttribute("aria-pressed", "true");
+          control("fockBtnSz").setAttribute("aria-pressed", "false");
+          renderFockMatrix();
+          renderFockInspector();
+        });
+        control("fockBtnSz").addEventListener("click", () => {
+          fockState.basisMode = "sz";
+          control("fockBtnSz").setAttribute("aria-pressed", "true");
+          control("fockBtnParity").setAttribute("aria-pressed", "false");
+          renderFockMatrix();
+          renderFockInspector();
+        });
+        control("fockTogU").addEventListener("click", () => {
+          fockState.showU = !fockState.showU;
+          control("fockTogU").setAttribute("aria-pressed", String(fockState.showU));
+          renderFockMatrix();
+          renderFockInspector();
+        });
+        control("fockTogM").addEventListener("click", () => {
+          fockState.showM = !fockState.showM;
+          control("fockTogM").setAttribute("aria-pressed", String(fockState.showM));
+          renderFockMatrix();
+          renderFockInspector();
+        });
+        control("fockTogK").addEventListener("click", () => {
+          fockState.showK = !fockState.showK;
+          control("fockTogK").classList.remove("pulse-cue");
+          control("fockTogK").setAttribute("aria-pressed", String(fockState.showK));
+          renderFockMatrix();
+          renderFockInspector();
+        });
+        control("fockBtnPhase").addEventListener("click", () => {
+          fockState.complexPhase = !fockState.complexPhase;
+          if (!fockState.showK) {
+            fockState.showK = true;
+            control("fockTogK").classList.remove("pulse-cue");
+            control("fockTogK").setAttribute("aria-pressed", "true");
+          }
+          fockOps = fockBuildOperators(fockState.complexPhase);
+          control("fockBtnPhase").setAttribute("aria-pressed", String(fockState.complexPhase));
+          control("fockBtnPhase").textContent = fockState.complexPhase ? "K: Complex (−e±iπ/3)" : "K: Real (−1)";
+          renderFockMatrix();
+          renderFockInspector();
+        });
+        control("fockBtnTrace").addEventListener("click", () => {
+          if (fockState.traceColMask === FOCK_MASK_UPDN_0) {
+            fockState.traceColMask = null;
+            control("fockBtnTrace").setAttribute("aria-pressed", "false");
+          } else {
+            fockState.traceColMask = FOCK_MASK_UPDN_0;
+            fockState.selectedColMask = FOCK_MASK_UPDN_0;
+            fockState.selectedRowMask = fockState.showK ? 6 : 0;
+            control("fockBtnTrace").setAttribute("aria-pressed", "true");
+          }
+          renderFockMatrix();
+          renderFockInspector();
+        });
+        renderFockMatrix();
+        renderFockInspector();
         renderLab2();
         selectCircle(document.querySelector("[data-c-preset]"));
         selectWitness(0);
