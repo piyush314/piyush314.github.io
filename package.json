@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "check:leeyang": "node scripts/check_leeyang.cjs && node scripts/check_leeyang_browser.cjs"
+  },
   "devDependencies": {
     "@shopify/prettier-plugin-liquid": "1.4.0",
     "playwright-core": "1.62.1",
