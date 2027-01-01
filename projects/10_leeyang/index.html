@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+  <!-- Website verification -->
+  
+    <meta name="google-site-verification" content="d99e9RnX6PI1cBnCJL4x7qpYvo2MRsXj_wZcD9FSGtA">
+  
+  
+  <!--
+    Avoid warning on Google Chrome Error with Permissions-Policy header:
+    Origin trial controlled feature not enabled: 'interest-cohort'.
+    see https://stackoverflow.com/a/75119417
+  -->
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+
+
+
+
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Fermionic Lee–Yang Zeros for Attractive Hubbard Superconductors | Piyush K. Sao</title>
+<meta name="author" content="Piyush K. Sao">
+<meta name="description" content="Explore five Lee–Yang preprints on superconducting pairs and the machine-checked proofs of selected results from the first four.">
+
+  <meta name="keywords" content="high-performance computing, scientific computing, sparse linear algebra, graph algorithms, machine learning, ORNL, Piyush Sao">
+
+
+
+
+
+
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="Piyush K. Sao">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fermionic Lee–Yang Zeros for Attractive Hubbard Superconductors | Piyush K. Sao">
+  <meta property="og:url" content="https://piyushsao.org/projects/10_leeyang/">
+  <meta property="og:description" content="Explore five Lee–Yang preprints on superconducting pairs and the machine-checked proofs of selected results from the first four.">
+  
+    <meta property="og:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
+  
+  <meta property="og:locale" content="en">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Fermionic Lee–Yang Zeros for Attractive Hubbard Superconductors | Piyush K. Sao">
+  <meta name="twitter:description" content="Explore five Lee–Yang preprints on superconducting pairs and the machine-checked proofs of selected results from the first four.">
+  
+    <meta name="twitter:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
+  
+  
+    <meta name="twitter:site" content="@piyusch">
+    <meta name="twitter:creator" content="@piyusch">
+  
+
+
+
+  <!-- Schema.org -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Fermionic Lee–Yang Zeros \u0026 PairingLab",
+        "headline": "Fermionic Lee–Yang Zeros \u0026 PairingLab",
+        "description": "Explore five Lee–Yang preprints on superconducting pairs and the machine-checked proofs of selected results from the first four.",
+        "url": "https://piyushsao.org/projects/10_leeyang/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://piyushsao.org/#person",
+          "name": "Piyush K. Sao",
+          "url": "https://piyushsao.org/"
+        },
+        "isPartOf": { "@id": "https://piyushsao.org/#website" }
+      }
+    </script>
+  
+
+
+
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?4eb4208284584d8a1e902b1beb679343">
+  <script defer src="/assets/js/google-analytics-setup.js?6cfad05288e100fb49776f9879542052" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;">
+
+<link rel="stylesheet" href="/assets/css/main.css?6c1cbc00fde1e2c600a2626426d45d57">
+
+
+<link rel="canonical" href="https://piyushsao.org/projects/10_leeyang/">
+
+<!-- Dark Mode -->
+
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+
+<script src="/assets/js/theme.js?6b798b83a1e97561b8ef6c62b02793e2"></script>
+
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav sticky-bottom-footer">
+    <!-- Header -->
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            <span class="font-weight-bold">Piyush</span>
+            K.
+            Sao
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- News and privacy belong to the About section. -->
+          
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/blog/">blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item active">
+                  <a class="nav-link" href="/projects/" aria-current="location">projects
+                    
+                      <span class="sr-only">(current)</span>
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/cv/">cv
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change theme">
+                <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <main class="container mt-5">
+      
+        
+
+<div class="post">
+  
+    <a class="back-to-index" href="/projects/">← Projects</a>
+  
+  <header class="post-header">
+    <h1 class="post-title">Fermionic Lee–Yang Zeros &amp; PairingLab</h1>
+    <p class="post-description">Explore five Lee–Yang preprints on superconducting pairs and the machine-checked proofs of selected results from the first four.</p>
+  </header>
+
+  <article>
+    <h2 id="where-can-the-zeros-lie">Where can the zeros lie?</h2>
+
+<p>A pairing field can create or remove a pair of electrons. If we allow this field to take complex values, the partition function can vanish. The location of those zeros tells us how the system can respond to a real field.</p>
+
+<p>In these five preprints, I studied finite attractive Hubbard systems. I classified the extended pairing fields that keep every zero on the imaginary axis across the allowed models. I also constructed a counterexample in which the zeros stay on that axis at every temperature, yet cooling weakens the scaled response.</p>
+
+<p><a href="/publications/lee-yang-fermions/">Explore the four interactive labs</a> · <a href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">Open the SymPy and Lean reader</a></p>
+
+<h2 id="five-core-results">Five core results</h2>
+
+<ol>
+  <li>
+<strong><a href="/publications/lee-yang-fermions/#onsite-theorem">Onsite sources</a>.</strong> For conjugate-spin Hermitian hopping and onsite attractions $U_i \ge 0$, a uniform onsite pairing field has zeros only on the imaginary axis. Local fields whose real parts all have the same strict sign give a nonzero partition function.</li>
+  <li>
+<strong><a href="/publications/lee-yang-fermions/#matrix-classification">Extended sources</a>.</strong> A real symmetric pairing matrix preserves that axis for every allowed hopping, attraction and temperature exactly when it is positive or negative semidefinite. In a separate experiment with a uniform onsite source and a collinear Zeeman field, the sharp bound is $\lvert\operatorname{Re} h\rvert \le \max_i \lvert b_i\rvert$.</li>
+  <li>
+<strong><a href="/publications/lee-yang-fermions/#measurement-circle">Equal-time measurements</a>.</strong> All $2n$ measurement zeros lie on the unit circle $\lvert z\rvert = 1$. The nearest angle bounds the pairing fluctuations. Under charge conservation, $n\theta_1 = O(1)$ characterizes macroscopic pair order.</li>
+  <li>
+<strong><a href="/publications/lee-yang-fermions/#thermal-cooling">Cooling certificates</a>.</strong> The zero-field curvature increases with inverse temperature for every particle-hole-symmetric Hubbard dimer with uniform attractive interaction. For a specified four-site chain and a certified range of nearby parameters, 3,199 exact comparisons and a spectral bound prove the same conclusion at every positive temperature.</li>
+  <li>
+<strong><a href="/publications/lee-yang-fermions/#monotonicity-counterexample">A counterexample</a>.</strong> Coupling an attractive atom to a neutral auxiliary system leaves every source zero imaginary. At $h=0.01$ the derivative of the scaled polarization falls below $-0.009$ throughout $\lvert \beta - 20\ln 2\rvert \le 0.01$.</li>
+</ol>
+
+<h2 id="what-pairinglab-verifies">What PairingLab verifies</h2>
+
+<p><a href="https://piyushsao.org/pairing-lab/">PairingLab</a> contains <strong>1,375 audited statements in 183 Lean 4 modules</strong> covering selected results from Papers 1–4. The <a href="https://github.com/piyush314/pairing-lab/blob/main/Coverage.md" rel="external nofollow noopener" target="_blank">coverage table</a> lists proved, conditional and open steps. Twenty statements depend on a compiled arithmetic check. Paper 5 gives a separate analytic proof with rational bounds.</p>
+
+<h2 id="series-preprints">Series preprints</h2>
+
+<ul>
+  <li>P. Sao. <em>A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems.</em> Zenodo preprint, 2026 <a class="citation" href="#sao2026pairing">(Sao, 2026)</a>.</li>
+  <li>P. Sao. <em>Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros.</em> Zenodo preprint, 2026 <a class="citation" href="#sao2026semidefinite">(Sao, 2026)</a>.</li>
+  <li>P. Sao. <em>A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements.</em> Zenodo preprint, 2026 <a class="citation" href="#sao2026circle">(Sao, 2026)</a>.</li>
+  <li>P. Sao. <em>Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature.</em> Zenodo preprint, 2026 <a class="citation" href="#sao2026curvature">(Sao, 2026)</a>.</li>
+  <li>P. Sao. <em>Lee–Yang Structure Does Not Imply Thermal Monotonicity.</em> Zenodo preprint, 2026 <a class="citation" href="#sao2026monotonicity">(Sao, 2026)</a>.</li>
+</ul>
+
+  </article>
+
+  
+    <h2>References</h2>
+    <div class="publications">
+      <h2 class="bibliography">2026</h2>
+<ol class="bibliography">
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  
+  
+  <div id="sao2026pairing" data-topics="mathematical-physics" class="col-12">
+    <!-- Title -->
+    <div class="title">A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <strong>Piyush
+            Sao</strong>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Zenodo preprint</em>,  Sep 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+        
+        
+        
+        <a href="https://piyushsao.org/pairing-lab/" class="btn btn-sm z-depth-0 lean-badge-btn" title="Lean 4 formalization (PairingLab)" aria-label="Lean 4 formalization (PairingLab): A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems">
+          <img src="/assets/img/lean-badge.png" alt="Lean 4 formalization (PairingLab)" class="lean-badge-img" width="70" height="25" loading="lazy">
+        </a>
+      
+      
+      
+      
+        <a href="https://doi.org/10.5281/zenodo.22776588" class="btn btn-sm z-depth-0" aria-label="DOI: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems" rel="external nofollow noopener" target="_blank">DOI</a>
+      
+      
+      
+      
+        
+        
+        
+        
+        <a href="/publications/lee-yang-fermions/#onsite-theorem" class="btn btn-sm z-depth-0" aria-label="Series guide: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems">Series guide</a>
+      
+      
+        
+        
+        
+        
+        <a href="https://zenodo.org/records/22776588/files/main.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/pairing-lab" class="btn btn-sm z-depth-0" aria-label="Code: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+        
+        
+      
+        
+        
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  
+  
+  <div id="sao2026semidefinite" data-topics="mathematical-physics" class="col-12">
+    <!-- Title -->
+    <div class="title">Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <strong>Piyush
+            Sao</strong>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Zenodo preprint</em>,  Sep 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+        
+        
+        
+        <a href="https://piyushsao.org/pairing-lab/" class="btn btn-sm z-depth-0 lean-badge-btn" title="Lean 4 formalization (PairingLab)" aria-label="Lean 4 formalization (PairingLab): Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros">
+          <img src="/assets/img/lean-badge.png" alt="Lean 4 formalization (PairingLab)" class="lean-badge-img" width="70" height="25" loading="lazy">
+        </a>
+      
+      
+      
+      
+        <a href="https://doi.org/10.5281/zenodo.22841847" class="btn btn-sm z-depth-0" aria-label="DOI: Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros" rel="external nofollow noopener" target="_blank">DOI</a>
+      
+      
+      
+      
+        
+        
+        
+        
+        <a href="/publications/lee-yang-fermions/#matrix-classification" class="btn btn-sm z-depth-0" aria-label="Series guide: Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros">Series guide</a>
+      
+      
+        
+        
+        
+        
+        <a href="https://zenodo.org/records/22841847/files/paper.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/pairing-lab" class="btn btn-sm z-depth-0" aria-label="Code: Semidefinite Pairing-Source Matrices Characterize Uniform Fermionic Lee–Yang Zeros" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+        
+        
+      
+        
+        
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  
+  
+  <div id="sao2026circle" data-topics="mathematical-physics" class="col-12">
+    <!-- Title -->
+    <div class="title">A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <strong>Piyush
+            Sao</strong>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Zenodo preprint</em>,  Sep 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+        
+        
+        
+        <a href="https://piyushsao.org/pairing-lab/" class="btn btn-sm z-depth-0 lean-badge-btn" title="Lean 4 formalization (PairingLab)" aria-label="Lean 4 formalization (PairingLab): A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements">
+          <img src="/assets/img/lean-badge.png" alt="Lean 4 formalization (PairingLab)" class="lean-badge-img" width="70" height="25" loading="lazy">
+        </a>
+      
+      
+      
+      
+        <a href="https://doi.org/10.5281/zenodo.22883706" class="btn btn-sm z-depth-0" aria-label="DOI: A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements" rel="external nofollow noopener" target="_blank">DOI</a>
+      
+      
+      
+      
+        
+        
+        
+        
+        <a href="/publications/lee-yang-fermions/#measurement-circle" class="btn btn-sm z-depth-0" aria-label="Series guide: A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements">Series guide</a>
+      
+      
+        
+        
+        
+        
+        <a href="https://zenodo.org/records/22883706/files/main.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/pairing-lab" class="btn btn-sm z-depth-0" aria-label="Code: A Lee–Yang Circle Theorem for Equal-Time Fermionic Pairing Measurements" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+        
+        
+      
+        
+        
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  
+  
+  <div id="sao2026curvature" data-topics="mathematical-physics" class="col-12">
+    <!-- Title -->
+    <div class="title">Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <strong>Piyush
+            Sao</strong>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Zenodo preprint</em>,  Sep 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+        
+        
+        
+        <a href="https://piyushsao.org/pairing-lab/" class="btn btn-sm z-depth-0 lean-badge-btn" title="Lean 4 formalization (PairingLab)" aria-label="Lean 4 formalization (PairingLab): Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature">
+          <img src="/assets/img/lean-badge.png" alt="Lean 4 formalization (PairingLab)" class="lean-badge-img" width="70" height="25" loading="lazy">
+        </a>
+      
+      
+      
+      
+        <a href="https://doi.org/10.5281/zenodo.22801773" class="btn btn-sm z-depth-0" aria-label="DOI: Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature" rel="external nofollow noopener" target="_blank">DOI</a>
+      
+      
+      
+      
+        
+        
+        
+        
+        <a href="/publications/lee-yang-fermions/#thermal-cooling" class="btn btn-sm z-depth-0" aria-label="Series guide: Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature">Series guide</a>
+      
+      
+        
+        
+        
+        
+        <a href="https://zenodo.org/records/22801773/files/main.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+        <a href="https://github.com/piyush314/pairing-lab" class="btn btn-sm z-depth-0" aria-label="Code: Finite Certificates for All-Temperature Monotonicity of Pairing-Source Curvature" rel="external nofollow noopener" target="_blank">Code</a>
+      
+      
+      
+        
+        
+      
+        
+        
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  
+  
+  <div id="sao2026monotonicity" data-topics="mathematical-physics" class="col-12">
+    <!-- Title -->
+    <div class="title">Lee–Yang Structure Does Not Imply Thermal Monotonicity</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <strong>Piyush
+            Sao</strong>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Zenodo preprint</em>,  Sep 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+      
+      
+      
+        <a href="https://doi.org/10.5281/zenodo.22923019" class="btn btn-sm z-depth-0" aria-label="DOI: Lee–Yang Structure Does Not Imply Thermal Monotonicity" rel="external nofollow noopener" target="_blank">DOI</a>
+      
+      
+      
+      
+        
+        
+        
+        
+        <a href="/publications/lee-yang-fermions/#monotonicity-counterexample" class="btn btn-sm z-depth-0" aria-label="Series guide: Lee–Yang Structure Does Not Imply Thermal Monotonicity">Series guide</a>
+      
+      
+        
+        
+        
+        
+        <a href="https://zenodo.org/records/22923019/files/paper.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: Lee–Yang Structure Does Not Imply Thermal Monotonicity" rel="external nofollow noopener" target="_blank">PDF</a>
+      
+      
+      
+      
+      
+      
+      
+        
+        
+      
+        
+        
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+</ol>
+    </div>
+  
+
+  
+</div>
+
+      
+    </main>
+
+    <!-- Footer -->
+    
+  <footer class="sticky-bottom mt-5" role="contentinfo">
+    
+
+    <div class="container">
+      © Copyright 2027
+      Piyush
+      K.
+      Sao. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+      <a href="/privacy/">Privacy</a>
+      
+      
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+<!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2930004b8d7fcd0a8e00fdcfc8fc9f24"></script>
+<script defer src="/assets/js/common.js?8138ece8549f1ca4c2161135d4779e19"></script>
+<script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+  
+    <!-- MathJax -->
+    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+    
+      <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script>
+      <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+    
+  
+
+
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

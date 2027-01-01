@@ -6,4 +6,5 @@ Sitemap: https://piyushsao.org/forsee/sitemap.xml
 Sitemap: https://piyushsao.org/gauge-floors/sitemap.xml
 Sitemap: https://piyushsao.org/ghosts-of-softmax/sitemap.xml
 Sitemap: https://piyushsao.org/neumanOpt/sitemap.xml
+Sitemap: https://piyushsao.org/pairing-lab/sitemap.xml
 Sitemap: https://piyushsao.org/random-projection-geometry/sitemap.xml

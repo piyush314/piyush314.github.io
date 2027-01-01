@@ -87,7 +87,7 @@
 <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
 
 <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;">
-<link rel="stylesheet" href="/assets/css/main.css?a4bbba88e02c94efe27f698fef35e3e3">
+<link rel="stylesheet" href="/assets/css/main.css?6c1cbc00fde1e2c600a2626426d45d57">
 <link rel="canonical" href="https://piyushsao.org/">
 
 <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
@@ -176,14 +176,16 @@ rounded" width="862" height="1359" alt="Portrait of Piyush K. Sao" loading="eage
 </div>
 </div>
 <div class="clearfix">
-<p>I design algorithms for supercomputers. I study how to solve large systems of equations, search graphs and train machine learning models with less computation and less data movement.</p>
+<p>I design parallel algorithms and lead the effort to scale them to thousands of GPUs. How much data must processors exchange to solve a large system of equations? I use mathematical bounds on that communication to design <a href="/projects/2_superlu/">sparse solvers</a> that move less data.</p>
+<p>I led development and scaling of the <a href="/projects/6_knowledgegraphs/">shortest-path solver</a> used in two ACM Gordon Bell Prize finalist projects. By overlapping communication with computation, we kept GPUs working while data moved between nodes. On Frontier, the solver sustained <strong>1.004 exaflops</strong> across 9,200 nodes.</p>
 <div class="frontier-highlight">
 <h2 id="frontier-takes-first-place-in-graph500">Frontier takes first place in Graph500</h2>
 <p>I led the end-to-end algorithm and implementation behind Frontier’s breadth-first search—from random number generation to distributed sparse collectives and GPU kernels. In collaboration with Hao Lu and Mike Matheson, we scaled the Graph500 submission across 9,856 nodes to <strong>757.6 trillion edge traversals per second</strong>, taking first place worldwide in November 2026.</p>
 <p><a href="https://www.olcf.ornl.gov/2026/12/08/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/" rel="external nofollow noopener" target="_blank">OLCF announcement</a> · <a href="https://www.hpcwire.com/off-the-wire/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/" rel="external nofollow noopener" target="_blank">HPCwire</a>
 · <a href="https://graph500.org/?page_id=1477" rel="external nofollow noopener" target="_blank">Official results</a></p>
 </div>
-<p>At ORNL’s <a href="https://www.ornl.gov/division/csmd" rel="external nofollow noopener" target="_blank">Computer Science and Mathematics Division</a>, I work on sparse linear solvers, graph traversal, shortest paths and clustering. My algorithms are part of <a href="/projects/2_superlu/">SuperLU_DIST</a> and <a href="/projects/3_arborx/">ArborX</a>.</p>
+<p>At ORNL’s <a href="https://www.ornl.gov/division/csmd" rel="external nofollow noopener" target="_blank">Computer Science and Mathematics Division</a>, I work on sparse linear algebra, graph algorithms and <a href="/publications/amplitude-decoupling/">machine learning optimization</a>. My algorithms are part of <a href="/projects/2_superlu/">SuperLU_DIST</a> and <a href="/projects/3_arborx/">ArborX</a>.</p>
+<p>I also study <a href="/projects/10_leeyang/">the mathematics of superconductivity</a>. In a family of finite models, I classified which pairing fields keep all the zeros of the partition function on the imaginary axis. I then constructed a <a href="/publications/lee-yang-fermions/#monotonicity-counterexample">counterexample</a> showing why that property alone cannot guarantee a stronger response to cooling.</p>
 <p>I studied at <a href="https://www.iitm.ac.in/" rel="external nofollow noopener" target="_blank">IIT Madras</a> and earned my PhD at <a href="https://cse.gatech.edu/" rel="external nofollow noopener" target="_blank">Georgia Tech</a>, where I worked with <a href="https://vuduc.org/" rel="external nofollow noopener" target="_blank">Richard Vuduc</a> in the <a href="https://hpcgarage.org/" rel="external nofollow noopener" target="_blank">HPC Garage</a>.</p>
 <p><a href="/publications/">Publications</a> · <a href="/cv/">CV and résumé</a> · <a href="https://scholar.google.com/citations?user=M3J5vrUAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a></p>
 <p>Email me at <a href="mailto:%70%69%79%75%73%68@%70%69%79%75%73%68%73%61%6F.%6F%72%67">piyush@piyushsao.org</a> or <a href="mailto:%73%61%6F%70%6B@%6F%72%6E%6C.%67%6F%76">saopk@ornl.gov</a>.</p>
@@ -342,8 +344,13 @@ Sao</strong>
 </div>
 
 <div class="links">
+<a href="https://piyushsao.org/pairing-lab/" class="btn btn-sm z-depth-0 lean-badge-btn" title="Lean 4 formalization (PairingLab)" aria-label="Lean 4 formalization (PairingLab): A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems">
+<img src="/assets/img/lean-badge.png" alt="Lean 4 formalization (PairingLab)" class="lean-badge-img" width="70" height="25" loading="lazy">
+</a>
 <a href="https://doi.org/10.5281/zenodo.22776588" class="btn btn-sm z-depth-0" aria-label="DOI: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems" rel="external nofollow noopener" target="_blank">DOI</a>
+<a href="/publications/lee-yang-fermions/#onsite-theorem" class="btn btn-sm z-depth-0" aria-label="Series guide: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems">Series guide</a>
 <a href="https://zenodo.org/records/22776588/files/main.pdf" class="btn btn-sm z-depth-0" aria-label="PDF: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems" rel="external nofollow noopener" target="_blank">PDF</a>
+<a href="https://github.com/piyush314/pairing-lab" class="btn btn-sm z-depth-0" aria-label="Code: A Pairing-Source Lee–Yang Theorem for Attractive Hubbard Systems" rel="external nofollow noopener" target="_blank">Code</a>
 </div>
 </div>
 </div>
@@ -375,8 +382,10 @@ Seal</span>
 </div>
 
 <div class="links">
+<a href="https://piyushsao.org/forsee/" class="btn btn-sm z-depth-0 lean-badge-btn" title="Lean 4 formalization (FORSEE)" aria-label="Lean 4 formalization (FORSEE): A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products">
+<img src="/assets/img/lean-badge.png" alt="Lean 4 formalization (FORSEE)" class="lean-badge-img" width="70" height="25" loading="lazy">
+</a>
 <a href="https://arxiv.org/abs/2609.05641" class="btn btn-sm z-depth-0" aria-label="arXiv: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products" rel="external nofollow noopener" target="_blank">arXiv</a>
-<a href="https://piyushsao.org/forsee/" class="btn btn-sm z-depth-0" aria-label="FORSEE (Lean 4): A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products">FORSEE (Lean 4)</a>
 <a href="https://arxiv.org/pdf/2609.05641" class="btn btn-sm z-depth-0" aria-label="PDF: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products" rel="external nofollow noopener" target="_blank">PDF</a>
 <a href="https://github.com/piyush314/gauge-floors" class="btn btn-sm z-depth-0" aria-label="Code: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products" rel="external nofollow noopener" target="_blank">Code</a>
 <a href="https://piyushsao.org/gauge-floors/" class="btn btn-sm z-depth-0" aria-label="Project page: A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products">
@@ -563,7 +572,7 @@ Vuduc
 
 <footer class="sticky-bottom mt-5" role="contentinfo">
 <div class="container">
-© Copyright 2026
+© Copyright 2027
 Piyush
 K.
 Sao. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
