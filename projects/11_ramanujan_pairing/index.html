@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+  <!-- Website verification -->
+  
+    <meta name="google-site-verification" content="d99e9RnX6PI1cBnCJL4x7qpYvo2MRsXj_wZcD9FSGtA">
+  
+  
+  <!--
+    Avoid warning on Google Chrome Error with Permissions-Policy header:
+    Origin trial controlled feature not enabled: 'interest-cohort'.
+    see https://stackoverflow.com/a/75119417
+  -->
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+
+
+
+
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs | Piyush K. Sao</title>
+<meta name="author" content="Piyush K. Sao">
+<meta name="description" content="615 audited Lean 4 theorems across 109 modules proving finite-temperature superconducting pairing order, free-energy cusps, and 1/n Lee–Yang zero pinching on bipartite Ramanujan two-lift towers.">
+
+  <meta name="keywords" content="high-performance computing, scientific computing, sparse linear algebra, graph algorithms, machine learning, ORNL, Piyush Sao">
+
+
+
+
+
+
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="Piyush K. Sao">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs | Piyush K. Sao">
+  <meta property="og:url" content="https://piyushsao.org/projects/11_ramanujan_pairing/">
+  <meta property="og:description" content="615 audited Lean 4 theorems across 109 modules proving finite-temperature superconducting pairing order, free-energy cusps, and 1/n Lee–Yang zero pinching on bipartite Ramanujan two-lift towers.">
+  
+    <meta property="og:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
+  
+  <meta property="og:locale" content="en">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs | Piyush K. Sao">
+  <meta name="twitter:description" content="615 audited Lean 4 theorems across 109 modules proving finite-temperature superconducting pairing order, free-energy cusps, and 1/n Lee–Yang zero pinching on bipartite Ramanujan two-lift towers.">
+  
+    <meta name="twitter:image" content="https://piyushsao.org/assets/img/avatar.jpeg">
+  
+  
+    <meta name="twitter:site" content="@piyusch">
+    <meta name="twitter:creator" content="@piyusch">
+  
+
+
+
+  <!-- Schema.org -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Pairing Order on Bipartite Ramanujan Graphs",
+        "headline": "Pairing Order on Bipartite Ramanujan Graphs",
+        "description": "615 audited Lean 4 theorems across 109 modules proving finite-temperature superconducting pairing order, free-energy cusps, and 1/n Lee–Yang zero pinching on bipartite Ramanujan two-lift towers.",
+        "url": "https://piyushsao.org/projects/11_ramanujan_pairing/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://piyushsao.org/#person",
+          "name": "Piyush K. Sao",
+          "url": "https://piyushsao.org/"
+        },
+        "isPartOf": { "@id": "https://piyushsao.org/#website" }
+      }
+    </script>
+  
+
+
+
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css?4eb4208284584d8a1e902b1beb679343">
+  <script defer src="/assets/js/google-analytics-setup.js?6cfad05288e100fb49776f9879542052" data-measurement-id="G-YL4102VPCT" data-host="piyushsao.org"></script>
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;">
+
+<link rel="stylesheet" href="/assets/css/main.css?2e98aef9ebecc637d13a1d69cfa285fc">
+
+
+<link rel="canonical" href="https://piyushsao.org/projects/11_ramanujan_pairing/">
+
+<!-- Dark Mode -->
+
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+
+<script src="/assets/js/theme.js?6b798b83a1e97561b8ef6c62b02793e2"></script>
+
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav sticky-bottom-footer">
+    <!-- Header -->
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            <span class="font-weight-bold">Piyush</span>
+            K.
+            Sao
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- News and privacy belong to the About section. -->
+          
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/blog/">blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item active">
+                  <a class="nav-link" href="/projects/" aria-current="location">projects
+                    
+                      <span class="sr-only">(current)</span>
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/cv/">cv
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change theme">
+                <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <main class="container mt-5">
+      
+        
+
+<div class="post">
+  
+    <a class="back-to-index" href="/projects/">← Projects</a>
+  
+  <header class="post-header">
+    <h1 class="post-title">Pairing Order on Bipartite Ramanujan Graphs</h1>
+    <p class="post-description">615 audited Lean 4 theorems across 109 modules proving finite-temperature superconducting pairing order, free-energy cusps, and 1/n Lee–Yang zero pinching on bipartite Ramanujan two-lift towers.</p>
+  </header>
+
+  <article>
+    <h2 id="finite-temperature-superconductivity-on-sparse-expanders">Finite-Temperature Superconductivity on Sparse Expanders</h2>
+
+<p>On sparse bipartite expander graphs, can attractive Hubbard fermions sustain macroscopic off-diagonal long-range pairing order at strictly positive temperature—and can every step from graph construction to thermodynamic cusps be checked mechanically?</p>
+
+<p>This project accompanies <em>Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs</em> by Piyush Sao and Manas Sajjan <a class="citation" href="#sao2026ramanujan">(Sao &amp; Sajjan, 2026)</a>. It formalizes <strong>615 audited public theorems across 109 Lean 4.19.0 modules</strong> (plus 438 indexed support declarations, zero <code class="language-plaintext highlighter-rouge">sorry</code>, zero <code class="language-plaintext highlighter-rouge">native_decide</code>, standard Lean axioms only), together with <strong>35 verified SymPy notebook cells</strong>, two self-contained offline HTML proof companions, and four reproducible TikZ/SVG diagrams.</p>
+
+<ul>
+  <li>
+<strong>Project page, TikZ/SVG figures &amp; Equation (10) explorer:</strong> <a href="https://piyushsao.org/ramanujan-pairing/">piyushsao.org/ramanujan-pairing</a>
+</li>
+  <li>
+<strong>Interactive proof companion (176 Lean excerpts &amp; 35 SymPy cells):</strong> <a href="https://piyushsao.org/ramanujan-pairing/Pairing-guide.html">Pairing-guide.html</a>
+</li>
+  <li>
+<strong>Two-lift tower &amp; trial-state response proof guide:</strong> <a href="https://piyushsao.org/ramanujan-pairing/Tower-and-response.html">Tower-and-response.html</a>
+</li>
+  <li>
+<strong>Lean 4 source &amp; Jupyter notebook:</strong> <a href="https://github.com/piyush314/ramanujan-pairing" rel="external nofollow noopener" target="_blank">github.com/piyush314/ramanujan-pairing</a> · <a href="https://piyushsao.org/ramanujan-pairing/Pairing.ipynb">Pairing.ipynb</a>
+</li>
+</ul>
+
+<h2 id="core-formalized-results">Core Formalized Results</h2>
+
+<ol>
+  <li>
+<strong>Infinite bipartite Ramanujan two-lift towers (<code class="language-plaintext highlighter-rouge">Signing.regularSigning</code>, <code class="language-plaintext highlighter-rouge">infiniteRamanujan</code>, <code class="language-plaintext highlighter-rouge">ramanujanTower</code>).</strong> Rather than taking the Marcus–Spielman–Srivastava signing theorem as an axiom, Lean proves the exact $2\sqrt{d-1}$ signing cap via principal minors, interlacing averages, and Rayleigh transfer for every finite simple $d$-regular bipartite graph ($d \ge 3$), constructing one fixed degree-$256$ tower ($n_k = 512 \cdot 2^k$) chosen before quantifying over $(t, U, \beta)$.</li>
+  <li>
+<strong>Macroscopic pairing order in the $4^n$ Fock occupation basis (<code class="language-plaintext highlighter-rouge">Pairing.theorem61</code>, <code class="language-plaintext highlighter-rouge">equation10</code>, <code class="language-plaintext highlighter-rouge">corollary62</code>).</strong> Mapping attractive fermions to repulsive charge-gapped spins via staggered particle–hole duality and local Schrieffer–Wolff remainders proves $Q_n \ge \frac{2}{3}!\left[\frac{\frac{1}{4}-\frac{3\lambda}{4d}-\frac{512d^2t}{U}-\frac{2\log 4}{\beta Jd}}{1-\lambda/d}-\frac{12dt}{U}\right]$ with $J=4t^2/U$, yielding $Q_{n_k} \ge 1/24$ and $\lambda_{\max}(C) \ge n_k/24$ at every tower level under Equation (11).</li>
+  <li>
+<strong>Free-energy cusp and quasi-average response with zero external hypotheses (<code class="language-plaintext highlighter-rouge">SourceTrial.trialPressure</code>, <code class="language-plaintext highlighter-rouge">corollary64</code>).</strong> A direct trial-state pressure comparison proves a sharp wedge $f(0) - f(h) \ge \lvert h\rvert/(2\sqrt{3})$, slope discontinuity $f’<em>-(0) - f’</em>+(0) \ge 1/\sqrt{3}$, and quasi-average response $\ge 1/(4\sqrt{3})$ across every subsequential thermodynamic limit.</li>
+  <li>
+<strong>Derivative-free Option B kinetic bound (<code class="language-plaintext highlighter-rouge">SourceKinetic.kinetic60</code>, <code class="language-plaintext highlighter-rouge">Lemma10_1_Step3.tex</code>).</strong> Testing $H_{\mathrm{r}}(2t) = H_{\mathrm{r}}(t) + T(t)$ against the Gibbs state $\rho_t$ cancels the entropy identically and bounds $-\langle K\rangle_{\beta,0}/n \le 8dt^2/U + 4096d^3t^3/U^2 + (\log 2)/\beta$ for $U \ge 64dt$.</li>
+  <li>
+<strong>Explicit trust boundary for Laplace &amp; $1/n$ zero-pinching routes (<code class="language-plaintext highlighter-rouge">Volume.equation61</code>, <code class="language-plaintext highlighter-rouge">corollary65</code>, <code class="language-plaintext highlighter-rouge">laplaceCorollary65</code>).</strong> Out of 615 audited theorems, 595 require zero external analytic hypotheses; the remaining 20 pass up to four named propositions (<code class="language-plaintext highlighter-rouge">Stahl</code> [BMV], <code class="language-plaintext highlighter-rouge">HadamardZero</code>, <code class="language-plaintext highlighter-rouge">ThermalLeeYang</code>, <code class="language-plaintext highlighter-rouge">MeasurementCircle</code>) explicitly in their signatures to bracket $\beta n y_{1,n} \in [\pi/2,\, 108/\sqrt{7}]$ and $n\theta_{1,n} \in [\pi/2,\, 54/\sqrt{7}]$.</li>
+</ol>
+
+<h2 id="companion-publication">Companion Publication</h2>
+
+<ul>
+  <li>P. Sao and M. Sajjan. <em>Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs.</em> Preprint &amp; Lean 4 / SymPy companion, 2026 <a class="citation" href="#sao2026ramanujan">(Sao &amp; Sajjan, 2026)</a>.</li>
+</ul>
+
+  </article>
+
+  
+    <h2>References</h2>
+    <div class="publications">
+      <h2 class="bibliography">2026</h2>
+<ol class="bibliography"><li>
+<div class="row">
+  
+  
+  
+
+  <!-- Entry bib key -->
+  
+  
+  <div id="sao2026ramanujan" data-topics="graph-algorithms mathematical-physics" class="col-12">
+    <!-- Title -->
+    <div class="title">Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <strong>Piyush
+            Sao</strong>, and Manas
+            Sajjan
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Preprint</em>,  Oct 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    
+    <div class="links">
+      
+        
+        
+        
+        <a href="https://piyushsao.org/ramanujan-pairing/" class="publication-badge lean-badge-btn" title="Lean 4 formalization (615 theorems, 109 modules)" aria-label="Lean 4 formalization (615 theorems, 109 modules): Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs">
+          <img src="/assets/img/publication-buttons/lean-verified.svg" alt="Lean verified" width="76" height="20">
+        </a>
+      
+      
+      
+      
+      
+        <button type="button" class="publication-badge bibtex btn btn-sm z-depth-0" title="Show or hide BibTeX" aria-label="BibTeX citation for Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs" aria-expanded="false" aria-controls="bibtex-sao2026ramanujan">
+          <img src="/assets/img/publication-buttons/bib.svg" alt="BibTeX" width="76" height="20">
+          <span>BIB</span>
+        </button>
+      
+      
+      
+        
+        
+        
+        
+        
+
+<a href="https://piyushsao.org/ramanujan-pairing/Pairing-guide.html" class="publication-badge btn btn-sm z-depth-0" title="Proof guide" aria-label="Proof guide: Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs">
+  <img src="/assets/img/publication-buttons/web.svg" width="24" height="20" alt="">
+  <span>Proof guide</span>
+</a>
+
+      
+      
+      
+      
+      
+      
+        
+
+<a href="https://github.com/piyush314/ramanujan-pairing" class="publication-badge btn btn-sm z-depth-0" title="Code" aria-label="Code: Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs" rel="external nofollow noopener" target="_blank">
+  <img src="/assets/img/publication-buttons/code.svg" width="24" height="20" alt="">
+  <span>Code</span>
+</a>
+
+      
+      
+        
+
+<a href="https://piyushsao.org/ramanujan-pairing/Pairing.ipynb" class="publication-badge btn btn-sm z-depth-0" title="Download Jupyter notebook" aria-label="Download Jupyter notebook: Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs" download>
+  <img src="/assets/img/publication-buttons/notebook.svg" width="24" height="20" alt="">
+  <span>Notebook</span>
+</a>
+
+      
+      
+      
+        
+        
+      
+        
+        
+      
+      
+        
+        
+
+<a href="https://piyushsao.org/ramanujan-pairing/" class="publication-badge btn btn-sm z-depth-0" title="Project page" aria-label="Project page: Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs">
+  <img src="/assets/img/publication-buttons/web.svg" width="24" height="20" alt="">
+  <span>Project page</span>
+</a>
+
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+      <div class="bibtex" id="bibtex-sao2026ramanujan" hidden>
+        <pre><code class="language-bibtex">@article{sao2026ramanujan,
+  title = {Finite-Temperature Superconducting Pairing Order on Bipartite Ramanujan Graphs},
+  author = {Sao, Piyush and Sajjan, Manas},
+  journal = {Preprint},
+  year = {2026},
+  month = oct,
+  day = {1},
+}</code></pre>
+      </div>
+    
+
+    
+  </div>
+</div>
+</li></ol>
+    </div>
+  
+
+  
+</div>
+
+      
+    </main>
+
+    <!-- Footer -->
+    
+  <footer class="sticky-bottom mt-5" role="contentinfo">
+    
+
+    <div class="container">
+      © Copyright 2027
+      Piyush
+      K.
+      Sao. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+      <a href="/privacy/">Privacy</a>
+      
+      
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+<!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2930004b8d7fcd0a8e00fdcfc8fc9f24"></script>
+<script defer src="/assets/js/common.js?ba3c15206573728de03ae0c6cf46af3c"></script>
+<script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+  
+    <!-- MathJax -->
+    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+    
+      <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script>
+      <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+    
+  
+
+
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
