@@ -1024,30 +1024,24 @@ footer.sticky-bottom {
         a.btn.lean-badge-btn {
           display: inline-flex;
           align-items: center;
-          padding: 0;
-          border: 0;
-          background: transparent;
+          padding: 0 0.25rem;
+          border: 1px solid var(--global-text-color);
+          background-color: #0d192f;
           line-height: 0;
-          border-radius: 0.3rem;
           overflow: hidden;
           vertical-align: middle;
 
           .lean-badge-img {
             display: block;
-            height: 1.75rem;
+            height: 1.46rem;
             width: auto;
-            border-radius: 0.3rem;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
-            transition:
-              transform 0.14s ease,
-              filter 0.14s ease;
+            transition: filter 0.14s ease;
           }
 
           &:hover {
-            border-color: transparent;
+            border-color: var(--global-theme-color);
 
             .lean-badge-img {
-              transform: translateY(-1px);
               filter: brightness(1.08);
             }
           }
