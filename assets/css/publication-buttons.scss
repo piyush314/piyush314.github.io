@@ -1,0 +1,18 @@
+---
+---
+
+@use "../../_sass/publication-buttons";
+
+.paper-links > div {
+  align-items: center;
+}
+
+.hero-actions .btn img {
+  border-radius: 0.25rem;
+}
+
+.hero-actions .btn img,
+.lean-pill-link img {
+  outline: 1px solid var(--publication-border);
+  outline-offset: -1px;
+}

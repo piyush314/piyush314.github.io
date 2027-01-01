@@ -1,0 +1,91 @@
+:root {
+  --publication-border: #818181;
+}
+
+html[data-theme="dark"] {
+  --publication-border: #a0a0a0;
+}
+
+// One layout for bibliography rows, CV downloads and standalone research pages.
+.links .publication-badge,
+.cv-downloads .publication-badge,
+.paper-links .publication-badge {
+  $badge-height: 1.275rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: 1.5rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+
+  // Frame the icon and label together, leaving the larger click target intact.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin-block: auto;
+    height: $badge-height;
+    box-sizing: border-box;
+    border: 1px solid var(--publication-border);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  img,
+  span {
+    height: $badge-height;
+    border-radius: inherit;
+  }
+
+  img {
+    display: block;
+    width: auto;
+  }
+
+  // Crop the supplied DOI/BIB artwork to the same 24 × 20 tile as the new icons.
+  &.btn img {
+    width: $badge-height * 1.2;
+    object-fit: cover;
+    object-position: left;
+    border-radius: 0.25rem 0 0 0.25rem;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    padding: 0 0.4rem;
+    background: #111a2b;
+    color: #fff;
+    border-radius: 0 0.25rem 0.25rem 0;
+  }
+
+  &.pdf-badge span {
+    background: #000;
+  }
+
+  &:hover {
+    filter: brightness(1.1);
+    text-decoration: none;
+  }
+
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    outline: 2px solid var(--global-theme-color, var(--focus, #1475b0));
+    outline-offset: 2px;
+  }
+}
+
+.cv-downloads .publication-badge,
+.paper-links .publication-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}

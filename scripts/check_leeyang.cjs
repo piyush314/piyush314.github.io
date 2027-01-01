@@ -119,4 +119,104 @@ for (let i = -100; i <= 100; i++) {
   const r = lab.computeSectorShift(center + i / 10000, 0.01, 20);
   assert.ok(r.dBeta < -0.009 && r.qRatio > 0 && r.qRatio < 1);
 }
-console.log("Lee–Yang numerical checks passed for the five preprints, including 180 dimer cases and 201 samples in the certified interval.");
+
+// Worked 2-site Hubbard Fock-space explorer: exact Hermiticity, disjoint supports, symmetry blocks, and commutators.
+for (const complexPhase of [false, true]) {
+  const { U, M, K } = lab.fockBuildOperators(complexPhase);
+  let nnzU = 0,
+    nnzM = 0,
+    nnzK = 0,
+    kParityBreaks = 0;
+  for (let r = 0; r < 16; r++) {
+    const [rp1, rp2] = lab.fockLocalParity(r);
+    const rSz = lab.fockTotalSz(r);
+    for (let c = 0; c < 16; c++) {
+      const [cp1, cp2] = lab.fockLocalParity(c);
+      const cSz = lab.fockTotalSz(c);
+      const active = [U[r][c], M[r][c], K[r][c]].filter(Boolean);
+      assert.ok(active.length <= 1, `Operators overlap at (${r}, ${c})`);
+      if (U[r][c]) {
+        nnzU++;
+        assert.equal(r, c);
+        assert.equal(U[r][c].valRe, rp1 === "E" && rp2 === "E" ? -0.5 : 0.5);
+      }
+      if (M[r][c]) {
+        nnzM++;
+        assert.ok(rp1 === cp1 && rp2 === cp2, "M must preserve local parity");
+        assert.equal(rSz, cSz, "M must preserve total Sz");
+        assert.ok(M[c][r], "M must be symmetric");
+        close(M[r][c].valRe, M[c][r].valRe);
+      }
+      if (K[r][c]) {
+        nnzK++;
+        assert.ok(rp1 !== cp1 && rp2 !== cp2, "K must flip both local parities");
+        kParityBreaks++;
+        assert.equal(rSz, cSz, "K must preserve total Sz");
+        assert.ok(K[c][r], "K must be Hermitian");
+        close(K[r][c].valRe, K[c][r].valRe);
+        close(K[r][c].valIm, -K[c][r].valIm);
+      }
+    }
+  }
+  assert.equal(nnzU, 8);
+  assert.equal(nnzM, 16);
+  assert.equal(nnzK, 16);
+  assert.equal(kParityBreaks, 16);
+
+  function commMax(A, B) {
+    let best = 0;
+    for (let r = 0; r < 16; r++) {
+      for (let c = 0; c < 16; c++) {
+        let re = 0,
+          im = 0;
+        for (let k = 0; k < 16; k++) {
+          const a = A[r][k],
+            b = B[k][c];
+          if (a && b) {
+            re += a.valRe * b.valRe - a.valIm * b.valIm;
+            im += a.valRe * b.valIm + a.valIm * b.valRe;
+          }
+          const b2 = B[r][k],
+            a2 = A[k][c];
+          if (b2 && a2) {
+            re -= b2.valRe * a2.valRe - b2.valIm * a2.valIm;
+            im -= b2.valRe * a2.valIm + b2.valIm * a2.valRe;
+          }
+        }
+        best = Math.max(best, Math.hypot(re, im));
+      }
+    }
+    return best;
+  }
+  close(commMax(U, M), 0);
+  assert.ok(commMax(K, M) > 1.5, "[K, M] must be nonzero");
+  assert.ok(commMax(K, U) > 0.5, "[K, U] must be nonzero");
+  if (complexPhase) {
+    assert.equal(K[6][3].valStr, "+e<sup>−iπ/3</sup>");
+    assert.equal(K[9][3].valStr, "−e<sup>+iπ/3</sup>");
+  }
+}
+const parityBasis = lab.fockParityBasis();
+const szBasis = lab.fockSzBasis();
+// Copy block sizes out of the lab's VM so strict comparisons use the same Array prototype.
+assert.deepEqual(
+  Array.from(parityBasis.blocks, (b) => b.size),
+  [4, 4, 4, 4]
+);
+assert.deepEqual(
+  Array.from(szBasis.blocks, (b) => b.size),
+  [1, 4, 6, 4, 1]
+);
+const allStates = Array.from({ length: 16 }, (_, i) => i);
+assert.deepEqual(
+  [...parityBasis.order].sort((a, b) => a - b),
+  allStates
+);
+assert.deepEqual(
+  [...szBasis.order].sort((a, b) => a - b),
+  allStates
+);
+
+console.log(
+  "Lee–Yang numerical checks passed for the five preprints and the 16-state Fock-space U/M/K explorer, including 180 dimer cases and 201 samples in the certified interval."
+);

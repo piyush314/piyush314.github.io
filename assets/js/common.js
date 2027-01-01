@@ -1,3 +1,13 @@
+// Keep the citation control usable even when a third-party script is unavailable.
+document.querySelectorAll("button.bibtex").forEach((button) => {
+  const citation = document.getElementById(button.getAttribute("aria-controls"));
+  button.addEventListener("click", () => {
+    button.closest("[data-topics]").querySelector(".abstract.hidden.open")?.classList.remove("open");
+    citation.hidden = !citation.hidden;
+    button.setAttribute("aria-expanded", String(!citation.hidden));
+  });
+});
+
 $(document).ready(function () {
   // Leave author names visible without JavaScript, including for search engines.
   document.querySelectorAll("button.more-authors").forEach((button) => {
@@ -12,14 +22,10 @@ $(document).ready(function () {
     });
   });
 
-  // add toggle functionality to abstract and bibtex buttons
   $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
+    const paper = this.closest("[data-topics]");
+    paper.querySelector("button.bibtex[aria-expanded='true']")?.click();
+    $(paper).find(".abstract.hidden").toggleClass("open");
   });
   $("a").removeClass("waves-effect waves-light");
 

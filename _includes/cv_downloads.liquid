@@ -9,10 +9,11 @@
       {% unless cv_path contains '://' %}
         {% assign cv_path = cv_path | prepend: '/assets/pdf/' | relative_url %}
       {% endunless %}
-      <a href="{{ cv_path }}" download>Download CV (PDF)</a>
+      {% include publication_link.liquid url=cv_path icon="pdf" label="Download CV" download=true %}
     {% endif %}
     {% if page.resume_pdf %}
-      <a href="{{ page.resume_pdf | prepend: '/assets/pdf/' | relative_url }}" download>Download résumé (PDF)</a>
+      {% assign resume_path = page.resume_pdf | prepend: '/assets/pdf/' | relative_url %}
+      {% include publication_link.liquid url=resume_path icon="pdf" label="Download résumé" download=true %}
     {% endif %}
   </div>
 </header>

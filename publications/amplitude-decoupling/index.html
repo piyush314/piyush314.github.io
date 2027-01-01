@@ -1062,6 +1062,7 @@ paper:
     </style>
     <link rel="stylesheet" href="{{ '/assets/css/paper-navigation.css' | relative_url | bust_file_cache }}" />
     <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/publication-buttons.css' | relative_url | bust_css_cache }}" />
   </head>
   <body>
     {% include paper_navigation.liquid %}
@@ -1071,8 +1072,8 @@ paper:
         <nav class="paper-links" aria-label="Paper and related resources">
           <span>Interactive paper</span>
           <div>
-            <a href="{{ page.url | append: 'paper.pdf' | relative_url | escape }}">Paper (PDF)</a>
-            <a href="/assets/pdf/publications/sao2026-neurips-poster.pdf">Poster (PDF)</a>
+            {% assign paper_path = page.url | append: 'paper.pdf' | relative_url %} {% include publication_link.liquid url=paper_path icon="pdf"
+            label="Paper" %} {% include publication_link.liquid url="/assets/pdf/publications/sao2026-neurips-poster.pdf" icon="pdf" label="Poster" %}
             <a href="https://neurips.cc/virtual/2026/poster/148358">NeurIPS</a>
             <a href="https://openreview.net/forum?id=yTtdoIL1Yk">OpenReview</a>
           </div>

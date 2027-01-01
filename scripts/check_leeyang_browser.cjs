@@ -31,13 +31,13 @@ async function test(browser) {
       el.dispatchEvent(new Event("input", { bubbles: true }));
     }, value);
   assert.deepEqual(await page.locator(".katex-error").allTextContents(), []);
-  assert.equal(await page.locator(".lab").count(), 4);
-  assert.equal(await page.locator(".eq-box .katex-display").count(), 9);
+  assert.equal(await page.locator(".lab").count(), 5);
+  assert.equal(await page.locator(".eq-box .katex-display").count(), 10);
   const checkWidth = async (width) => {
     const size = await page.evaluate(() => document.documentElement.scrollWidth);
     assert.equal(size, width, `Document overflows at ${width}px (${size}px wide)`);
     const clipped = await page
-      .locator(".lab, .controls, .svg-card, .readout-grid, .preset-row")
+      .locator(".lab, .controls, .svg-card, .readout-grid, .preset-row, .fock-ctrl-bar, .fock-meta-grid, .fock-op-cards")
       .evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.id || el.className));
     assert.deepEqual(clipped, []);
     if (width >= 768) {
@@ -70,6 +70,26 @@ async function test(browser) {
   assert.match(await text("#atomStats"), /2\.7183/);
   await slide("#atomU", 0);
   assert.match(await text("#atomStats"), /1 ≤ 1/);
+
+  assert.equal(await page.locator("#svgFockMatrix .fock-tile").count(), 24);
+  assert.equal(await text("#fockOpVal"), "−0.5");
+  assert.equal(await text("#fockParityPill"), "PRESERVED");
+  await click("#fockTogK");
+  assert.equal(await page.locator("#svgFockMatrix .fock-tile").count(), 40);
+  await click("#fockBtnTrace");
+  assert.equal(await page.locator("#fockTraceStrip").isVisible(), true);
+  assert.equal(await page.locator("#fockColSteps .fock-step-chip").count(), 5);
+  assert.equal(await text("#fockCellCoord"), "|↑↓,0⟩ → |↓,↑⟩");
+  assert.equal(await text("#fockParityPill"), "CHANGED");
+  assert.equal(await text("#fockSzPill"), "PRESERVED");
+  assert.equal(await text("#fockOpVal"), "+1");
+  await click("#fockBtnPhase");
+  assert.match(await text("#fockOpVal"), /\+e−iπ\/3/);
+  await click("#fockBtnSz");
+  assert.match(await text("#fockBasisTag"), /S_z/);
+  await checkWidth(320);
+  await click("#fockBtnParity");
+  assert.match(await text("#fockBasisTag"), /\(E,E\)/);
 
   await click('[data-mat-preset^="2,-1,0."]');
   assert.match(await text("#matBadge"), /on axis/);

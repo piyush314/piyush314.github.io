@@ -362,6 +362,7 @@ filtered_bibtex_keywords:
     html_label,
     lean,
     lean_label,
+    notebook,
     pdf,
     pdf_label,
     poster,

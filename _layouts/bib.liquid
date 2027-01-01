@@ -194,18 +194,11 @@
         {% assign resolved_lean_label = entry.lean_label | default: 'Lean 4 formalization' %}
         <a
           href="{{ lean_url }}"
-          class="btn btn-sm z-depth-0 lean-badge-btn"
+          class="publication-badge lean-badge-btn"
           title="{{ resolved_lean_label | escape }}"
           aria-label="{{ resolved_lean_label | escape }}: {{ clean_entry_title }}"
         >
-          <img
-            src="{{ '/assets/img/lean-badge.png' | relative_url }}"
-            alt="{{ resolved_lean_label | escape }}"
-            class="lean-badge-img"
-            width="70"
-            height="25"
-            loading="lazy"
-          >
+          <img src="{{ '/assets/img/publication-buttons/lean-verified.svg' | relative_url }}" alt="Lean verified" width="76" height="20">
         </a>
       {% endif %}
       {% if entry.award %}
@@ -217,13 +210,32 @@
         <a class="abstract btn btn-sm z-depth-0" role="button" aria-label="Abstract: {{ clean_entry_title }}">Abs</a>
       {% endif %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" aria-label="DOI: {{ clean_entry_title }}">DOI</a>
+        <a
+          href="https://doi.org/{{ entry.doi }}"
+          class="publication-badge btn btn-sm z-depth-0"
+          title="Open DOI {{ entry.doi | escape }}"
+          aria-label="DOI: {{ clean_entry_title }}"
+        >
+          <img src="{{ '/assets/img/publication-buttons/doi.svg' | relative_url }}" alt="DOI" width="76" height="20">
+          <span>DOI</span>
+        </a>
       {% endif %}
+      {% unless entry.bibtex_show == 'false' %}
+        <button
+          type="button"
+          class="publication-badge bibtex btn btn-sm z-depth-0"
+          title="Show or hide BibTeX"
+          aria-label="BibTeX citation for {{ clean_entry_title }}"
+          aria-expanded="false"
+          aria-controls="bibtex-{{ entry.key }}"
+        >
+          <img src="{{ '/assets/img/publication-buttons/bib.svg' | relative_url }}" alt="BibTeX" width="76" height="20">
+          <span>BIB</span>
+        </button>
+      {% endunless %}
       {% if entry.arxiv %}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" aria-label="arXiv: {{ clean_entry_title }}">arXiv</a>
-      {% endif %}
-      {% if entry.bibtex_show %}
-        <a class="bibtex btn btn-sm z-depth-0" role="button" aria-label="BibTeX: {{ clean_entry_title }}">Bib</a>
+        {% assign arxiv_url = 'https://arxiv.org/abs/' | append: entry.arxiv %}
+        {% include publication_link.liquid url=arxiv_url icon="web" label="arXiv" paper=clean_entry_title %}
       {% endif %}
       {% if entry.html %}
         {% assign html_url = entry.html %}
@@ -235,33 +247,29 @@
           {% assign html_url = html_url | relative_url %}
         {% endunless %}
         {% assign resolved_html_label = entry.html_label | default: 'HTML' | replace: 'Interactive page', 'Interactive paper' %}
-        <a href="{{ html_url }}" class="btn btn-sm z-depth-0" aria-label="{{ resolved_html_label | escape }}: {{ clean_entry_title }}">
-          {{- resolved_html_label -}}
-        </a>
+        {% include publication_link.liquid url=html_url icon="web" label=resolved_html_label paper=clean_entry_title %}
       {% endif %}
       {% if entry.pdf %}
         {% assign pdf_url = entry.pdf %}
         {% unless pdf_url contains '://' %}
           {% assign pdf_url = pdf_url | prepend: '/assets/pdf/' | relative_url %}
         {% endunless %}
-        {% assign resolved_pdf_label = entry.pdf_label | default: 'PDF' %}
-        {% unless resolved_pdf_label contains 'PDF' %}
-          {% assign resolved_pdf_label = resolved_pdf_label | append: ' (PDF)' %}
-        {% endunless %}
-        <a href="{{ pdf_url }}" class="btn btn-sm z-depth-0" aria-label="{{ resolved_pdf_label | escape }}: {{ clean_entry_title }}">
-          {{- resolved_pdf_label -}}
-        </a>
+        {% if entry.type == 'article' or entry.type == 'inproceedings' %}
+          {% assign resolved_pdf_label = entry.pdf_label | default: 'Paper' %}
+        {% else %}
+          {% assign resolved_pdf_label = entry.pdf_label | default: 'PDF' %}
+        {% endif %}
+        {% include publication_link.liquid url=pdf_url icon="pdf" label=resolved_pdf_label paper=clean_entry_title %}
       {% endif %}
       {% if entry.supp %}
-        {% if entry.supp contains '://' %}
-          <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" aria-label="Supplement: {{ clean_entry_title }}">Supp</a>
+        {% assign supp_url = entry.supp %}
+        {% unless supp_url contains '://' %}
+          {% assign supp_url = supp_url | prepend: '/assets/pdf/' | relative_url %}
+        {% endunless %}
+        {% if supp_url contains '.pdf' %}
+          {% include publication_link.liquid url=supp_url icon="pdf" label="Supplement" paper=clean_entry_title %}
         {% else %}
-          <a
-            href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}"
-            class="btn btn-sm z-depth-0"
-            aria-label="Supplement: {{ clean_entry_title }}"
-            >Supp</a
-          >
+          <a href="{{ supp_url }}" class="btn btn-sm z-depth-0" aria-label="Supplement: {{ clean_entry_title }}">Supp</a>
         {% endif %}
       {% endif %}
       {% if entry.video and site.enable_video_embedding %}
@@ -270,10 +278,13 @@
         <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" aria-label="Video: {{ clean_entry_title }}">Video</a>
       {% endif %}
       {% if entry.blog %}
-        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" aria-label="Blog post: {{ clean_entry_title }}">Blog</a>
+        {% include publication_link.liquid url=entry.blog icon="web" label="Blog" paper=clean_entry_title %}
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" aria-label="Code: {{ clean_entry_title }}">Code</a>
+        {% include publication_link.liquid url=entry.code icon="code" label="Code" paper=clean_entry_title %}
+      {% endif %}
+      {% if entry.notebook %}
+        {% include publication_link.liquid url=entry.notebook icon="notebook" label="Notebook" paper=clean_entry_title download=true %}
       {% endif %}
       {% assign attachments = 'poster,slides' | split: ',' %}
       {% for attachment in attachments %}
@@ -283,23 +294,16 @@
             {% assign resource_url = resource_url | prepend: '/assets/pdf/' | relative_url %}
           {% endunless %}
           {% assign resource_label = attachment | capitalize %}
+          {% assign resource_icon = 'web' %}
           {% if resource_url contains '.pdf' %}
-            {% assign resource_label = resource_label | append: ' (PDF)' %}
+            {% assign resource_icon = 'pdf' %}
           {% endif %}
-          <a href="{{ resource_url }}" class="btn btn-sm z-depth-0" aria-label="{{ resource_label }}: {{ clean_entry_title }}">
-            {{- resource_label -}}
-          </a>
+          {% include publication_link.liquid url=resource_url icon=resource_icon label=resource_label paper=clean_entry_title %}
         {% endif %}
       {% endfor %}
       {% if entry.website %}
         {% assign resolved_website_label = entry.website_label | default: 'Website' %}
-        <a
-          href="{{ entry.website }}"
-          class="btn btn-sm z-depth-0"
-          aria-label="{{ resolved_website_label | escape }}: {{ clean_entry_title }}"
-        >
-          {{ resolved_website_label }}
-        </a>
+        {% include publication_link.liquid url=entry.website icon="web" label=resolved_website_label paper=clean_entry_title %}
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}
@@ -401,14 +405,11 @@
       </div>
     {% endif %}
 
-    {% if entry.bibtex_show %}
-      <!-- Hidden bibtex block -->
-      <div class="bibtex hidden">
-        {% highlight bibtex %}
-        {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+    {% unless entry.bibtex_show == 'false' %}
+      <div class="bibtex" id="bibtex-{{ entry.key }}" hidden>
+        <pre><code class="language-bibtex">{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
       </div>
-    {% endif %}
+    {% endunless %}
 
     {% if entry.video and site.enable_video_embedding %}
       <!-- Hidden video block -->

@@ -1,0 +1,23 @@
+{% assign resource_name = include.label %}
+{% if include.icon == 'pdf' and include.label != 'PDF' %}
+  {% assign resource_name = resource_name | append: ' (PDF)' %}
+{% elsif include.icon == 'notebook' %}
+  {% assign resource_name = 'Download Jupyter notebook' %}
+{% endif %}
+<a
+  href="{{ include.url | escape }}"
+  class="publication-badge btn btn-sm z-depth-0{% if include.icon == 'pdf' %} pdf-badge{% endif %}"
+  title="{{ resource_name | escape }}"
+  aria-label="{{ resource_name | escape }}{% if include.paper %}: {{ include.paper }}{% endif %}"
+  {% if include.download %}
+    download
+  {% endif %}
+>
+  <img
+    src="{{ '/assets/img/publication-buttons/' | append: include.icon | append: '.svg' | relative_url }}"
+    width="24"
+    height="20"
+    alt="{% if include.icon == 'pdf' %}PDF{% endif %}"
+  >
+  <span>{{ include.label | escape }}</span>
+</a>

@@ -1,6 +1,7 @@
 /*******************************************************************************
  * Styles for the base elements of the theme.
  ******************************************************************************/
+@use "publication-buttons";
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
 // Typography
 
@@ -1005,7 +1006,16 @@ footer.sticky-bottom {
         align-items: center;
         gap: 0.35rem;
 
-        a.btn {
+        @media (max-width: 420px) {
+          column-gap: 0.25rem;
+
+          .publication-badge span {
+            min-width: 1.875rem;
+            padding-inline: 0.3rem;
+          }
+        }
+
+        a.btn:not(.publication-badge) {
           color: var(--global-text-color);
           border: 1px solid var(--global-text-color);
           padding-left: 1rem;
@@ -1020,31 +1030,22 @@ footer.sticky-bottom {
             border-color: var(--global-theme-color);
           }
         }
+      }
 
-        a.btn.lean-badge-btn {
-          display: inline-flex;
-          align-items: center;
-          padding: 0 0.25rem;
-          border: 1px solid var(--global-text-color);
-          background-color: #0d192f;
-          line-height: 0;
-          overflow: hidden;
-          vertical-align: middle;
+      div.bibtex {
+        margin-top: 0.65rem;
 
-          .lean-badge-img {
-            display: block;
-            height: 1.46rem;
-            width: auto;
-            transition: filter 0.14s ease;
-          }
+        pre {
+          padding: 0.8rem 2.6rem 0.8rem 0.85rem;
+          font-size: 0.8125rem;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          text-align: left;
+        }
 
-          &:hover {
-            border-color: var(--global-theme-color);
-
-            .lean-badge-img {
-              filter: brightness(1.08);
-            }
-          }
+        .copy {
+          opacity: 1;
+          color: var(--global-text-color);
         }
       }
 

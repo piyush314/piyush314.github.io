@@ -19,7 +19,9 @@ const groups = Array.from(document.querySelectorAll("#paper-list h2.bibliography
   const papers = Array.from(list.children, (row) => {
     const entry = row.querySelector("[data-topics]");
     const tags = entry.dataset.topics.trim().split(/\s+/).filter(Boolean);
-    const fields = Array.from(row.querySelectorAll(".title,.author,.periodical,.links a"), (el) => el.textContent);
+    const fields = Array.from(row.querySelectorAll(".title,.author,.periodical,.links a,.links button"), (el) =>
+      [el.querySelector("img")?.alt, el.textContent].join(" ")
+    );
     const urls = Array.from(row.querySelectorAll(".links a[href]"), (el) => el.getAttribute("href").replace(/^https?:\/\//, ""));
     const text = normalize([heading.textContent, ...tags.map((tag) => topics.get(tag)), ...fields, ...urls].join(" "));
     return { row, tags, text };

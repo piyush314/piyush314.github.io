@@ -14,7 +14,7 @@ A pairing field can create or remove a pair of electrons. If we allow this field
 
 In these five preprints, I studied finite attractive Hubbard systems. I classified the extended pairing fields that keep every zero on the imaginary axis across the allowed models. I also constructed a counterexample in which the zeros stay on that axis at every temperature, yet cooling weakens the scaled response.
 
-[Explore the four interactive labs]({{ '/publications/lee-yang-fermions/' | relative_url }}) · [Open the SymPy and Lean reader](https://piyushsao.org/pairing-lab/reader/PairingLab.html)
+[Explore the five interactive labs]({{ '/publications/lee-yang-fermions/' | relative_url }}) · [Open the SymPy and Lean reader](https://piyushsao.org/pairing-lab/reader/PairingLab.html)
 
 ## Five core results
 

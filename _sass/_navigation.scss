@@ -169,12 +169,15 @@
 
 .publication-archive {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-areas: "papers years";
+  grid-template-columns: minmax(0, 1fr) 5rem;
+  column-gap: 1.5rem;
+  // Use the right gutter for years as space allows, keeping the papers aligned with search.
+  margin-right: clamp(-6.5rem, calc((#{$max-content-width} - 100vw) / 2), 0rem);
 
   .publications {
     margin: 0;
-    grid-column: 2;
+    grid-area: papers;
     overflow-wrap: anywhere;
   }
 
@@ -186,6 +189,7 @@
 }
 
 .paper-years {
+  grid-area: years;
   position: sticky;
   top: 5rem;
   align-self: start;
@@ -224,23 +228,21 @@
   }
 
   .publication-archive {
-    display: block;
+    grid-template-columns: minmax(0, 1fr) 3.25rem;
+    column-gap: 0.625rem;
   }
 
   .paper-years {
-    position: static;
-    flex-flow: row wrap;
-    margin-bottom: 1.25rem;
-    max-height: none;
-    border: 0;
+    font-size: 0.875rem;
 
     a,
     strong {
-      padding: 0.42rem 0.55rem;
+      padding: 0.4rem 0.25rem;
     }
 
     .return-filters {
-      display: none;
+      font-size: 0.75rem;
+      white-space: normal;
     }
   }
 

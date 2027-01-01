@@ -25,10 +25,12 @@ PROJECT_PAGES = %w[
 ].map { |path| ORIGIN + path }.freeze
 
 # Only these explicitly linked files are outside the local Pages build.
-PROJECT_FILES = %w[
-  /pairing-lab/reader/PairingLab.html
-  /pairing-lab/reader/PairingLab.ipynb
-].map { |path| ORIGIN + path }.freeze
+NOTEBOOKS = {
+  'pairing-lab' => "#{ORIGIN}/pairing-lab/reader/PairingLab.ipynb",
+  'forsee' => "#{ORIGIN}/forsee/MatrixLab.ipynb"
+}.freeze
+PAIRING_FILES = ["#{ORIGIN}/pairing-lab/reader/PairingLab.html", NOTEBOOKS.fetch('pairing-lab')].freeze
+PROJECT_FILES = (PAIRING_FILES + NOTEBOOKS.values).uniq.freeze
 LEE_YANG = '/publications/lee-yang-fermions/'
 
 def meta(doc, name)
@@ -190,21 +192,49 @@ expected_sections.each_with_index do |(key, section), i|
     errors << "Guide DOI or PDF differs from the bibliography for #{key}"
   end
 end
+publications.css('#paper-list [data-topics]').each do |paper|
+  key = paper['id']
+  button = paper.at_css('.links button.bibtex')
+  citation = paper.at_css('div.bibtex[hidden]')
+  unless button&.at_css('img[src="/assets/img/publication-buttons/bib.svg"]') && citation &&
+         button['aria-controls'] == citation['id'] && citation.at_css('code')&.text&.include?("{#{key},")
+    errors << "Missing or mismatched BibTeX control for #{key}"
+  end
+  paper.css('.links a[href^="https://doi.org/"]').each do |link|
+    errors << "Missing DOI badge for #{key}" unless link.at_css('img[src="/assets/img/publication-buttons/doi.svg"]')
+  end
+  paper.css('.links a').each do |link|
+    href = link['href'].to_s
+    icon = if href.end_with?('.ipynb')
+             'notebook'
+           elsif href.start_with?('https://github.com/')
+             'code'
+           elsif href.end_with?('.pdf') || link['aria-label'].to_s.split(':', 2).first.to_s.include?('PDF')
+             'pdf'
+           end
+    next unless icon
+
+    errors << "Missing #{icon} icon for #{key}" unless link.at_css("img[src='/assets/img/publication-buttons/#{icon}.svg']")
+  end
+end
 badges = {
   'pairing-lab' => %w[sao2026pairing sao2026semidefinite sao2026circle sao2026curvature],
   'forsee' => %w[sao2026rounding sao2026nuclearnorm sao2026secondmoment sao2026contraction]
 }
 badges.each do |project, keys|
   keys.each do |key|
-    first = publications.at_css("##{key} .links a")
+    first = publications.at_css("##{key} .links > :first-child")
     unless first && first['class'].to_s.split.include?('lean-badge-btn') && first['href'] == "#{ORIGIN}/#{project}/" &&
-           first.at_css('img[src="/assets/img/lean-badge.png"]')
+           first.at_css('img[src="/assets/img/publication-buttons/lean-verified.svg"]')
       errors << "Expected #{project} badge first for #{key}"
+    end
+    unless publications.at_css("##{key} .links a[download][href='#{NOTEBOOKS.fetch(project)}']")
+      errors << "Missing #{project} notebook download for #{key}"
     end
   end
 end
 errors << 'Paper 5 is outside PairingLab' if publications.at_css('#sao2026monotonicity .lean-badge-btn')
-PROJECT_FILES.each do |url|
+PAIRING_FILES.each do |url|
   errors << "Guide missing #{url}" unless guide.at_css("a[href='#{url}']")
 end
 
