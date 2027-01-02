@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Staff Scientist at <a href="https://www.ornl.gov/staff-profile/piyush-k-sao">Oak Ridge National Laboratory</a>
+subtitle: Algorithms, Machine Learning Stability, and Mathematical Physics
 
 profile:
   align: right
@@ -10,6 +10,7 @@ profile:
   alt: Portrait of Piyush K. Sao
   image_circular: false
   more_info: >
+    <p>Staff Scientist, CSMD · ORNL</p>
     <p>1 Bethel Valley Rd</p>
     <p>Oak Ridge, TN 37830</p>
 
@@ -18,25 +19,86 @@ selected_papers: true
 social: true
 ---
 
-I design parallel algorithms and lead the effort to scale them to thousands of GPUs. How much data must processors exchange to solve a large system of equations? I use mathematical bounds on that communication to design [sparse solvers]({{ '/projects/2_superlu/' | relative_url }}) that move less data.
+<p class="home-thesis">
+  I study the algebraic and analytic structure behind hard computational and physical systems, translating exact mathematical insight into both rigorous
+  proofs and leadership-scale software.
+</p>
 
-I led development and scaling of the [shortest-path solver]({{ '/projects/6_knowledgegraphs/' | relative_url }}) used in two ACM Gordon Bell Prize finalist projects. By overlapping communication with computation, we kept GPUs working while data moved between nodes. On Frontier, the solver sustained **1.004 exaflops** across 9,200 nodes.
+Deep mathematical structure and hardware-level execution rarely live in the same workflow. I work directly at their intersection. Whether diagnosing why a neural network destabilizes mid-training, removing communication bottlenecks across ten thousand GPUs, or proving finite-temperature phase behavior in a quantum lattice, I isolate the underlying operator or complex-analytic mechanism first and build exact methods from there.
 
-<div class="frontier-highlight" markdown="1">
-## Frontier takes first place in Graph500
+I conduct this research in the [Computer Science and Mathematics Division](https://www.ornl.gov/division/csmd) at [Oak Ridge National Laboratory](https://www.ornl.gov/staff-profile/piyush-k-sao), following my PhD at [Georgia Tech](https://cse.gatech.edu/). Looking ahead, my work focuses on closing the gap between provable mathematical guarantees and large-scale execution for next-generation AI and scientific computing.
 
-I led the end-to-end algorithm and implementation behind Frontier’s breadth-first search—from random number generation to distributed sparse collectives and GPU kernels. In collaboration with Hao Lu and Mike Matheson, we scaled the Graph500 submission across 9,856 nodes to **757.6 trillion edge traversals per second**, taking first place worldwide in November 2026.
+<section class="home-section" aria-labelledby="research-pillars-heading">
+  <h2 id="research-pillars-heading">Research Pillars</h2>
+  <div class="research-pillars">
+    <div class="pillar-card">
+      <h3>Extreme-Scale Numerical Algorithms &amp; HPC</h3>
+      <p>
+        Data movement, not raw arithmetic, limits modern supercomputers. I design
+        <a href="{{ '/projects/2_superlu/' | relative_url }}">communication-avoiding sparse solvers</a>, exact matrix kernels, and
+        <a href="{{ '/projects/6_knowledgegraphs/' | relative_url }}">distributed graph algorithms</a> matched to real hardware hierarchies, from
+        single-GPU registers to nearly ten thousand nodes. These methods turn network- and memory-bound workloads into scalable scientific tools.
+      </p>
+    </div>
+    <div class="pillar-card">
+      <h3>Analytic Foundations of Machine Learning</h3>
+      <p>
+        Modern training pipelines often fail in ways that standard real-valued optimization theory cannot predict. I apply complex analysis and exact
+        algebraic decompositions to locate the <a href="https://piyushsao.org/ghosts-of-softmax/">singularities behind training collapse</a>,
+        gradient instability, and <a href="{{ '/publications/amplitude-decoupling/' | relative_url }}">ill-conditioned kernel evaluations</a>.
+        Removing these pathologies at their mathematical source yields faster, more reliable training without fragile tuning.
+      </p>
+    </div>
+    <div class="pillar-card">
+      <h3>Mathematical Physics &amp; Spectral Theory</h3>
+      <p>
+        Strongly correlated quantum systems resist brute-force simulation because their phase behavior depends on subtle finite-temperature spectral
+        properties. I develop <a href="https://piyushsao.org/ramanujan-pairing/">resolvent certificates, spectral bounds</a>, and
+        <a href="{{ '/publications/lee-yang-fermions/' | relative_url }}">complex-plane zero theorems</a> to establish pairing and phase order
+        rigorously, providing analytical ground truth where numerical approximations break down.
+      </p>
+    </div>
+  </div>
+</section>
 
-{% include frontier_links.liquid %} · [Official results]({{ site.data.frontier.results }})
+<section class="home-section" aria-labelledby="selected-impact-heading">
+  <h2 id="selected-impact-heading">Selected Impact</h2>
+  <ul class="impact-list">
+    <li>
+      <strong>#1 World Record, Graph500 (Nov 2026):</strong> Led the algorithm design and implementation behind Frontier's 757,616 GTEPS BFS record
+      (nearly double the previous top score), partnering with OLCF's Hao Lu and Mike Matheson on exascale benchmarking and official submission.
+      ({% include frontier_links.liquid %} · <a href="{{ site.data.frontier.results }}">Official results</a>)
+    </li>
+    <li>
+      <strong>SIAM SIAG/Supercomputing Best Paper Prize (2022):</strong> First-authored the prize-winning 3D communication-avoiding sparse LU
+      algorithm in <a href="{{ '/projects/2_superlu/' | relative_url }}"><code>SuperLU_DIST</code></a> (with Xiaoye S. Li and Richard Vuduc),
+      delivering up to 27× speedups over prior 2D solvers across production scientific codes.
+    </li>
+    <li>
+      <strong>2× ACM Gordon Bell Prize Finalist:</strong> Contributed extreme-scale
+      <a href="{{ '/projects/6_knowledgegraphs/' | relative_url }}">all-pairs shortest-path solvers</a> scaling to 7M+ vertex pairwise computations on
+      Summit and Frontier.
+    </li>
+    <li>
+      <strong>Quantum Many-Body Physics:</strong> Proved a
+      <a href="{{ '/publications/lee-yang-fermions/' | relative_url }}">pairing-source Lee–Yang theorem</a> for the attractive Hubbard model—resolving
+      a fermionic Lee–Yang problem open for 50 years—alongside a
+      <a href="{{ '/projects/11_ramanujan_pairing/' | relative_url }}">sufficient spectral condition</a> for finite-temperature pairing order
+      <em>(preprints, 2026)</em>.
+    </li>
+    <li>
+      <strong>Machine Learning Stability (NeurIPS 2026 &amp; <em>Ghosts of Softmax</em>):</strong> Derived
+      <a href="{{ '/publications/amplitude-decoupling/' | relative_url }}">exact pole-canceling amplitude decoupling</a> for evaluation-efficient
+      Gaussian process training (NeurIPS 2026) and identified the
+      <a href="https://piyushsao.org/ghosts-of-softmax/">complex ghost singularities</a> behind stability limits in softmax cross-entropy.
+    </li>
+  </ul>
+</section>
 
-</div>
-
-At ORNL’s [Computer Science and Mathematics Division](https://www.ornl.gov/division/csmd), I work on sparse linear algebra, graph algorithms and [machine learning optimization]({{ '/publications/amplitude-decoupling/' | relative_url }}). My algorithms are part of [SuperLU_DIST]({{ '/projects/2_superlu/' | relative_url }}) and [ArborX]({{ '/projects/3_arborx/' | relative_url }}).
-
-I also study [the mathematics of superconductivity]({{ '/projects/10_leeyang/' | relative_url }}). In a family of finite models, I classified which pairing fields keep all the zeros of the partition function on the imaginary axis. I then constructed a [counterexample]({{ '/publications/lee-yang-fermions/#monotonicity-counterexample' | relative_url }}) showing why that property alone cannot guarantee a stronger response to cooling.
-
-I studied at [IIT Madras](https://www.iitm.ac.in/) and earned my PhD at [Georgia Tech](https://cse.gatech.edu/), where I worked with [Richard Vuduc](https://vuduc.org/) in the [HPC Garage](https://hpcgarage.org/).
-
-[Publications]({{ '/publications/' | relative_url }}) · [CV and résumé]({{ '/cv/' | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.scholar_userid }})
+<p class="home-links">
+  <a href="{{ '/publications/' | relative_url }}">Publications</a> · <a href="{{ '/projects/' | relative_url }}">Projects</a> ·
+  <a href="{{ '/cv/' | relative_url }}">CV and résumé</a> ·
+  <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+</p>
 
 Email me at [{{ site.email }}](mailto:{{ site.email | encode_email }}) or [{{ site.ornl_email }}](mailto:{{ site.ornl_email | encode_email }}).

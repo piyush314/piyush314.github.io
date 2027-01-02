@@ -3,14 +3,15 @@
 # -----------------------------------------------------------------------------
 
 title: Piyush K. Sao
-seo_title: "Piyush K. Sao — Staff Scientist at ORNL | HPC, Graphs & ML"
+seo_title: "Piyush K. Sao — ORNL | Algorithms, ML Stability & Mathematical Physics"
 first_name: Piyush
 middle_name: K.
 last_name: Sao
 email: piyush@piyushsao.org
 ornl_email: saopk@ornl.gov
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Piyush K. Sao, staff scientist at Oak Ridge National Laboratory. Research on exascale graph search, sparse linear algebra and machine learning.
+  Piyush K. Sao, staff scientist at Oak Ridge National Laboratory. Research on extreme-scale numerical algorithms, machine learning stability, and
+  mathematical physics.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
