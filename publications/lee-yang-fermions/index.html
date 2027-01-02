@@ -39,7 +39,7 @@
             "name": "Lee–Yang Zeros for Superconducting Fermions in Attractive Hubbard Models",
             "description": "Explore five Lee–Yang preprints through five interactive labs on Hubbard Fock-space matrices, pairing fields, measurement zeros and cooling in finite fermion systems. See what PairingLab verifies.",
             "inLanguage": "en",
-            "dateModified": "2027-01-01",
+            "dateModified": "2027-01-02",
             "about": [
               "Condensed Matter Physics",
               "Superconductivity",
@@ -627,6 +627,40 @@
         font-style: italic;
         color: var(--muted);
         max-width: 68ch;
+      }
+
+      /* Collapsible Lean 4 Theorem Map */
+      details.lean-map {
+        margin-top: 1.15rem;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.62rem 0.9rem;
+        font-family: var(--font-head);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      details.lean-map summary {
+        cursor: pointer;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--data-3);
+      }
+      details.lean-map ul {
+        margin: 0.65rem 0 0.15rem;
+        padding-left: 1.1rem;
+        display: grid;
+        gap: 0.35rem;
+        line-height: 1.48;
+      }
+      details.lean-map li {
+        color: #273539;
+      }
+      details.lean-map code {
+        font-size: 0.88em;
       }
 
       /* Interactive Lab Frame */
@@ -1353,8 +1387,8 @@
 
         <p class="hero-lead">
           What can the zeros of a function tell us about superconductivity? In a finite lattice of electrons, a pairing field can create or remove a
-          pair. When we let the field take complex values, the partition function can vanish. The locations of those zeros constrain how the system
-          responds to a real field.
+          pair. Allowing that field to take complex values causes the partition function to vanish at specific points, and the locations of those
+          zeros constrain how the system responds to a real field.
         </p>
         <div class="prose" style="margin-bottom: 1.35rem">
           <p>
@@ -1364,13 +1398,13 @@
             <strong>The eigenvalues must all be nonnegative or all be nonpositive.</strong>
           </p>
           <p>
-            Does that geometry also guarantee a stronger response as the system cools? I constructed a counterexample in which every zero stays on the
-            axis while the scaled response falls. <a href="#lab-cooling">Try the cooling experiment</a> or start with
-            <a href="#lab-atom">one atom</a> below.
+            Does that geometry also guarantee stronger pairing as the system cools? Not by itself: I constructed a counterexample in which every zero
+            stays on the imaginary axis while the scaled polarization $\beta\langle M\rangle$ falls.
+            <a href="#lab-cooling">Try the cooling experiment</a> or start with <a href="#lab-atom">one atom</a> below.
           </p>
           <p>
             Five interactive labs accompany the five preprints—including a <a href="#lab-fock">two-site Fock-space matrix explorer</a> for $U$, $M$,
-            and $K$. <a href="#lean-verification">PairingLab</a> checks selected arguments in Papers 1–4. Paper 5 gives a separate analytic proof.
+            and $K$. <a href="#lean-verification">PairingLab</a> checks selected arguments in Papers 1–4; Paper 5 gives a separate analytic proof.
           </p>
         </div>
         <div class="hero-meta">
@@ -1447,16 +1481,22 @@
               escaping off the imaginary $h$-axis.
             </p>
             <p>
-              <strong>The challenge on a lattice is that hopping and local pairing need not commute.</strong> On any finite lattice with Hermitian
-              up-spin hopping $K$, time-reversal-conjugate down-spin hopping $\overline{K}$, arbitrary real chemical potentials, and nonnegative
-              onsite attractions $U_i \ge 0$, the proof splits cleanly into two steps:
+              <strong>The lattice theorem extends this geometry to any finite attractive Hubbard system.</strong> Consider any finite lattice with
+              Hermitian up-spin hopping $K$, time-reversal-conjugate down-spin hopping $\overline{K}$, arbitrary real chemical potentials, and
+              nonnegative onsite attractions $U_i \ge 0$. The partition function $Z_\beta(\mathbf{h})$ cannot vanish whenever all local pairing fields
+              satisfy $\operatorname{Re} h_i &gt; 0$ or whenever all satisfy $\operatorname{Re} h_i &lt; 0$. For a uniform pairing field $h$, every zero
+              therefore lies strictly on the imaginary axis $\operatorname{Re} h = 0$.
             </p>
             <p>
-              First, a particle–hole rotation converts the non-interacting ($U_i = 0$) Fock-space trace into a Bogoliubov–de Gennes determinant
-              $\det(I + T)$ (<code>Second.trace_exp</code>). Under the indefinite Hermitian form $G = \begin{pmatrix} 0 &amp; I \\ I &amp; 0 \end{pmatrix}$,
-              kinetic hopping preserves $Q(v) = v^\dagger G v$ exactly (<code>Flow.kinetic</code>) while any pairing field with $\operatorname{Re} h_i
-              &gt; 0$ strictly increases $Q(v)$ (<code>Flow.source</code>). No unit-modulus eigenvalue—in particular, no $-1$—can survive a strict
-              increase of $Q$, so $\det(I + T)$ never vanishes in the right half-plane.
+              <strong>The difficulty on a lattice is that hopping and local pairing do not commute.</strong> To bridge from one site to a general
+              lattice, I split the proof into two steps.
+            </p>
+            <p>
+              First, I apply a particle–hole rotation that turns the non-interacting ($U_i = 0$) Fock-space trace into a Bogoliubov–de Gennes
+              determinant $\det(I + T)$. Under the indefinite Hermitian form $G = \begin{pmatrix} 0 &amp; I \\ I &amp; 0 \end{pmatrix}$, kinetic hopping
+              preserves $Q(v) = v^\dagger G v$ exactly, whereas any pairing field with $\operatorname{Re} h_i &gt; 0$ strictly increases $Q(v)$. No
+              unit-modulus eigenvalue—in particular, no $-1$—can survive a strict increase of $Q$, so $\det(I + T)$ never vanishes in the right
+              half-plane.
             </p>
             <p>
               Second, turning on onsite attraction $U_i \ge 0$ multiplies the middle coefficient of each local quadratic slice $A + Bw + Cw^2$ (in
@@ -1468,12 +1508,31 @@
               $$\begin{gathered}|1-su|^2-|s-u|^2 \\ = (1-s^2)(1-|u|^2) \ge 0, \\ 0 \le s \le 1,\quad |u| \le 1.\end{gathered}$$
             </div>
             <p>
-              Because the top-degree coefficient remains nonzero (<code>Second.top_nonzero</code>), iterating this reflection across every site and
-              Trotter slice and taking the locally uniform limit via Hurwitz's theorem (<code>Limit.hurwitz_convex</code>) proves that
-              $Z_\beta(\mathbf{h}) \ne 0$ whenever all $\operatorname{Re} h_i$ share the same strict sign (<code>Spin.thermal_onsite</code>). For a
-              uniform field, every zero sits on $\operatorname{Re} h = 0$ (<code>Spin.onsite_axis</code>), and the same transfer machinery yields a
-              zero-free spin-fugacity annulus and a lower bound on the fermion-parity gap (<code>Spin.parity_gap</code>).
+              Because the top-degree coefficient remains nonzero, iterating this quadratic reflection across every site and Trotter slice preserves
+              zero exclusion at every finite discretization. Taking the locally uniform limit via Hurwitz's theorem proves the full lattice theorem,
+              and the same transfer machinery yields a zero-free spin-fugacity annulus and a lower bound on the fermion-parity gap.
             </p>
+            <details class="lean-map">
+              <summary>Lean 4 theorem map · Act I (PairingLab)</summary>
+              <ul>
+                <li>
+                  <code>Atom.cleared</code>, <code>Atom.axis</code>, <code>Atom.failure</code>, <code>Atom.sharpness</code> — single-site polynomial,
+                  zero loci, and sharp $\pi/2$ limit.
+                </li>
+                <li>
+                  <code>Second.trace_exp</code>, <code>Flow.kinetic</code>, <code>Flow.source</code> — particle–hole BdG determinant and
+                  indefinite-form monotonicity.
+                </li>
+                <li>
+                  <code>Disk.quadratic</code>, <code>Second.top_nonzero</code>, <code>Limit.hurwitz_convex</code> — local quadratic squeeze and
+                  locally uniform Trotter limit.
+                </li>
+                <li>
+                  <code>Spin.thermal_onsite</code>, <code>Spin.onsite_axis</code>, <code>Spin.parity_gap</code> — lattice half-plane zero exclusion,
+                  imaginary-axis law, and parity-gap bound.
+                </li>
+              </ul>
+            </details>
           </div>
 
           <!-- LAB 1 -->
@@ -1520,8 +1579,8 @@
               <div class="readout-grid" id="atomStats" aria-live="polite"></div>
               <p class="lab-note">
                 At $U = 0$ ($q = 1$), the conjugate roots collide at $z = -1$ ($h = \pm i\pi/\beta$). As $\beta U \to \infty$, the scaled first zero
-                $y_1 \sqrt{\kappa_2}$ tightens monotonically toward the sharp atomic constant $\pi / 2 \approx 1.5708$ (<code>Atom.sharpness</code>).
-                Only the nearest field zeros appear. Their copies repeat vertically with period $2\pi i/\beta$.
+                $y_1 \sqrt{\kappa_2}$ tightens monotonically toward the sharp atomic constant $\pi / 2 \approx 1.5708$. Only the nearest field zeros
+                appear; their copies repeat vertically with period $2\pi i/\beta$.
               </p>
               <p class="lab-sources">
                 <a href="https://zenodo.org/records/22776588/files/main.pdf#page=8" rel="external nofollow noopener" target="_blank">Paper 1, equation (11)</a> ·
@@ -1694,13 +1753,13 @@
             <p>
               Real superconductors rarely live in a uniform local field alone: extended <em>s</em>-wave, bond-centered, or sign-changing pairing
               probes couple sites $i$ and $j$ through a real symmetric source matrix $A$. For one lucky free Hamiltonian that commutes with $A$ ($KA =
-              AK$), even an indefinite matrix with both positive and negative eigenvalues still produces purely imaginary Lee–Yang zeros
-              (<code>Spin.commuting_free</code>). Does that immunity hold across general hopping geometries?
+              AK$), even an indefinite matrix with both positive and negative eigenvalues still produces purely imaginary Lee–Yang zeros. Does that
+              immunity survive general hopping geometries?
             </p>
             <p>
-              <strong>Paper 2 settles the classification completely: a real symmetric pairing matrix $A$ retains purely imaginary zeros uniformly over
-                all conjugate-spin hoppings, nonnegative onsite attractions, and positive temperatures if and only if $A$ is positive semidefinite ($A
-                \succeq 0$) or negative semidefinite ($A \preceq 0$).</strong>
+              <strong>Paper 2 settles the classification completely: a real symmetric pairing matrix $A$ keeps every zero on the imaginary axis
+                uniformly over all conjugate-spin hoppings, nonnegative onsite attractions, and positive temperatures if and only if $A$ is positive
+                semidefinite ($A \succeq 0$) or negative semidefinite ($A \preceq 0$).</strong>
             </p>
             <div class="eq-box">
               <span class="eyebrow">Uniform Classification · Spin.classification</span>
@@ -1708,28 +1767,44 @@
               \Rightarrow\ \operatorname{Re} h=0.\end{gathered}$$
             </div>
             <p>
-              Sufficiency regularizes any semidefinite matrix $A \succeq 0$ by $A + \epsilon I \succ 0$, proves zero exclusion throughout the open
-              convex matrix tube $\operatorname{Re}(X) \succ 0$ while keeping the physical interaction basis intact, and lets $\epsilon \downarrow 0$
-              (<code>MatrixSource.axis</code>). Necessity exposes the exact instability mechanism: any indefinite matrix possesses two eigenmodes with
-              opposite signs $a &gt; 0$ and $-b &lt; 0$. Coupling just those two modes by a free hopping amplitude $t$ collapses the Matsubara determinant
-              at frequency $\omega = \pi/\beta$ to a quadratic in $y = h^2$ whose discriminant is
+              To prove sufficiency, I replace any semidefinite matrix $A \succeq 0$ with $A + \epsilon I \succ 0$, prove zero exclusion across the
+              open convex matrix tube $\operatorname{Re}(X) \succ 0$ without disturbing the onsite interaction basis, and take $\epsilon \downarrow
+              0$. To prove necessity, I isolate two eigenmodes of an indefinite matrix with opposite-sign eigenvalues $a &gt; 0$ and $-b &lt; 0$. Coupling
+              just those two modes by a free hopping amplitude $t$ collapses the Matsubara determinant at frequency $\omega = \pi/\beta$ to a
+              quadratic in $y = h^2$ whose discriminant is
             </p>
             <div class="eq-box warn">
               <span class="eyebrow">Two-Mode Mixing Discriminant · Spin.free_failure</span>
               $$\begin{gathered}\Delta = (a+b)^2\omega^2\,d,\\d=(a-b)^2\omega^2 - 4ab t^2.\end{gathered}$$
             </div>
             <p>
-              The moment hopping exceeds the threshold $4 a b t^2 &gt; (a - b)^2 \omega^2$, the discriminant turns negative, the roots $y = h^2$ become
-              non-real, and all four physical zeros $h = \pm \sqrt{y}$ jump off the imaginary axis—and stay off the axis under small perturbations of
-              $K$, $U$, $\beta$, and $A$ (<code>Spin.stable_failure</code>). In particular, every nonzero pure-bond pairing profile (zero diagonal)
-              has trace zero, therefore both signs, and therefore fails uniformly (<code>MatrixSource.pure_bond</code>).
+              Once hopping crosses the threshold $4 a b t^2 &gt; (a - b)^2 \omega^2$, this discriminant turns negative and the roots $y = h^2$ leave the
+              real line. All four physical zeros $h = \pm \sqrt{y}$ then jump off the imaginary axis—and stay off the axis under small perturbations
+              of $K$, $U$, $\beta$, and $A$. In particular, every nonzero pure-bond pairing profile (zero diagonal) has trace zero, so it has
+              eigenvalues of both signs and fails uniformly.
             </p>
             <p>
-              A separate result concerns a <strong>uniform onsite source</strong> with a collinear Zeeman field. For real spin-independent hopping and
-              onsite attractions, Theorem 8.3 confines all zeros to $|\operatorname{Re} h| \le \max_i |b_i|$. A free orbital at zero energy attains
-              the boundary at $\pm b_{\max} \pm i\pi/\beta$ (<code>Spin.spin_strip</code>, <code>Spin.spin_sharp</code>). The lab switches to that
-              example when you choose the Zeeman experiment.
+              A separate result covers a <strong>uniform onsite source</strong> in a collinear Zeeman field. For real spin-independent hopping and
+              onsite attractions, Theorem 8.3 confines all zeros to the vertical strip $|\operatorname{Re} h| \le \max_i |b_i|$, and a free orbital at
+              zero energy attains the boundary at $\pm b_{\max} \pm i\pi/\beta$. Choose the Zeeman mode in the lab to inspect this boundary.
             </p>
+            <details class="lean-map">
+              <summary>Lean 4 theorem map · Act II (PairingLab)</summary>
+              <ul>
+                <li>
+<code>Spin.commuting_free</code> — commuting free-fermion case where indefinite $A$ still has imaginary zeros.</li>
+                <li>
+                  <code>Spin.classification</code>, <code>MatrixSource.axis</code> — semidefinite characterization and $\epsilon \downarrow 0$ tube
+                  limit.
+                </li>
+                <li>
+                  <code>Spin.free_failure</code>, <code>Spin.stable_failure</code>, <code>MatrixSource.pure_bond</code> — two-mode mixing failure,
+                  perturbation stability, and pure-bond corollary.
+                </li>
+                <li>
+<code>Spin.spin_strip</code>, <code>Spin.spin_sharp</code> — sharp Zeeman strip $|\operatorname{Re} h| \le \max_i |b_i|$.</li>
+              </ul>
+            </details>
           </div>
 
           <!-- LAB 2 -->
@@ -1806,29 +1881,35 @@
         <div class="two-col">
           <div class="prose">
             <p>
-              In quantum statistical mechanics, applying a static field $h$ inside the Gibbs exponential produces a different response from measuring
-              $M$ directly in the unperturbed state. Writing the dimensionless strength $s = \beta h$ puts both generating functions in the same
-              coordinates:
+              In quantum statistical mechanics, applying a static pairing field $h$ inside the Gibbs exponential gives a different generating function
+              from measuring $M$ directly in the unperturbed state. Using the dimensionless strength $s = \beta h$ puts both generating functions in
+              the same coordinates:
             </p>
             <div class="eq-box">
-              <span class="eyebrow">Thermal Response vs. Equal-Time Measurement</span>
+              <span class="eyebrow">Thermal vs. Equal-Time Generating Functions</span>
               $$\begin{aligned}\Phi_{\mathrm{th}}(s) &amp;= \frac{\operatorname{Tr} e^{-\beta H + s M}}{\operatorname{Tr} e^{-\beta H}},\\[6pt]
               \Phi_{\mathrm{eq}}(s) &amp;= \frac{\operatorname{Tr}\!\left(e^{-\beta H} e^{s M}\right)}{\operatorname{Tr} e^{-\beta H}}.\end{aligned}$$
             </div>
             <p>
-              When $H$ and $M$ fail to commute, the second derivatives can differ. The Duhamel–Harris inequality bounds the difference by $0 \le
-              \langle M^2\rangle_\beta - D \le \frac{\beta}{12}\langle [M, [H, M]]\rangle_\beta$ (<code>Duhamel.harris</code>). Yet the imaginary-axis
-              theorem transfers directly to equal-time measurements through a <strong>shrinking-pulse limit</strong>: pack a total source area $s$
-              into an imaginary-time window of width $\epsilon \to 0$ on top of a vanishing positive baseline $\eta = \epsilon/\beta^2$. The two-block
-              product converges locally uniformly to $e^{-\beta H} e^{s M}$, forcing every root of the degree-$2n$ measurement polynomial $P(z) = z^n
-              \langle e^{(\log z) M}\rangle_\beta = \sum_{k=-n}^{n} p_k z^{n+k}$ strictly onto the
-              <strong>unit circle $|z| = 1$</strong> (<code>Spin.angles</code>, <code>Measure.hubbard_circle</code>), even with attractive
-              pair-quadrature bonds $-J_{ij} M_i M_j$ ($J_{ij} \ge 0$).
+              When $H$ and $M$ do not commute, the second derivatives at $s = 0$ can differ: $\Phi_{\mathrm{eq}}$ yields the
+              <strong>equal-time pairing variance</strong> $\langle M^2\rangle_\beta$, whereas $\Phi_{\mathrm{th}}$ yields the
+              <strong>scaled thermal curvature</strong> $D = \partial_s^2 \log \Phi_{\mathrm{th}}(0) = \kappa_2 / \beta^2$. The Duhamel–Harris
+              inequality bounds their gap by $0 \le \langle M^2\rangle_\beta - D \le \frac{\beta}{12}\langle [M, [H, M]]\rangle_\beta$.
+            </p>
+            <p>
+              Even so, the imaginary-axis theorem transfers directly to equal-time measurements through a <strong>shrinking-pulse limit</strong>.
+              Concentrate the pairing field into an imaginary-time window of width $\epsilon \to 0$ while holding its integrated strength $s$ fixed,
+              on top of a vanishing positive baseline $\eta = \epsilon/\beta^2$. As the pulse narrows, the two-block evolution approaches
+              $e^{-\beta H} e^{s M}$ locally uniformly. Taking the normalized trace gives $\Phi_{\mathrm{eq}}(s)$; setting $z = e^s$ and multiplying
+              by $z^n$ to clear negative powers then defines the degree-$2n$ measurement polynomial $P(z) = z^n \langle e^{(\log z) M}\rangle_\beta =
+              \sum_{k=-n}^{n} p_k z^{n+k}$. Under the stated assumptions, all $2n$ zeros lie strictly on the
+              <strong>unit circle $|z| = 1$</strong>—and this circle law persists even with attractive pair-quadrature bonds $-J_{ij} M_i M_j$
+              ($J_{ij} \ge 0$).
             </p>
             <p>
               <strong>A single angle bounds the size of the pairing fluctuations.</strong> Let $e^{\pm i\theta_1}$ be the pair of zeros nearest $z =
-              1$. Averaging an elementary cosine inequality yields a sharp lower bound, while comparing the tilted mean and variance gives an upper
-              bound whose optimal constant is still unknown (<code>Spin.first_angle</code>):
+              1$. Averaging an elementary cosine inequality yields a sharp lower bound on $\langle M^2\rangle_\beta$, while comparing the tilted mean
+              and variance gives an upper bound whose optimal constant remains open:
             </p>
             <div class="eq-box">
               <span class="eyebrow">First-Angle Pair-Order Brackets · Spin.first_angle &amp; Spin.pair_order</span>
@@ -1836,19 +1917,36 @@
             </div>
             <p>
               For any charge-conserving Gibbs state, writing $P = \sum_i c_{i\downarrow} c_{i\uparrow}$ gives $\langle M^2 \rangle = 2\langle
-              P^\dagger P \rangle + n - \langle N \rangle$. Dividing by $n^2$ immediately proves that macroscopic off-diagonal long-range pair order
-              ($\liminf_n \langle P^\dagger P \rangle_{\beta_n} / n^2 &gt; 0$) is <strong>strictly equivalent</strong> to the closest zero pinching $z =
-              1$ at the $1/n$ scale ($\limsup_n n \theta_1^{(n)} &lt; \infty$, <code>Measure.Volume.pairOrder_macroscopic</code>). This equivalence holds
-              for arbitrary hopping geometry and positive finite $\beta_n$ under the stated symmetry. With quadrature couplings that break charge
-              conservation, the angle still tests fluctuations. Inferring pair order in both directions needs the extra condition
-              $\operatorname{Re}\langle P^2\rangle=0$ (Corollary 5.2).
+              P^\dagger P \rangle + n - \langle N \rangle$. Dividing by $n^2$ proves that macroscopic off-diagonal long-range pair order ($\liminf_n
+              \langle P^\dagger P \rangle_{\beta_n} / n^2 &gt; 0$) is <strong>strictly equivalent</strong> to the closest zero pinching $z = 1$ at the
+              $1/n$ scale ($\limsup_n n \theta_1^{(n)} &lt; \infty$). This equivalence holds for arbitrary hopping geometry and positive finite $\beta_n$
+              under the stated symmetry; when pair-quadrature bonds break charge conservation, $\theta_1$ still bounds $\langle M^2\rangle_\beta$,
+              while inferring pair order in both directions requires $\operatorname{Re}\langle P^2\rangle = 0$ (Corollary 5.2).
             </p>
             <p>
-              Better still, pairing conjugate roots into $a_j = 1 - \cos\theta_j$ expresses $\Phi_{\mathrm{eq}}(s) = \prod_{j=1}^n (1 + (\cosh s -
-              1)/a_j)$. The first $n$ even cumulants of $M$ form an invertible triangular linear system for the power sums $S_r = \sum_j a_j^{-r}$,
-              recovering the entire zero multiset and measurement probability law via Newton's identities (<code>Circle.analytic_angles</code>)—while
-              also revealing how tiny rounding errors split degenerate roots!
+              Pairing conjugate roots via $a_j = 1 - \cos\theta_j$ expresses $\Phi_{\mathrm{eq}}(s) = \prod_{j=1}^n (1 + (\cosh s - 1)/a_j)$. The
+              first $n$ even cumulants of $M$ then form an invertible triangular linear system for the power sums $S_r = \sum_j a_j^{-r}$, allowing
+              Newton's identities to recover the entire zero multiset and measurement distribution—while also exposing how tiny rounding errors split
+              degenerate roots.
             </p>
+            <details class="lean-map">
+              <summary>Lean 4 theorem map · Act III (PairingLab)</summary>
+              <ul>
+                <li>
+                  <code>Duhamel.harris</code> — commutator bound between equal-time variance $\langle M^2\rangle_\beta$ and scaled thermal curvature
+                  $\kappa_2/\beta^2$.
+                </li>
+                <li>
+                  <code>Spin.angles</code>, <code>Measure.hubbard_circle</code> — unit-circle law for the degree-$2n$ measurement polynomial $P(z)$.
+                </li>
+                <li>
+                  <code>Spin.first_angle</code>, <code>Spin.pair_order</code>, <code>Measure.Volume.pairOrder_macroscopic</code> — first-angle
+                  brackets and macroscopic pair-order equivalence.
+                </li>
+                <li>
+<code>Circle.analytic_angles</code> — recovery of the zero angles and distribution from the first $n$ even cumulants.</li>
+              </ul>
+            </details>
           </div>
 
           <!-- LAB 3 -->
@@ -1897,8 +1995,9 @@
               </div>
               <div class="readout-grid" id="circStats" aria-live="polite"></div>
               <p class="lab-note">
-                The first three examples use $\beta=\ln 2$. In this two-site model a detuning $\Delta$ at site 1 competes with a bond $-J M_1 M_2$.
-                Compare the variance of a direct measurement with the response to a static field. The model is worked out in the
+                The first three presets use $\beta = \ln 2$. In this two-site model, a detuning $\Delta$ at site 1 competes with a pair-quadrature
+                bond $-J M_1 M_2$. Compare the equal-time pairing variance $\langle M^2\rangle_\beta$ with the scaled thermal curvature
+                $\kappa_2/\beta^2$. The model is worked out in the
                 <a href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">PairingLab reader, section 5</a>.
               </p>
               <p class="lab-sources">
@@ -1921,22 +2020,23 @@
           <span class="eyebrow">Act IV · Paper 4 (Zenodo 22801773) · Selected results in PairingLab</span>
           <h2>Certifying All-Temperature Cooling Growth with Finite Arithmetic</h2>
           <p class="act-sub">
-            For certain models we can prove a positive slope over the entire temperature range by combining finitely many exact comparisons with a
-            bound on all the remaining terms. <a href="#lab-cooling" id="openDimer">Explore the dimer in Lab 4</a>.
+            For certain models, I prove a positive cooling slope over the entire temperature range by combining finitely many exact comparisons with
+            an explicit tail bound. <a href="#lab-cooling" id="openDimer">Explore the dimer in Lab 4</a>.
           </p>
         </div>
 
         <div class="prose" style="max-width: 74ch">
           <p>
-            Consider the thermal pairing-source curvature $\kappa_2(\beta) = \partial_h^2 \log \operatorname{Tr} e^{-\beta(H - h M)}|_{h=0}$, which
-            equals $\beta$ times the physical pairing susceptibility. Sampling finitely many temperatures cannot establish strict growth over the
-            entire interval. Paper 4 gives a sufficient condition that can be checked with finite data.
+            Consider the <strong>zero-field pairing-source curvature</strong> $\kappa_2(\beta) = \partial_h^2 \log \operatorname{Tr} e^{-\beta(H - h
+            M)}|_{h=0}$, which equals $\beta$ times the <strong>physical pairing susceptibility</strong> $\kappa_2/\beta$. Sampling finitely many
+            temperatures cannot establish strict growth across all $\beta &gt; 0$, so in Paper 4 I derive a sufficient criterion that reduces
+            all-temperature monotonicity to finite arithmetic.
           </p>
           <p>
-            Shift the Hamiltonian into a positive semidefinite operator $A = cI - H \succeq 0$ (the scalar shift cancels identically in $\kappa_2$).
-            Under source reversal, the Taylor series of numerator $\mathcal{N}(\beta)$ and partition function $\mathcal{Z}(\beta)$ have purely
+            I shift the Hamiltonian into a positive semidefinite operator $A = cI - H \succeq 0$ (the scalar shift cancels identically in $\kappa_2$).
+            Under source reversal, the Taylor series of the numerator $\mathcal{N}(\beta)$ and partition function $\mathcal{Z}(\beta)$ have
             nonnegative coefficients $n_k$ and $z_k = \operatorname{Tr}(A^k)/k!$. Writing the ratios $\rho_k = n_k / z_k$ and positive weights $w_k =
-            z_k \beta^k$ yields an exact algebraic identity (<code>Thermal.coefficientCriterion</code>):
+            z_k \beta^k$ gives an exact algebraic identity:
           </p>
           <div class="eq-box">
             <span class="eyebrow">All-Temperature Monotonicity Identity · Thermal.coefficientCriterion</span>
@@ -1944,10 +2044,10 @@
             \rho_j)\,w_i w_j.\end{gathered}$$
           </div>
           <p>
-            If the ratios are nondecreasing, each term is nonnegative. A strict comparison between two positive-weight indices then makes the
-            derivative positive for every $\beta&gt;0$. For a simple ground state coupled by $M$ to an excited state, the paper bounds the deviation from
-            a line, $|\rho_k-k\sigma|\le B_k$. Once the spectral tail is decreasing and $B_K+B_{K+1}&lt;\sigma$, every increment beyond the cutoff is
-            positive. This leaves a finite set of exact comparisons (<code>Thermal.spectral_certificate</code>).
+            If the ratios $\rho_k$ are nondecreasing, every term in the sum is nonnegative, and a single strict inequality between two
+            positive-weight indices forces $\kappa_2'(\beta) &gt; 0$ for all $\beta &gt; 0$. When a simple ground state couples via $M$ to an excited state,
+            I bound the deviation from linear growth by $|\rho_k - k\sigma| \le B_k$. Once the spectral tail decreases and satisfies $B_K + B_{K+1} &lt;
+            \sigma$, every ratio step beyond $K$ is automatically positive—leaving only finitely many exact comparisons up to $K$.
           </p>
         </div>
 
@@ -1957,32 +2057,49 @@
             <b class="big">All $(U, t)$</b>
             <p>
               For uniform attraction at particle-hole symmetry, two ordered quotient recurrences prove $\kappa_2'(\beta) &gt; 0$ for every real hopping
-              $t$, every attraction $U \ge 0$, and every $\beta &gt; 0$ (<code>Dimer.all_coupling</code>). A stability result also covers sufficiently
-              small perturbations of gapped dimer products (<code>Cluster.connected_order</code>).
+              $t$, every attraction $U \ge 0$, and every $\beta &gt; 0$. A stability theorem also covers small perturbations of gapped dimer products.
             </p>
           </div>
           <div class="vcard">
             <span class="eyebrow">256-State Four-Site Chain</span>
             <b class="big">3,199 steps</b>
             <p>
-              At zero chemical potential, hoppings $(7/5, 20, 20)$ and $U = 2$, an 84-degree annihilating polynomial lets Lean certify all $3,199$
-              strict integer comparisons through $K = 3200$ and close the tail with $B_{3200} + B_{3201} &lt; 1/40$
-              (<code>FourSite.curvature_increases</code>).
+              At zero chemical potential, hoppings $(7/5, 20, 20)$, and $U = 2$, an 84-degree annihilating polynomial lets Lean certify all $3,199$
+              strict integer comparisons through $K = 3200$ and close the tail with $B_{3200} + B_{3201} &lt; 1/40$.
             </p>
           </div>
           <div class="vcard">
             <span class="eyebrow">Closed Parameter Rectangle</span>
             <b class="big">$\pm 3 \times 10^{-9}$</b>
             <p>
-              Controlling trace-free row-sum perturbations proves strict all-temperature cooling growth throughout the entire closed rectangle $|t_1 -
-              7/5| \le 3\cdot 10^{-9}$, $|U - 2| \le 3\cdot 10^{-9}$ with $t_2=t_3=20$ and zero chemical potential (<code>FourSite.rectangle</code>).
+              Bounding trace-free row-sum perturbations extends strict all-temperature cooling growth across the closed rectangle $|t_1 - 7/5| \le
+              3\cdot 10^{-9}$, $|U - 2| \le 3\cdot 10^{-9}$ with $t_2 = t_3 = 20$ and zero chemical potential.
             </p>
           </div>
         </div>
 
+        <details class="lean-map" style="max-width: 74ch">
+          <summary>Lean 4 theorem map · Act IV (PairingLab)</summary>
+          <ul>
+            <li>
+              <code>Thermal.coefficientCriterion</code>, <code>Thermal.spectral_certificate</code> — ratio-monotonicity identity and finite cutoff
+              criterion.
+            </li>
+            <li>
+              <code>Dimer.all_coupling</code>, <code>Cluster.connected_order</code> — all-coupling centered dimer monotonicity and perturbed dimer
+              products.
+            </li>
+            <li>
+              <code>FourSite.curvature_increases</code>, <code>FourSite.rectangle</code> — 256-state chain certificate ($K = 3200$) and closed
+              parameter rectangle.
+            </li>
+          </ul>
+        </details>
+
         <p class="handoff">
-          The certificate concerns the curvature at zero field. Does the location of the zeros alone also control the response at a fixed positive
-          field?
+          Paper 4's certificates prove cooling growth for the <strong>zero-field curvature</strong> $\kappa_2(\beta)$. Does having purely
+          imaginary zeros at every temperature also guarantee that the <strong>scaled polarization</strong> $\beta\langle M\rangle_{\beta, h}$ grows
+          under cooling at a fixed positive field $h &gt; 0$?
         </p>
       </section>
 
@@ -1992,21 +2109,21 @@
           <span class="eyebrow">Act V · Paper 5 (Zenodo 22923019) · The Sharp Boundary</span>
           <h2>Why Lee–Yang Zeros Alone Do Not Force Thermal Monotonicity</h2>
           <p class="act-sub">
-            Cooling can strengthen pairing inside the active sector while draining thermal probability into an inert sector even faster—reversing the
-            total response despite purely imaginary zeros at every temperature.
+            Cooling can strengthen pairing inside the active sector while draining thermal probability into an inert sector even faster—driving the
+            total scaled polarization downward despite purely imaginary zeros at every temperature.
           </p>
         </div>
 
         <div class="two-col">
           <div class="prose">
             <p>
-              <strong>Imaginary zeros at every temperature do not guarantee that the scaled polarization $\beta\langle M\rangle$ increases as the system
-                cools.</strong>
+              <strong>Purely imaginary zeros at every temperature do not guarantee that the scaled polarization $\beta\langle M\rangle_{\beta, h}$
+                increases as the system cools.</strong>
             </p>
             <p>
-              In Paper 5, I coupled a single attractive atom to a neutral auxiliary system. The ground state at zero field is unique. Every
-              pairing-source zero lies on the imaginary axis at every positive temperature. At a fixed field $h=1/100$, I used rational bounds to
-              prove that the cooling slope is negative throughout a small interval.
+              In Paper 5, I coupled a single attractive atom to a neutral auxiliary system. The zero-field ground state is unique, and every
+              pairing-source zero lies on the imaginary axis at every positive temperature. Yet at fixed field $h = 1/100$, I used explicit rational
+              bounds to prove that the cooling slope $D_\beta(h)$ is strictly negative throughout a certified interval:
             </p>
             <div class="eq-box warn">
               <span class="eyebrow">Certified Negative Cooling Slope · Zenodo 22923019</span>
@@ -2014,9 +2131,10 @@
               \text{for }\left|\beta - 20 \ln 2\right| \le \frac{1}{100}.\end{gathered}$$
             </div>
             <p>
-              Only the even sector, with zero or two electrons, responds to the pairing field. Let $p_{\mathrm{even}}$ be its probability and
-              $R_{\mathrm{even}} = \beta\langle M\rangle_{\mathrm{even}}$ its scaled response. In the odd sector there is one electron and $M=0$. The
-              total scaled response is $p_{\mathrm{even}}R_{\mathrm{even}}$. Differentiating with respect to $\beta$ at fixed $h$ gives two terms.
+              Only the even sector, with zero or two electrons, couples to the pairing field. Let $p_{\mathrm{even}}$ be its thermal probability and
+              $R_{\mathrm{even}} = \beta\langle M\rangle_{\mathrm{even}}$ its scaled polarization. In the odd sector there is one electron and $M =
+              0$, so the total scaled polarization equals $p_{\mathrm{even}} R_{\mathrm{even}}$. Differentiating with respect to $\beta$ at fixed $h$
+              splits the cooling slope into two competing terms:
             </p>
             <div class="eq-box">
               <span class="eyebrow">Sector Derivative Identity</span>
@@ -2024,17 +2142,17 @@
               \underbrace{p'_{\mathrm{even}} R_{\mathrm{even}}}_{\text{shift in probability}}.\end{aligned}$$
             </div>
             <p>
-              The lab uses the paper’s parameters $u=\mu=0.01$, $a=1$ and $b=2$. Set $s=\sqrt{\mu^2+h^2}$ and $q=e^{-\beta u/2}(1+G e^{-\beta b})/(1+G
-              e^{-\beta a})$. The scaled response is $\beta (h/s)\sinh(\beta s)/(\cosh(\beta s)+q)$. Equations (15)–(21) give the slope at fixed $h$.
-              The certificate uses $G=2^{20}$.
+              Lab 4 uses Paper 5's parameters $u = \mu = 0.01$, $a = 1$, and $b = 2$, with $s = \sqrt{\mu^2 + h^2}$ and $q = e^{-\beta
+              u/2}(1 + G e^{-\beta b}) / (1 + G e^{-\beta a})$. In these variables, the total scaled polarization is $\beta (h/s)\sinh(\beta s) /
+              (\cosh(\beta s) + q)$, equations (15)–(21) give the fixed-$h$ slope $D_\beta(h)$, and the certificate sets $G = 2^{20}$.
             </p>
             <p>
-              Throughout the interval near $\beta = 20\ln 2$, cooling <em>does</em> boost pairing inside the even sector. Simultaneously, however,
-              cooling freezes out high-entropy auxiliary excitations in the even sector and shifts enough probability into the inert odd sector to
-              overwhelm that gain and pull total $\beta\langle M\rangle$ downward. Applying the same sector decomposition to a two-site
-              onsite-attraction and exchange family pinpoints the exact zero-field all-temperature monotonicity boundary $J \le 4U / 3$. Any future
-              proof of general thermal monotonicity in Hubbard systems must control both configurational gain and inter-sector redistribution
-              together.
+              Near $\beta = 20\ln 2$, cooling <em>does</em> raise the scaled polarization inside the even sector. At the same time, cooling freezes
+              out high-entropy auxiliary excitations in that sector and drains enough thermal probability into the inert odd sector to overwhelm the
+              intra-sector gain, pulling total $\beta\langle M\rangle_{\beta, h}$ downward. Applying the same sector decomposition to a two-site
+              onsite-attraction and exchange family pinpoints the exact zero-field all-temperature monotonicity boundary $J \le 4U / 3$ for
+              $\kappa_2(\beta)$. Any general proof of thermal monotonicity in Hubbard systems must control both intra-sector gain and inter-sector
+              redistribution together.
             </p>
           </div>
 
@@ -2180,14 +2298,15 @@
 
         <div class="prose" style="max-width: 74ch">
           <p>
-            In finite attractive Hubbard systems, the onsite theorem and the matrix classification tell us which pairing sources keep zeros on the
-            imaginary axis. For equal-time measurements, the closest unit-circle zero bounds the fluctuations and, with charge symmetry, detects
-            macroscopic pair order.
+            In finite attractive Hubbard systems, the onsite theorem and the matrix classification establish which pairing sources keep every zero on
+            the imaginary axis. For equal-time measurements, the closest unit-circle zero bounds the pairing variance $\langle M^2\rangle_\beta$ and,
+            under charge symmetry, detects macroscopic pair order.
           </p>
           <p>
-            Temperature introduces a different question. The curvature increases throughout cooling in the centered dimer and a certified family of
-            four-site chains. At fixed positive field in the auxiliary atom, the active sector responds more strongly as it cools, but loses
-            probability so quickly that the total scaled response falls. The zeros alone cannot determine that balance.
+            Cooling introduces a separate question. The zero-field curvature $\kappa_2(\beta)$ increases at every temperature in the centered dimer
+            and in a certified family of four-site chains. At fixed positive field in the auxiliary atom, however, the active sector's scaled
+            polarization grows under cooling while its thermal probability drops fast enough to pull the total scaled polarization $\beta\langle
+            M\rangle_{\beta, h}$ downward. Zero locations alone cannot determine that balance.
           </p>
         </div>
       </section>
@@ -2198,8 +2317,8 @@
           <span class="eyebrow">Preprints &amp; Resources</span>
           <h2>All Five Papers in the Fermionic Lee–Yang Series</h2>
           <p class="act-sub">
-            Papers 1–4 carry the verified Lean 4 badge linking to <code>PairingLab</code> (1,375 audited statements across 183 modules).
-            Paper 5 gives an analytic counterexample with rational bounds.
+            Papers 1–4 carry the verified Lean 4 badge linking to <code>PairingLab</code>. Paper 5 gives an analytic counterexample with
+            rational bounds.
           </p>
         </div>
 
@@ -2326,16 +2445,18 @@
           <details class="faq">
             <summary>What is the difference between thermal pairing susceptibility and equal-time pair measurements?</summary>
             <p>
-              Thermal susceptibility differentiates $\log \operatorname{Tr} e^{-\beta(H - h M)}$, inserting $M$ across imaginary time where $H$ and
-              $M$ fail to commute. Equal-time pair measurements evaluate $\langle e^{s M}\rangle_\beta$ in the fixed zero-field Gibbs state. Although
-              their second moments differ by a Duhamel commutator term, concentrating a time-dependent field into a shrinking imaginary-time pulse
-              transfers the imaginary-axis theorem onto the unit circle $|z| = 1$ for equal-time measurements.
+              Thermal susceptibility (scaled by $\beta$ as the zero-field curvature $\kappa_2 = \partial_h^2 \log \operatorname{Tr} e^{-\beta(H - h
+              M)}|_{h=0}$) inserts $M$ across imaginary time, where $H$ and $M$ fail to commute. Equal-time pair measurements evaluate $\langle e^{s
+              M}\rangle_\beta$ in the fixed zero-field Gibbs state, giving the equal-time pairing variance $\langle M^2\rangle_\beta$. Although
+              $\langle M^2\rangle_\beta$ and the scaled thermal curvature $\kappa_2/\beta^2$ differ by a Duhamel commutator term, concentrating a
+              time-dependent field into a shrinking imaginary-time pulse transfers the imaginary-axis theorem onto the unit circle $|z| = 1$ for
+              equal-time measurements.
             </p>
           </details>
           <details class="faq">
             <summary>How can I run the interactive SymPy calculations or check the Lean 4 proofs myself?</summary>
             <p>
-              You can run all 29 SymPy cells and browse all 183 Lean modules directly in your browser with zero setup via
+              You can run all 29 SymPy cells and browse the Lean modules directly in your browser with zero setup via
               <a href="https://piyushsao.org/pairing-lab/reader/PairingLab.html">PairingLab.html</a>, download
               <a href="https://piyushsao.org/pairing-lab/reader/PairingLab.ipynb" download="PairingLab.ipynb">PairingLab.ipynb</a> for local Jupyter,
               or clone <a href="https://github.com/piyush314/pairing-lab" rel="noopener" target="_blank">github.com/piyush314/pairing-lab</a> and run
@@ -3386,12 +3507,12 @@
             }${fmt(cur.dBeta, 6)}</b></div>` +
             `<div class="stat ok"><small>Lee–Yang ratio q(β)</small><b>${fmt(cur.qRatio, 6)} &lt; 1 (all Re h = 0)</b></div>` +
             `<div class="stat"><small>Even-sector probability</small><b>${(cur.pEven * 100).toFixed(4)}%</b></div>` +
-            `<div class="stat"><small>Even-sector response</small><b>${fmt(cur.scaledEven, 6)}</b></div>
+            `<div class="stat"><small>Even-sector β⟨M⟩</small><b>${fmt(cur.scaledEven, 6)}</b></div>
              <div class="stat"><small>Total β⟨M⟩</small><b>${fmt(cur.scaledTot, 6)}</b></div>`;
           document.getElementById("coolNote").textContent =
             cur.dBeta < 0
-              ? "The active sector responds more strongly as it cools. Its falling probability more than offsets that gain, so the total scaled response falls despite purely imaginary zeros."
-              : "The total scaled response is locally nondecreasing here. Its slope depends on both the even-sector response and the probability of occupying that sector.";
+              ? "The active sector's scaled polarization grows as it cools, but its falling probability more than offsets that gain—driving total β⟨M⟩ downward despite purely imaginary zeros."
+              : "Total scaled polarization β⟨M⟩ is locally nondecreasing here. Its slope depends on both the even-sector scaled polarization and the probability of occupying that sector.";
           sL.setAttribute("aria-label", "Scaled polarization in the even sector and in the whole system");
           sR.setAttribute(
             "aria-label",
