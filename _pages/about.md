@@ -75,9 +75,10 @@ I conduct this research in the [Computer Science and Mathematics Division](https
       delivering up to 27× speedups over prior 2D solvers across production scientific codes.
     </li>
     <li>
-      <strong>2× ACM Gordon Bell Prize Finalist:</strong> Contributed extreme-scale
-      <a href="{{ '/projects/6_knowledgegraphs/' | relative_url }}">all-pairs shortest-path solvers</a> scaling to 7M+ vertex pairwise computations on
-      Summit and Frontier.
+      <strong>2× ACM Gordon Bell Prize Finalist (SC20, SC22):</strong> Led the
+      <a href="{{ '/projects/6_knowledgegraphs/' | relative_url }}">all-pairs shortest-path solver</a> design and exascale scalability (DSNAPSHOT,
+      COAST) for biomedical knowledge graph analytics—scaling from 136 PF/s on Summit to 1 exaflop on Frontier (with application lead Ramakrishnan
+      Kannan).
     </li>
     <li>
       <strong>Quantum Many-Body Physics:</strong> Proved a
