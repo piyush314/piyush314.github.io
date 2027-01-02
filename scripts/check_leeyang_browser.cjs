@@ -32,7 +32,7 @@ async function test(browser) {
     }, value);
   assert.deepEqual(await page.locator(".katex-error").allTextContents(), []);
   assert.equal(await page.locator(".lab").count(), 5);
-  assert.equal(await page.locator(".eq-box .katex-display").count(), 10);
+  assert.equal(await page.locator(".eq-box .katex-display").count(), 11);
   const checkWidth = async (width) => {
     const size = await page.evaluate(() => document.documentElement.scrollWidth);
     assert.equal(size, width, `Document overflows at ${width}px (${size}px wide)`);

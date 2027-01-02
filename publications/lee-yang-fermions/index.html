@@ -1372,6 +1372,7 @@ description: "Explore five Lee–Yang preprints through five interactive labs on
       <div class="topbar-inner">
         <a class="site-crumb" href="/">← Piyush Sao</a>
         <nav class="top-nav" aria-label="Section navigation">
+          <a href="#model-problem">Model</a>
           <a href="#onsite-theorem">I. Onsite Zeros</a>
           <a href="#matrix-classification">II. Source Matrices</a>
           <a href="#measurement-circle">III. Circle Law</a>
@@ -1413,8 +1414,10 @@ description: "Explore five Lee–Yang preprints through five interactive labs on
             <a href="#lab-cooling">Try the cooling experiment</a> or start with <a href="#lab-atom">one atom</a> below.
           </p>
           <p>
-            Five interactive labs accompany the five preprints—including a <a href="#lab-fock">two-site Fock-space matrix explorer</a> for $U$, $M$,
-            and $K$. <a href="#lean-verification">PairingLab</a> checks selected arguments in Papers 1–4; Paper 5 gives a separate analytic proof.
+            Below, I first state the model and problem in pure linear algebra—illustrated by a
+            <a href="#lab-fock">two-site $16 \times 16$ Fock-space matrix explorer</a> for $U$, $M$, and $K$—and then walk through the five preprints
+            with four more interactive labs. <a href="#lean-verification">PairingLab</a> checks selected arguments in Papers 1–4; Paper 5 gives a
+            separate analytic proof.
           </p>
         </div>
         <div class="hero-meta">
@@ -1475,154 +1478,88 @@ description: "Explore five Lee–Yang preprints through five interactive labs on
         </nav>
       </section>
 
-      <!-- ACT I: PAPER 1 -->
-      <section class="act" id="onsite-theorem">
+      <!-- MODEL & PROBLEM STATEMENT (LINEAR ALGEBRA) -->
+      <section class="act" id="model-problem">
         <div class="act-head">
-          <span class="eyebrow">Act I · Paper 1 (Zenodo 22776588) · Selected results in PairingLab</span>
-          <h2>How Attraction Pins Pairing Zeros to the Imaginary Axis</h2>
+          <span class="eyebrow">Model &amp; Problem Statement · Pure Linear Algebra</span>
+          <h2>The Attractive Hubbard Model as a Matrix-Exponential Zero Problem</h2>
           <p class="act-sub">
-            Start with one orbital to see the geometry in a quadratic polynomial, then lift it to any finite attractive Hubbard lattice.
+            No many-body background is needed to state the question: on $n$ sites, the Hamiltonian and pairing source are explicit $4^n \times 4^n$
+            Hermitian matrices, and the Lee–Yang problem asks where the trace of a complex matrix exponential can vanish.
           </p>
         </div>
 
         <div class="two-col">
           <div class="prose">
             <p>
-              Begin with a single lattice site that can hold zero electrons, one spin-up electron, one spin-down electron, or a spin-singlet pair. An
-              onsite attraction $U \ge 0$ lowers the energy of the empty and doubly occupied states relative to the two singly occupied states, while
-              a pairing source $h$ mixes the empty and paired states through the operator $M = c_\downarrow c_\uparrow + c_\uparrow^\dagger
-              c_\downarrow^\dagger$. Writing the fugacity $z = e^{\beta h}$ and the Boltzmann weight suppression $q = e^{-\beta U/2}$ turns the
-              four-state partition function into a quadratic polynomial:
+              <strong>The state space is $\mathbb{C}^{4^n}$.</strong> Each lattice site $i \in \{1, \dots, n\}$ has four orthonormal basis
+              states—empty $|0\rangle$, spin-up $|\uparrow\rangle$, spin-down $|\downarrow\rangle$, and doubly occupied
+              $|\uparrow\downarrow\rangle$—so an $n$-site system lives in the $4^n$-dimensional Hilbert space $(\mathbb{C}^4)^{\otimes n}$, indexed by
+              $2n$ binary occupation bits $(n_{1\uparrow}, n_{1\downarrow}, \dots, n_{n\uparrow}, n_{n\downarrow}) \in \{0,1\}^{2n}$.
+            </p>
+            <p>
+              <strong>Three building-block matrices define the generator $H - hM$.</strong> Using the $4^n \times 4^n$ fermionic creation and
+              annihilation matrices $c_{i\sigma}^\dagger, c_{i\sigma}$ (which satisfy $\{c_{i\sigma}, c_{j\tau}^\dagger\} =
+              \delta_{ij}\delta_{\sigma\tau} I$ and $\{c_{i\sigma}, c_{j\tau}\} = 0$, with $n_{i\sigma} = c_{i\sigma}^\dagger c_{i\sigma}$), the
+              model combines three explicit Hermitian matrices:
             </p>
             <div class="eq-box">
-              <span class="eyebrow">Single-Site Partition Polynomial · Atom.cleared</span>
-              $$z\, Z(h) = e^{\beta U / 4}\!\left(1 + 2 q z + z^2\right).$$
+              <span class="eyebrow">Finite-Lattice Attractive Hubbard Generator &amp; Partition Function</span>
+              $$\begin{aligned} H &= \sum_{i,j=1}^n \!\left(K_{ij} c_{i\uparrow}^\dagger c_{j\uparrow} + \overline{K}_{ij} c_{i\downarrow}^\dagger
+              c_{j\downarrow}\right) \\ &\quad - \sum_{i=1}^n U_i\!\left(n_{i\uparrow} - \tfrac{1}{2}\right)\!\left(n_{i\downarrow} -
+              \tfrac{1}{2}\right),\\[6pt] Z_\beta(h) &= \operatorname{Tr}\!\exp\!\big(-\beta(H - h M)\big).\end{aligned}$$
             </div>
             <p>
-              That single number $q$ controls the entire complex zero geometry. Whenever the interaction is attractive ($U \ge 0$), $q$ stays at or
-              below $1$, locking the roots $z_\pm = -q \pm i\sqrt{1 - q^2}$ strictly onto the unit circle $|z| = 1$—equivalently, strictly onto the
-              imaginary field axis $\operatorname{Re} h = 0$. At zero interaction ($U = 0$), both roots collide at $z = -1$. Flip the interaction to
-              repulsion ($U < 0$, so $q > 1$), and the roots immediately split along the negative real axis ($z = -2$ and $-1/2$ at $q = 5/4$),
-              escaping off the imaginary $h$-axis.
+              Here $\beta > 0$, $h \in \mathbb{C}$, $K \in \mathbb{C}^{n\times n}$ is any Hermitian hopping matrix for spin-up electrons (with
+              entrywise complex conjugate $\overline{K}$ for spin-down electrons; diagonal entries $K_{ii}$ absorb arbitrary real chemical potentials
+              $-\mu_i$), and $U_i \ge 0$ are nonnegative onsite attraction weights. The pairing source $M$ is a Hermitian matrix that creates and
+              destroys spin-singlet pairs: either a local combination $\sum_i h_i M_i$ with $M_i = c_{i\downarrow}c_{i\uparrow} + c_{i\uparrow}^\dagger
+              c_{i\downarrow}^\dagger$, or more generally $M_A = \sum_{i,j} A_{ij}(c_{i\uparrow}^\dagger c_{j\downarrow}^\dagger + c_{j\downarrow}
+              c_{i\uparrow})$ for a real symmetric matrix $A \in \mathbb{R}^{n\times n}$.
             </p>
-            <p>
-              <strong>The lattice theorem extends this geometry to any finite attractive Hubbard system.</strong> Consider any finite lattice with
-              Hermitian up-spin hopping $K$, time-reversal-conjugate down-spin hopping $\overline{K}$, arbitrary real chemical potentials, and
-              nonnegative onsite attractions $U_i \ge 0$. The partition function $Z_\beta(\mathbf{h})$ cannot vanish whenever all local pairing fields
-              satisfy $\operatorname{Re} h_i > 0$ or whenever all satisfy $\operatorname{Re} h_i < 0$. For a uniform pairing field $h$, every zero
-              therefore lies strictly on the imaginary axis $\operatorname{Re} h = 0$.
-            </p>
-            <p>
-              <strong>The difficulty on a lattice is that hopping and local pairing do not commute.</strong> To bridge from one site to a general
-              lattice, I split the proof into two steps.
-            </p>
-            <p>
-              First, I apply a particle–hole rotation that turns the non-interacting ($U_i = 0$) Fock-space trace into a Bogoliubov–de Gennes
-              determinant $\det(I + T)$. Under the indefinite Hermitian form $G = \begin{pmatrix} 0 & I \\ I & 0 \end{pmatrix}$, kinetic hopping
-              preserves $Q(v) = v^\dagger G v$ exactly, whereas any pairing field with $\operatorname{Re} h_i > 0$ strictly increases $Q(v)$. No
-              unit-modulus eigenvalue—in particular, no $-1$—can survive a strict increase of $Q$, so $\det(I + T)$ never vanishes in the right
-              half-plane.
-            </p>
-            <p>
-              Second, turning on onsite attraction $U_i \ge 0$ multiplies the middle coefficient of each local quadratic slice $A + Bw + Cw^2$ (in
-              reciprocal coordinates $w = 1/z$) by $s = e^{-\delta U_i / 2} \in (0, 1]$. Factoring a zero-free slice as $A(1 - rw)(1 - tw)$ with $|r|,
-              |t| \le 1$ reduces zero exclusion to one exact norm identity:
-            </p>
-            <div class="eq-box">
-              <span class="eyebrow">Quadratic Squeeze Identity · Disk.quadratic</span>
-              $$\begin{gathered}|1-su|^2-|s-u|^2 \\ = (1-s^2)(1-|u|^2) \ge 0, \\ 0 \le s \le 1,\quad |u| \le 1.\end{gathered}$$
-            </div>
-            <p>
-              Because the top-degree coefficient remains nonzero, iterating this quadratic reflection across every site and Trotter slice preserves
-              zero exclusion at every finite discretization. Taking the locally uniform limit via Hurwitz's theorem proves the full lattice theorem,
-              and the same transfer machinery yields a zero-free spin-fugacity annulus and a lower bound on the fermion-parity gap.
-            </p>
-            <details class="lean-map">
-              <summary>Lean 4 theorem map · Act I (PairingLab)</summary>
-              <ul>
-                <li>
-                  <code>Atom.cleared</code>, <code>Atom.axis</code>, <code>Atom.failure</code>, <code>Atom.sharpness</code> — single-site polynomial,
-                  zero loci, and sharp $\pi/2$ limit.
-                </li>
-                <li>
-                  <code>Second.trace_exp</code>, <code>Flow.kinetic</code>, <code>Flow.source</code> — particle–hole BdG determinant and
-                  indefinite-form monotonicity.
-                </li>
-                <li>
-                  <code>Disk.quadratic</code>, <code>Second.top_nonzero</code>, <code>Limit.hurwitz_convex</code> — local quadratic squeeze and
-                  locally uniform Trotter limit.
-                </li>
-                <li>
-                  <code>Spin.thermal_onsite</code>, <code>Spin.onsite_axis</code>, <code>Spin.parity_gap</code> — lattice half-plane zero exclusion,
-                  imaginary-axis law, and parity-gap bound.
-                </li>
-              </ul>
-            </details>
           </div>
 
-          <!-- LAB 1 -->
-          <div class="lab" id="lab-atom">
-            <div class="lab-header">
-              <div>
-                <span class="eyebrow">Interactive Lab 1 · Four-State Hubbard Atom</span>
-                <h3>Slide $U$ from Attraction to Repulsion</h3>
-              </div>
-              <span class="mono" style="font-size: 0.75rem; color: #9be4cd">Atom.axis / Atom.failure</span>
+          <div class="prose">
+            <div class="callout" style="margin-top: 0">
+              <strong>The linear-algebraic problem.</strong> For every <em>real</em> $h \in \mathbb{R}$, the matrix $H - hM$ is Hermitian, so its
+              eigenvalues $\lambda_r(h)$ are real and $Z_\beta(h) = \sum_{r=1}^{4^n} e^{-\beta \lambda_r(h)} > 0$ can never vanish. Once $h \in
+              \mathbb{C}$ becomes <em>complex</em>, $H - hM$ is no longer Hermitian; complex eigenvalues can cancel inside the trace, producing zeros
+              where $Z_\beta(h) = 0$.
             </div>
-            <div class="lab-body">
-              <div class="preset-row" role="group" aria-label="Atom presets">
-                <button class="preset" data-atom-preset="0.25">Strong attraction (q = 1/4)</button>
-                <button class="preset" data-atom-preset="0.5">Attractive (q = 1/2)</button>
-                <button class="preset" data-atom-preset="1">Free collision (q = 1)</button>
-                <button class="preset" data-atom-preset="1.25">Repulsive escape (q = 5/4)</button>
-                <button class="preset" id="atomPaper">Paper 1 (U = −2)</button>
-              </div>
-              <div class="controls">
-                <div class="ctrl">
-                  <label for="atomU">Onsite interaction $U$ <output id="atomUOut">1.39</output></label>
-                  <input id="atomU" type="range" min="-2.0" max="5.0" step="0.01" value="1.39" />
-                </div>
-                <div class="ctrl">
-                  <label for="atomBeta">Inverse temp $\beta$ <output id="atomBetaOut">1.00</output></label>
-                  <input id="atomBeta" type="range" min="0.4" max="3.0" step="0.05" value="1.00" />
-                </div>
-              </div>
-              <div class="svg-stage">
-                <div class="svg-card">
-                  <div class="svg-cap"><span>Complex fugacity plane $z = e^{\beta h}$</span><span id="atomZBadge">|z| = 1</span></div>
-                  <svg id="svgAtomZ" viewBox="0 0 260 240" role="img" aria-label="Roots in complex z plane"></svg>
-                </div>
-                <div class="svg-card">
-                  <div class="svg-cap"><span>Nearest field zeros $h$</span><span id="atomHBadge">Re h = 0</span></div>
-                  <svg id="svgAtomH" viewBox="0 0 260 240" role="img" aria-label="Roots in complex h plane"></svg>
-                </div>
-              </div>
-              <div class="readout-grid" id="atomStats" aria-live="polite"></div>
-              <p class="lab-note">
-                At $U = 0$ ($q = 1$), the conjugate roots collide at $z = -1$ ($h = \pm i\pi/\beta$). As $\beta U \to \infty$, the scaled first zero
-                $y_1 \sqrt{\kappa_2}$ tightens monotonically toward the sharp atomic constant $\pi / 2 \approx 1.5708$. Only the nearest field zeros
-                appear; their copies repeat vertically with period $2\pi i/\beta$.
-              </p>
-              <p class="lab-sources">
-                <a href="https://zenodo.org/records/22776588/files/main.pdf#page=8">Paper 1, equation (11)</a> ·
-                <a href="https://zenodo.org/records/22776588/files/main.pdf#page=11">Proposition 4.3</a>
-              </p>
-            </div>
+            <p>
+              Because $Z_\beta(h)$ is an entire function of $h$, the locations of its complex zeros govern the Taylor expansion of $\log Z_\beta(h)$
+              around $h = 0$—and therefore all pairing derivatives at real $h$. That turns the physics of the five preprints into three concrete
+              matrix-analysis questions:
+            </p>
+            <p>
+              <strong>1. Zero localization (Acts I–II):</strong> For which source matrices $A$ does $Z_\beta(h) = 0$ force $\operatorname{Re} h = 0$
+              uniformly over all Hermitian $K$, all $U_i \ge 0$, and all $\beta > 0$?
+            </p>
+            <p>
+              <strong>2. Split-exponential spectrum (Act III):</strong> Because $[H, M] \ne 0$, the coupled trace $\operatorname{Tr}(e^{-\beta H + s
+              M})$ differs from the factorized trace $\operatorname{Tr}(e^{-\beta H} e^{s M})$. Do the roots of the resulting polynomial in $z = e^s$
+              lie on the unit circle $|z| = 1$, and how does the closest root bound $\langle M^2\rangle_\beta$?
+            </p>
+            <p>
+              <strong>3. Monotonicity in $\beta$ (Acts IV–V):</strong> As $\beta$ increases, do the zero-field curvature $\kappa_2(\beta) =
+              \partial_h^2 \log Z_\beta(0)$ and the fixed-field scaled polarization $\beta\langle M\rangle_{\beta, h} = \partial_h \log Z_\beta(h)$
+              have to increase—or can non-commutation and sector weights make the slope negative even when every zero sits on $\operatorname{Re} h =
+              0$?
+            </p>
           </div>
         </div>
 
         <!-- WORKED EXAMPLE: 2-SITE FOCK-SPACE MATRIX EXPLORER (U, M, K) -->
         <div class="fock-section" id="fock-matrix-explorer">
           <div class="fock-intro">
-            <span class="eyebrow">Worked Two-Site Example · Concrete Operator Anatomy</span>
+            <span class="eyebrow">Worked Two-Site Example · $n = 2$ ($16 \times 16$ Matrices)</span>
             <h3>Seeing $U$, $M$, and $K$ Together in a $16 \times 16$ Fock Space</h3>
             <p>
-              To see why lattice hopping makes the Lee–Yang proof nontrivial, step up from one orbital ($4$ states) to two sites ($4^2 = 16$ Fock
-              states). In the occupation basis $|s_1, s_2\rangle$ with $s_i \in \{0, \uparrow, \downarrow, \uparrow\downarrow\}$, the attractive
-              Hubbard generator $H - hM$ splits into three disjoint matrices whose entries never overlap:
+              To see the linear algebra directly before diving into proofs, set $n = 2$ ($4^2 = 16$ basis states $|s_1, s_2\rangle$). In this
+              $16$-dimensional occupation basis, the three pieces of $H - hM$ occupy completely disjoint matrix entries:
             </p>
             <div class="eq-box">
-              <span class="eyebrow">Two-Site Hubbard Operators · Non-Overlapping Fock-Space Structure</span>
+              <span class="eyebrow">Two-Site Hubbard Operators · Non-Overlapping $16 \times 16$ Structure</span>
               $$\begin{gathered}H - hM = \underbrace{T_{\mathrm{hop}}(K)}_{\text{flips } (p_1, p_2)} + \underbrace{V_U(U)}_{\text{diagonal}} - h
               \underbrace{(M_1 + M_2)}_{\text{stays inside } (p_1, p_2)}.\end{gathered}$$
             </div>
@@ -1756,9 +1693,152 @@ description: "Explore five Lee–Yang preprints through five interactive labs on
 
               <p class="lab-note">
                 Click any square in the $16 \times 16$ grid to inspect its exact fermionic sign and orbital transition. Start with $U$ and $M$ active
-                in the local-parity basis, then toggle <strong>K (Hopping)</strong> to watch off-block transitions leak out of $(E,E)$, switch to
-                <strong>Total Spin $S_z$</strong> to re-block all three operators together, or toggle complex Peierls phases to verify $K_{\downarrow}
-                = \overline{K}_{\uparrow}$.
+                in the local-parity basis, then toggle <strong>K (Hopping)</strong> to watch off-block transitions leak out of $(E,E)$—breaking
+                commutation with $M$ and $V_U$. Switch to <strong>Total Spin $S_z$</strong> to re-block all three matrices together, or toggle complex
+                Peierls phases to verify $K_{\downarrow} = \overline{K}_{\uparrow}$.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="handoff">
+          With the matrices $V_U$, $M$, and $T_{\mathrm{hop}}(K)$ in view, Act&nbsp;I starts from the $4 \times 4$ single-site case ($n = 1$) to see
+          how attraction pins zeros to $\operatorname{Re} h = 0$, and then proves the theorem for arbitrary $n$ despite $[T_{\mathrm{hop}}, M] \ne
+          0$.
+        </p>
+      </section>
+
+      <!-- ACT I: PAPER 1 -->
+      <section class="act" id="onsite-theorem">
+        <div class="act-head">
+          <span class="eyebrow">Act I · Paper 1 (Zenodo 22776588) · Selected results in PairingLab</span>
+          <h2>How Attraction Pins Pairing Zeros to the Imaginary Axis</h2>
+          <p class="act-sub">
+            Start with one orbital to see the geometry in a quadratic polynomial, then lift it to any finite attractive Hubbard lattice.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              Begin with a single lattice site that can hold zero electrons, one spin-up electron, one spin-down electron, or a spin-singlet pair. An
+              onsite attraction $U \ge 0$ lowers the energy of the empty and doubly occupied states relative to the two singly occupied states, while
+              a pairing source $h$ mixes the empty and paired states through the operator $M = c_\downarrow c_\uparrow + c_\uparrow^\dagger
+              c_\downarrow^\dagger$. Writing the fugacity $z = e^{\beta h}$ and the Boltzmann weight suppression $q = e^{-\beta U/2}$ turns the
+              four-state partition function into a quadratic polynomial:
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Single-Site Partition Polynomial · Atom.cleared</span>
+              $$z\, Z(h) = e^{\beta U / 4}\!\left(1 + 2 q z + z^2\right).$$
+            </div>
+            <p>
+              That single number $q$ controls the entire complex zero geometry. Whenever the interaction is attractive ($U \ge 0$), $q$ stays at or
+              below $1$, locking the roots $z_\pm = -q \pm i\sqrt{1 - q^2}$ strictly onto the unit circle $|z| = 1$—equivalently, strictly onto the
+              imaginary field axis $\operatorname{Re} h = 0$. At zero interaction ($U = 0$), both roots collide at $z = -1$. Flip the interaction to
+              repulsion ($U < 0$, so $q > 1$), and the roots immediately split along the negative real axis ($z = -2$ and $-1/2$ at $q = 5/4$),
+              escaping off the imaginary $h$-axis.
+            </p>
+            <p>
+              <strong>The lattice theorem extends this geometry to any finite attractive Hubbard system.</strong> Consider any finite lattice with
+              Hermitian up-spin hopping $K$, time-reversal-conjugate down-spin hopping $\overline{K}$, arbitrary real chemical potentials, and
+              nonnegative onsite attractions $U_i \ge 0$. The partition function $Z_\beta(\mathbf{h})$ cannot vanish whenever all local pairing fields
+              satisfy $\operatorname{Re} h_i > 0$ or whenever all satisfy $\operatorname{Re} h_i < 0$. For a uniform pairing field $h$, every zero
+              therefore lies strictly on the imaginary axis $\operatorname{Re} h = 0$.
+            </p>
+            <p>
+              <strong>The difficulty on a lattice is that hopping and local pairing do not commute.</strong> To bridge from one site to a general
+              lattice, I split the proof into two steps.
+            </p>
+            <p>
+              First, I apply a particle–hole rotation that turns the non-interacting ($U_i = 0$) Fock-space trace into a Bogoliubov–de Gennes
+              determinant $\det(I + T)$. Under the indefinite Hermitian form $G = \begin{pmatrix} 0 & I \\ I & 0 \end{pmatrix}$, kinetic hopping
+              preserves $Q(v) = v^\dagger G v$ exactly, whereas any pairing field with $\operatorname{Re} h_i > 0$ strictly increases $Q(v)$. No
+              unit-modulus eigenvalue—in particular, no $-1$—can survive a strict increase of $Q$, so $\det(I + T)$ never vanishes in the right
+              half-plane.
+            </p>
+            <p>
+              Second, turning on onsite attraction $U_i \ge 0$ multiplies the middle coefficient of each local quadratic slice $A + Bw + Cw^2$ (in
+              reciprocal coordinates $w = 1/z$) by $s = e^{-\delta U_i / 2} \in (0, 1]$. Factoring a zero-free slice as $A(1 - rw)(1 - tw)$ with $|r|,
+              |t| \le 1$ reduces zero exclusion to one exact norm identity:
+            </p>
+            <div class="eq-box">
+              <span class="eyebrow">Quadratic Squeeze Identity · Disk.quadratic</span>
+              $$\begin{gathered}|1-su|^2-|s-u|^2 \\ = (1-s^2)(1-|u|^2) \ge 0, \\ 0 \le s \le 1,\quad |u| \le 1.\end{gathered}$$
+            </div>
+            <p>
+              Because the top-degree coefficient remains nonzero, iterating this quadratic reflection across every site and Trotter slice preserves
+              zero exclusion at every finite discretization. Taking the locally uniform limit via Hurwitz's theorem proves the full lattice theorem,
+              and the same transfer machinery yields a zero-free spin-fugacity annulus and a lower bound on the fermion-parity gap.
+            </p>
+            <details class="lean-map">
+              <summary>Lean 4 theorem map · Act I (PairingLab)</summary>
+              <ul>
+                <li>
+                  <code>Atom.cleared</code>, <code>Atom.axis</code>, <code>Atom.failure</code>, <code>Atom.sharpness</code> — single-site polynomial,
+                  zero loci, and sharp $\pi/2$ limit.
+                </li>
+                <li>
+                  <code>Second.trace_exp</code>, <code>Flow.kinetic</code>, <code>Flow.source</code> — particle–hole BdG determinant and
+                  indefinite-form monotonicity.
+                </li>
+                <li>
+                  <code>Disk.quadratic</code>, <code>Second.top_nonzero</code>, <code>Limit.hurwitz_convex</code> — local quadratic squeeze and
+                  locally uniform Trotter limit.
+                </li>
+                <li>
+                  <code>Spin.thermal_onsite</code>, <code>Spin.onsite_axis</code>, <code>Spin.parity_gap</code> — lattice half-plane zero exclusion,
+                  imaginary-axis law, and parity-gap bound.
+                </li>
+              </ul>
+            </details>
+          </div>
+
+          <!-- LAB 1 -->
+          <div class="lab" id="lab-atom">
+            <div class="lab-header">
+              <div>
+                <span class="eyebrow">Interactive Lab 1 · Four-State Hubbard Atom</span>
+                <h3>Slide $U$ from Attraction to Repulsion</h3>
+              </div>
+              <span class="mono" style="font-size: 0.75rem; color: #9be4cd">Atom.axis / Atom.failure</span>
+            </div>
+            <div class="lab-body">
+              <div class="preset-row" role="group" aria-label="Atom presets">
+                <button class="preset" data-atom-preset="0.25">Strong attraction (q = 1/4)</button>
+                <button class="preset" data-atom-preset="0.5">Attractive (q = 1/2)</button>
+                <button class="preset" data-atom-preset="1">Free collision (q = 1)</button>
+                <button class="preset" data-atom-preset="1.25">Repulsive escape (q = 5/4)</button>
+                <button class="preset" id="atomPaper">Paper 1 (U = −2)</button>
+              </div>
+              <div class="controls">
+                <div class="ctrl">
+                  <label for="atomU">Onsite interaction $U$ <output id="atomUOut">1.39</output></label>
+                  <input id="atomU" type="range" min="-2.0" max="5.0" step="0.01" value="1.39" />
+                </div>
+                <div class="ctrl">
+                  <label for="atomBeta">Inverse temp $\beta$ <output id="atomBetaOut">1.00</output></label>
+                  <input id="atomBeta" type="range" min="0.4" max="3.0" step="0.05" value="1.00" />
+                </div>
+              </div>
+              <div class="svg-stage">
+                <div class="svg-card">
+                  <div class="svg-cap"><span>Complex fugacity plane $z = e^{\beta h}$</span><span id="atomZBadge">|z| = 1</span></div>
+                  <svg id="svgAtomZ" viewBox="0 0 260 240" role="img" aria-label="Roots in complex z plane"></svg>
+                </div>
+                <div class="svg-card">
+                  <div class="svg-cap"><span>Nearest field zeros $h$</span><span id="atomHBadge">Re h = 0</span></div>
+                  <svg id="svgAtomH" viewBox="0 0 260 240" role="img" aria-label="Roots in complex h plane"></svg>
+                </div>
+              </div>
+              <div class="readout-grid" id="atomStats" aria-live="polite"></div>
+              <p class="lab-note">
+                At $U = 0$ ($q = 1$), the conjugate roots collide at $z = -1$ ($h = \pm i\pi/\beta$). As $\beta U \to \infty$, the scaled first zero
+                $y_1 \sqrt{\kappa_2}$ tightens monotonically toward the sharp atomic constant $\pi / 2 \approx 1.5708$. Only the nearest field zeros
+                appear; their copies repeat vertically with period $2\pi i/\beta$.
+              </p>
+              <p class="lab-sources">
+                <a href="https://zenodo.org/records/22776588/files/main.pdf#page=8">Paper 1, equation (11)</a> ·
+                <a href="https://zenodo.org/records/22776588/files/main.pdf#page=11">Proposition 4.3</a>
               </p>
             </div>
           </div>
